@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books | Success Mindset — Wycliff Makakala</title>
+  <meta name="description" content="Books by Wycliff Makakala — practical guides on mindset, productivity, leadership and sustainable growth.">
+  <meta name="author" content="Wycliff Makakala">
+  <meta name="theme-color" content="#05070b">
+  <link rel="canonical" href="https://yourdomain.com/books.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Books | Success Mindset — Wycliff Makakala">
+  <meta property="og:description" content="Books by Wycliff Makakala — practical guides on mindset, productivity, leadership and sustainable growth.">
+  <meta property="og:image" content="https://yourdomain.com/images/hero-speaker.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --bg-dark:#05070b;--bg-light:#f6f7f9;--bg-white:#ffffff;--bg-warm:#f1f4f9;
+      --ink:#0f172a;--ink-soft:#475569;--ink-muted:#64748b;
+      --white:#ffffff;--white-soft:rgba(255,255,255,.86);
+      --blue:#1a66ff;--blue-hover:#0f56e3;--blue-bright:#3b82f6;--blue-soft:#eaf1ff;--gold:#f4b942;
+      --line-light:rgba(15,23,42,.09);
+      --radius-xl:26px;--radius-lg:18px;--radius-md:12px;--radius-pill:999px;
+      --container:1220px;
+      --font-display:'Manrope',system-ui,-apple-system,sans-serif;
+      --font-body:'DM Sans',system-ui,-apple-system,sans-serif;
+      --shadow-card:0 24px 60px rgba(0,0,0,.35);
+      --shadow-soft:0 14px 36px rgba(5,7,11,.08);
+      --transition:all .25s cubic-bezier(.22,1,.36,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+    body{font-family:var(--font-body);background:var(--bg-light);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.008em}
+    body.menu-open{overflow:hidden}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer;border:0;background:none}
+    a:focus-visible,button:focus-visible{outline:2px solid #7db1ff;outline-offset:3px;border-radius:6px}
+    .container{width:min(var(--container),calc(100% - 56px));margin-inline:auto}
+    .skip-link{position:absolute;top:-100px;left:16px;z-index:2000;padding:10px 16px;border-radius:10px;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+    .skip-link:focus{top:16px}
+
+    /* Header */
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:12px 0;background:rgba(5,7,11,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;flex-shrink:0}
+    .brand-symbol{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+    .brand-symbol img{width:100%;height:100%;object-fit:cover}
+    .brand-copy{display:flex;flex-direction:column;line-height:1.06}
+    .brand-copy strong{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:.02em}
+    .brand-copy em{font-style:normal;color:#79b0ff}
+    .brand-copy small{margin-top:2px;font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);font-weight:600}
+    .nav-links{display:flex;align-items:center;gap:16px}
+    .nav-links>a:not(.nav-cta){font-size:13px;font-weight:500;color:rgba(255,255,255,.86);white-space:nowrap;transition:color .2s ease}
+    .nav-links>a:not(.nav-cta):hover,.nav-links>a:not(.nav-cta).active{color:#fff}
+    .nav-links>a.active{position:relative}
+    .nav-links>a.active:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue-bright)}
+    .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:6px 7px 6px 15px;border-radius:var(--radius-pill);background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;box-shadow:0 8px 22px rgba(26,102,255,.38);white-space:nowrap;transition:var(--transition)}
+    .nav-cta span{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+    .nav-cta:hover{background:var(--blue-hover);transform:translateY(-1px)}
+    .menu-toggle{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);flex-direction:column;align-items:center;justify-content:center;gap:5px}
+    .menu-toggle span{width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s ease,opacity .25s ease}
+    .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-toggle.open span:nth-child(2){opacity:0}
+    .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* UI primitives */
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+    .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;flex-shrink:0}
+    .eyebrow.light{color:var(--white-soft)}
+    .eyebrow.light::before{background:#79b0ff}
+    .section{padding-block:clamp(68px,8vw,108px)}
+    .section-title{font-family:var(--font-display);font-size:clamp(2rem,4.2vw,3.35rem);font-weight:700;line-height:1.06;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+    .section-title span{color:var(--blue)}
+    .lead{font-size:clamp(15px,1.35vw,17px);line-height:1.78;color:var(--ink-soft);max-width:64ch}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 10px 8px 20px;border-radius:var(--radius-pill);font-size:14px;font-weight:700;letter-spacing:-.01em;transition:var(--transition);white-space:nowrap;box-shadow:0 5px 14px rgba(5,7,11,.08)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-circle{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:transform .2s ease}
+    .btn:hover .btn-circle{transform:translate(2px,-2px)}
+    .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(26,102,255,.35)}
+    .btn-blue .btn-circle{background:#fff;color:var(--blue)}
+    .btn-blue:hover{background:var(--blue-hover);box-shadow:0 12px 28px rgba(26,102,255,.45)}
+    .btn-wa{background:#25d366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35);padding:10px 22px}
+    .btn-wa:hover{background:#1fb857;box-shadow:0 12px 28px rgba(37,211,102,.45)}
+    .btn-ghost{background:var(--bg-light);color:var(--ink);border:1px solid var(--line-light);padding:10px 22px}
+    .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+    /* Page hero */
+    .page-hero{background:linear-gradient(120deg,#071226 0%,#0d3199 52%,#1a66ff 100%);color:#fff;padding:140px 0 80px;text-align:center;position:relative;overflow:hidden}
+    .page-hero::before{content:"";position:absolute;top:-140px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 68%);pointer-events:none}
+    .page-hero .container{position:relative;z-index:2}
+    .page-hero .eyebrow{color:rgba(255,255,255,.86);justify-content:center}
+    .page-hero .eyebrow::before{background:#79b0ff}
+    .page-hero h1{font-family:var(--font-display);font-size:clamp(38px,5vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.04em;max-width:800px;margin:0 auto 16px;text-wrap:balance}
+    .page-hero h1 span{color:#7db1ff}
+    .page-hero p{max-width:600px;margin:0 auto;font-size:16px;color:rgba(255,255,255,.86);line-height:1.7}
+
+    /* Book grid */
+    .books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .book-card{background:var(--bg-white);border:1px solid var(--line-light);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 26px rgba(5,7,11,.045);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+    .book-card:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(5,7,11,.14);border-color:rgba(26,102,255,.22)}
+    .book-cover{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,#0b1f5c 0%,#071226 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;text-decoration:none}
+    .book-cover img{width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+    .book-cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(26,102,255,.35),transparent 60%);pointer-events:none}
+    .book-cover-fallback{position:relative;z-index:2;text-align:center;color:#fff;padding:20px}
+    .book-cover-fallback .bc-icon{font-size:40px;color:#7db1ff;margin-bottom:16px}
+    .book-cover-fallback strong{display:block;font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.15;letter-spacing:-.025em;margin-bottom:8px}
+    .book-cover-fallback small{display:block;font-size:11px;color:rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase}
+    .book-body{padding:22px;display:flex;flex-direction:column;flex:1}
+    .book-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    .book-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .book-status.available{background:rgba(16,185,129,.14);color:#059669}
+    .book-status.soon{background:rgba(244,185,66,.18);color:#b45309}
+    .book-status.out{background:rgba(239,68,68,.14);color:#b91c1c}
+    .book-status.preorder{background:var(--blue-soft);color:var(--blue)}
+    .book-status i{font-size:6px}
+    .book-body h3{font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.025em;margin-bottom:6px;color:var(--ink);text-wrap:balance}
+    .book-subtitle{font-size:13.5px;color:var(--ink-muted);margin-bottom:8px}
+    .book-author{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:10px}
+    .book-body p{font-size:14px;color:var(--ink-soft);line-height:1.65;flex:1}
+    .book-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .book-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:700;transition:all .2s ease}
+    .book-btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(26,102,255,.3)}
+    .book-btn-primary:hover{background:var(--blue-hover);transform:translateY(-2px)}
+    .book-btn-wa{background:#25d366;color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+    .book-btn-wa:hover{background:#1fb857;transform:translateY(-2px)}
+    .book-btn-ghost{background:var(--bg-light);color:var(--ink);border:1px solid var(--line-light)}
+    .book-btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+    /* State boxes */
+    .state-box{grid-column:1/-1;text-align:center;padding:70px 24px;background:var(--bg-white);border-radius:var(--radius-lg);border:1px dashed var(--line-light)}
+    .state-box i{font-size:42px;color:var(--blue);opacity:.5;margin-bottom:16px;display:block}
+    .state-box h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+    .state-box p{font-size:14px;color:var(--ink-muted);max-width:460px;margin:0 auto}
+    .state-box .spinner{width:42px;height:42px;border-radius:50%;border:3px solid var(--line-light);border-top-color:var(--blue);margin:0 auto 18px;animation:spin 0.8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .state-box.error{background:#fff5f5;border:1px solid #fed7d7;text-align:left;display:flex;align-items:flex-start;gap:14px;padding:24px}
+    .state-box.error i{color:#b91c1c;opacity:1;font-size:22px;margin:2px 0 0}
+    .state-box.error .err-body{flex:1;min-width:0}
+    .state-box.error strong{display:block;font-family:var(--font-display);font-size:15px;font-weight:700;color:#7f1d1d;margin-bottom:4px}
+    .state-box.error p{font-size:13px;color:#991b1b;line-height:1.6;margin-bottom:10px;text-align:left;max-width:none}
+    .state-box.error code{font-family:monospace;font-size:11.5px;background:rgba(127,29,29,.08);padding:2px 6px;border-radius:5px;color:#7f1d1d}
+    .state-box.error button{padding:7px 14px;border-radius:99px;background:#b91c1c;color:#fff;font-size:12px;font-weight:700}
+    .state-box.error button:hover{background:#991b1b}
+
+    /* Single book view */
+    .single-view{display:none}
+    .single-view.active{display:block}
+    .list-view.hidden{display:none}
+    .single-hero{background:linear-gradient(120deg,#071226 0%,#0d3199 52%,#1a66ff 100%);color:#fff;padding:130px 0 70px;position:relative;overflow:hidden}
+    .single-hero::before{content:"";position:absolute;top:-140px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 68%);pointer-events:none}
+    .single-hero .container{position:relative;z-index:2;display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
+    .single-cover{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#0b1f5c 0%,#071226 100%);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+    .single-cover img{width:100%;height:100%;object-fit:cover}
+    .single-cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;color:#fff}
+    .single-cover-fallback .sc-icon{font-size:44px;color:#7db1ff;margin-bottom:14px}
+    .single-cover-fallback strong{font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.15;letter-spacing:-.025em}
+    .single-info .eyebrow{color:rgba(255,255,255,.86)}
+    .single-info .eyebrow::before{background:#79b0ff}
+    .single-info h1{font-family:var(--font-display);font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.035em;margin-bottom:10px;text-wrap:balance}
+    .single-info .single-subtitle{font-size:16px;color:rgba(255,255,255,.86);margin-bottom:10px}
+    .single-info .single-author{font-size:14px;color:rgba(255,255,255,.76);margin-bottom:18px}
+    .single-info .single-author strong{color:#fff;font-weight:700}
+    .single-info .single-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .single-body{background:var(--bg-white);padding:60px 0 90px}
+    .single-content{max-width:760px;margin:0 auto;font-size:17px;line-height:1.8;color:var(--ink)}
+    .single-content h2{font-family:var(--font-display);font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:36px 0 14px;color:var(--ink)}
+    .single-content p{margin-bottom:18px}
+    .single-content .lessons{list-style:none;padding:0;margin:0 0 24px}
+    .single-content .lessons li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-light);font-size:15.5px;line-height:1.65}
+    .single-content .lessons li:last-child{border-bottom:0}
+    .single-content .lessons li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;color:var(--blue);font-size:12px;margin-top:6px;flex-shrink:0}
+    .single-back{max-width:760px;margin:44px auto 0;text-align:center}
+
+    /* Footer */
+    .site-footer{background:var(--bg-dark);color:#fff;padding:56px 0 0;line-height:1.7}
+    .footer-top{display:grid;grid-template-columns:1.4fr .8fr .9fr 1.1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .footer-brand p{margin-top:14px;max-width:260px;font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.65}
+    .footer-top h4{font-family:var(--font-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px}
+    .footer-top>div:not(.footer-brand):not(.footer-callout) a{display:block;font-size:13.5px;color:rgba(255,255,255,.8);margin-bottom:8px;transition:color .2s ease}
+    .footer-top>div a:hover{color:#79b0ff}
+    .footer-socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .footer-socials a{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:inline-flex!important;align-items:center;justify-content:center;margin:0!important;font-size:14px!important;color:#fff!important;transition:background .2s ease,transform .2s ease}
+    .footer-socials a:hover{background:var(--blue)!important;border-color:var(--blue);transform:translateY(-2px)}
+    .footer-callout{padding:20px;border-radius:18px;background:linear-gradient(135deg,rgba(26,102,255,.16),rgba(26,102,255,.04));border:1px solid rgba(121,176,255,.28)}
+    .footer-callout span{display:block;font-size:10px;font-weight:800;letter-spacing:.18em;color:#79b0ff;margin-bottom:10px}
+    .footer-callout strong{display:block;font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:#fff}
+    .footer-callout-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700;color:#79b0ff;transition:gap .2s ease,color .2s ease}
+    .footer-callout-link:hover{gap:12px;color:#fff}
+    .footer-bottom{padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;color:rgba(255,255,255,.5);flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .books-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-top{grid-template-columns:repeat(2,1fr)}
+      .single-hero .container{grid-template-columns:220px 1fr;gap:32px}
+    }
+    @media (max-width:900px){
+      .container{width:min(var(--container),calc(100% - 40px))}
+      .menu-toggle{display:inline-flex}
+      .nav-links{position:fixed;top:72px;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;padding:18px;border-radius:20px;background:rgba(8,12,20,.97);border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow-card);opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .25s ease}
+      .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
+      .nav-links>a:not(.nav-cta){padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+      .nav-links>a.active:not(.nav-cta)::after{display:none}
+      .nav-cta{margin-top:10px;justify-content:center}
+      .page-hero{padding:120px 0 70px}
+      .single-hero{padding:110px 0 60px}
+      .single-hero .container{grid-template-columns:1fr;gap:28px}
+      .single-cover{max-width:220px;margin:0 auto}
+    }
+    @media (max-width:620px){
+      .container{width:min(var(--container),calc(100% - 32px))}
+      .books-grid{grid-template-columns:1fr}
+      .footer-top{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;align-items:flex-start}
+      .single-body{padding:44px 0 70px}
+      .single-content{font-size:16px}
+      .single-content .lessons li{font-size:15px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      .state-box .spinner{animation:none;border-top-color:var(--line-light)}
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Success Mindset home">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="images/logo.png" alt="Success Mindset Logo" width="38" height="38"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+            <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SUCCESS <em>MINDSET</em></strong>
+          <small>WYCLIFF MAKAKALA</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a class="active" href="books.html" aria-current="page">Books</a>
+        <a href="resources.html">Resources</a>
+        <a href="blog.html">Blog</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+        <a class="nav-cta" href="contact.html">Get in Touch <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- LIST VIEW -->
+    <div class="list-view" id="listView">
+      <section class="page-hero">
+        <div class="container">
+          <div class="eyebrow light">Books &amp; Publications</div>
+          <h1>Books that <span>shape the mindset.</span></h1>
+          <p data-sm="booksIntro">Practical guides on mindset, productivity, leadership and sustainable growth — written by Wycliff Makakala.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="books-grid" id="booksGrid" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SINGLE BOOK VIEW -->
+    <div class="single-view" id="singleView"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Success Mindset home">
+            <span class="brand-symbol" aria-hidden="true">
+              <img src="images/logo.png" alt="Success Mindset Logo" width="38" height="38"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+                <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <strong>SUCCESS <em>MINDSET</em></strong>
+              <small>WYCLIFF MAKAKALA</small>
+            </span>
+          </a>
+          <p data-sm="tagline">Empowering youths, entrepreneurs and leaders to think better, lead stronger and grow sustainably.</p>
+          <div class="footer-socials">
+            <a data-sm-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp Channel" title="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+            <a data-sm-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a data-sm-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a data-sm-social="x" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a data-sm-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a data-sm-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a data-sm-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a data-sm-social="threads" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
+            <a data-sm-social="email" aria-label="Gmail" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
+            <a data-sm-social="phone" aria-label="Phone" title="Phone"><i class="fa-solid fa-phone"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <a href="about.html">About Us</a>
+          <a href="programs.html">Programs</a>
+          <a href="books.html">Books</a>
+          <a href="resources.html">Resources</a>
+          <a href="blog.html">Blog</a>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <a href="leadership.html">Leadership</a>
+          <a href="stories.html">Success Stories</a>
+          <a href="events.html">Events</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-callout">
+          <span>READY TO GROW?</span>
+          <strong>Let's build your success mindset together.</strong>
+          <a class="footer-callout-link" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Success Mindset. All rights reserved.</span>
+        <span>Founded by Wycliff Makakala</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    'use strict';
+
+    /* =========================================================
+       STATE
+    ========================================================= */
+    var BOOKS = [];
+    var SETTINGS = {};
+    var LOAD_ERROR = null;
+
+    /* =========================================================
+       HEADER / MENU / YEAR
+    ========================================================= */
+    function initHeader(){
+      var menuToggle = document.getElementById('menuToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks){
+        menuToggle.addEventListener('click', function(){
+          var open = navLinks.classList.toggle('open');
+          menuToggle.classList.toggle('open', open);
+          menuToggle.setAttribute('aria-expanded', open);
+          document.body.classList.toggle('menu-open', open);
+        });
+        Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function(a){
+          a.addEventListener('click', function(){
+            navLinks.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded','false');
+            document.body.classList.remove('menu-open');
+          });
+        });
+      }
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    /* =========================================================
+       HELPERS
+    ========================================================= */
+    function e(str){
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    function availabilityMeta(a){
+      switch(a){
+        case 'coming_soon': return { cls:'soon',     label:'Coming Soon',  icon:'fa-clock' };
+        case 'out_of_stock': return { cls:'out',     label:'Out of Stock', icon:'fa-ban' };
+        case 'preorder': return { cls:'preorder',    label:'Pre-order',    icon:'fa-star' };
+        default: return { cls:'available',           label:'Available',    icon:'fa-circle' };
+      }
+    }
+
+    function whatsappLink(book){
+      var num = SETTINGS.whatsappNumber || SETTINGS.phone || '';
+      // Prefer a raw phone number for wa.me — strip non-digits
+      var digits = String(num).replace(/\D/g, '');
+      // If SETTINGS.whatsapp looks like a URL (channel), fall back to phone
+      if (!digits) digits = '265000000000';
+      var msg = book.whatsappMessage
+        || ('Hi, I would like to enquire about: ' + book.title
+            + (book.author ? ' by ' + book.author : ''));
+      return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg);
+    }
+
+    /* =========================================================
+       DATA LOADERS
+    ========================================================= */
+    async function loadBooks(){
+      LOAD_ERROR = null;
+      try {
+        var res = await fetch('books.php', { credentials: 'omit' });
+        if (!res.ok) throw new Error('books.php returned HTTP ' + res.status);
+        var payload = await res.json();
+        if (payload.error) throw new Error(payload.error);
+        BOOKS = Array.isArray(payload.books) ? payload.books : [];
+        SETTINGS = payload.settings || {};
+      } catch (err) {
+        console.error('[books] Failed to load:', err);
+        LOAD_ERROR = err.message || 'Could not load books.';
+        BOOKS = [];
+      }
+    }
+
+    async function loadSingleBook(slug){
+      LOAD_ERROR = null;
+      try {
+        var res = await fetch('books.php?slug=' + encodeURIComponent(slug), { credentials: 'omit' });
+        if (res.status === 404) { BOOKS = []; return null; }
+        if (!res.ok) throw new Error('books.php returned HTTP ' + res.status);
+        var payload = await res.json();
+        if (payload.error) throw new Error(payload.error);
+        SETTINGS = payload.settings || {};
+        return payload.book || null;
+      } catch (err) {
+        console.error('[books] Failed to load single book:', err);
+        LOAD_ERROR = err.message || 'Could not load book.';
+        return null;
+      }
+    }
+
+    /* =========================================================
+       FILL DATA ATTRIBUTES
+    ========================================================= */
+    function fillDataAttrs(){
+      document.querySelectorAll('[data-sm]').forEach(function(el){
+        var key = el.getAttribute('data-sm');
+        var val = SETTINGS[key];
+        if (val != null && val !== '') el.textContent = val;
+      });
+
+      document.querySelectorAll('[data-sm-social]').forEach(function(el){
+        var key = el.getAttribute('data-sm-social');
+        var val = SETTINGS[key];
+        if (!val) { el.style.display = 'none'; return; }
+
+        if (key === 'email') {
+          el.setAttribute('href', 'mailto:' + val);
+        } else if (key === 'phone') {
+          el.setAttribute('href', 'tel:' + val.replace(/\s+/g, ''));
+        } else {
+          el.setAttribute('href', val);
+        }
+      });
+    }
+
+    /* =========================================================
+       LIST VIEW RENDER
+    ========================================================= */
+    var booksGrid = document.getElementById('booksGrid');
+    var listView = document.getElementById('listView');
+    var singleView = document.getElementById('singleView');
+
+    function renderLoading(){
+      if (booksGrid) {
+        booksGrid.innerHTML =
+          '<div class="state-box">' +
+            '<div class="spinner"></div>' +
+            '<p>Loading books…</p>' +
+          '</div>';
+      }
+      if (singleView) {
+        listView.classList.add('hidden');
+        singleView.classList.add('active');
+        singleView.innerHTML =
+          '<section class="page-hero">' +
+            '<div class="container" style="text-align:center;">' +
+              '<div class="spinner" style="width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;margin:0 auto 18px;animation:spin 0.8s linear infinite;"></div>' +
+              '<p style="color:rgba(255,255,255,.86);">Loading book…</p>' +
+            '</div>' +
+          '</section>';
+      }
+    }
+
+    function renderError(msg){
+      if (booksGrid) {
+        booksGrid.innerHTML =
+          '<div class="state-box error">' +
+            '<i class="fa-solid fa-triangle-exclamation"></i>' +
+            '<div class="err-body">' +
+              '<strong>Could not load books</strong>' +
+              '<p>' + e(msg) + '</p>' +
+              '<p>Check that <code>books.php</code> is deployed and your database has at least one published book.</p>' +
+              '<button id="retryBooks"><i class="fa-solid fa-rotate-right"></i> Retry</button>' +
+            '</div>' +
+          '</div>';
+
+        setTimeout(function(){
+          var r = document.getElementById('retryBooks');
+          if (r) r.addEventListener('click', bootList);
+        }, 0);
+      }
+    }
+
+    function renderEmpty(){
+      if (!booksGrid) return;
+      booksGrid.innerHTML =
+        '<div class="state-box">' +
+          '<i class="fa-solid fa-book-open"></i>' +
+          '<h3>No books published yet</h3>' +
+          '<p>Books will appear here once they are added and published in the admin console.</p>' +
+        '</div>';
+    }
+
+    function renderBooksGrid(){
+      if (!booksGrid) return;
+      if (LOAD_ERROR) { renderError(LOAD_ERROR); return; }
+      if (!BOOKS.length) { renderEmpty(); return; }
+
+      booksGrid.innerHTML = BOOKS.map(function(b){
+        var a = availabilityMeta(b.availability);
+        var href = 'books.html?slug=' + encodeURIComponent(b.slug);
+        var actions = '';
+
+        if (b.buyUrl && b.availability === 'available'){
+          actions += '<a class="book-btn book-btn-primary" href="' + e(b.buyUrl) + '" target="_blank" rel="noopener"><i class="fa-solid fa-cart-shopping"></i> Buy</a>';
+        }
+        actions += '<a class="book-btn book-btn-wa" href="' + e(whatsappLink(b)) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Enquire</a>';
+        actions += '<a class="book-btn book-btn-ghost" href="' + href + '">Details <i class="fa-solid fa-arrow-right"></i></a>';
+
+        return '' +
+          '<article class="book-card">' +
+            '<a class="book-cover" href="' + href + '" aria-label="' + e(b.title) + '">' +
+              (b.cover ? '<img src="' + e(b.cover) + '" alt="' + e(b.title) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' : '') +
+              '<div class="book-cover-fallback" style="' + (b.cover ? 'display:none;' : '') + '">' +
+                '<div class="bc-icon"><i class="fa-solid fa-book-open"></i></div>' +
+                '<strong>' + e(b.title) + '</strong>' +
+                (b.subtitle ? '<small>' + e(b.subtitle) + '</small>' : '') +
+              '</div>' +
+            '</a>' +
+            '<div class="book-body">' +
+              '<div class="book-meta">' +
+                '<span class="book-status ' + a.cls + '"><i class="fa-solid ' + a.icon + '"></i> ' + a.label + '</span>' +
+              '</div>' +
+              '<h3>' + e(b.title) + '</h3>' +
+              (b.subtitle ? '<div class="book-subtitle">' + e(b.subtitle) + '</div>' : '') +
+              (b.author ? '<div class="book-author">by ' + e(b.author) + '</div>' : '') +
+              '<p>' + e(b.description || '') + '</p>' +
+              '<div class="book-actions">' + actions + '</div>' +
+            '</div>' +
+          '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       SINGLE BOOK VIEW
+    ========================================================= */
+    function renderSingle(book){
+      if (!book){
+        document.title = 'Book not found | Success Mindset';
+        listView.classList.add('hidden');
+        singleView.classList.add('active');
+        singleView.innerHTML =
+          '<section class="page-hero">' +
+            '<div class="container">' +
+              '<div class="eyebrow light">Books</div>' +
+              '<h1>Book not found</h1>' +
+              '<p style="margin-top:14px;color:rgba(255,255,255,.86);">That book could not be found. Return to the catalogue to see what is available.</p>' +
+              '<div style="margin-top:22px;"><a class="btn btn-blue" href="books.html">Back to Books <span class="btn-circle"><i class="fa-solid fa-arrow-left"></i></span></a></div>' +
+            '</div>' +
+          '</section>';
+        return;
+      }
+
+      document.title = book.title + ' | Books — Success Mindset';
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', (book.description || '').slice(0, 160));
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', 'https://yourdomain.com/books.html?slug=' + book.slug);
+
+      var ld = {
+        "@context":"https://schema.org",
+        "@type":"Book",
+        "name": book.title,
+        "author": { "@type":"Person", "name": book.author || "Wycliff Makakala" },
+        "description": book.description || "",
+        "image": book.cover ? ('https://yourdomain.com/' + book.cover.replace(/^\/+/, '')) : undefined
+      };
+      var ldScript = document.createElement('script');
+      ldScript.type = 'application/ld+json';
+      ldScript.textContent = JSON.stringify(ld);
+      document.head.appendChild(ldScript);
+
+      var a = availabilityMeta(book.availability);
+      var lessons = (book.keyLessons || []).filter(Boolean);
+
+      var actions = '';
+      if (book.buyUrl && book.availability === 'available'){
+        actions += '<a class="btn btn-blue" href="' + e(book.buyUrl) + '" target="_blank" rel="noopener">Buy Now <span class="btn-circle"><i class="fa-solid fa-cart-shopping"></i></span></a>';
+      }
+      actions += '<a class="btn btn-wa" href="' + e(whatsappLink(book)) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp</a>';
+      if (book.sampleUrl){
+        actions += '<a class="btn btn-ghost" href="' + e(book.sampleUrl) + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> Read Sample</a>';
+      }
+
+      listView.classList.add('hidden');
+      singleView.classList.add('active');
+
+      singleView.innerHTML =
+        '<section class="single-hero">' +
+          '<div class="container">' +
+            '<div class="single-cover">' +
+              (book.cover ? '<img src="' + e(book.cover) + '" alt="' + e(book.title) + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' : '') +
+              '<div class="single-cover-fallback" style="' + (book.cover ? 'display:none;' : '') + '">' +
+                '<div class="sc-icon"><i class="fa-solid fa-book-open"></i></div>' +
+                '<strong>' + e(book.title) + '</strong>' +
+              '</div>' +
+            '</div>' +
+            '<div class="single-info">' +
+              '<div class="eyebrow light">Book</div>' +
+              '<div class="book-status ' + a.cls + '" style="background:rgba(255,255,255,.16);color:#fff;"><i class="fa-solid ' + a.icon + '"></i> ' + a.label + '</div>' +
+              '<h1>' + e(book.title) + '</h1>' +
+              (book.subtitle ? '<p class="single-subtitle">' + e(book.subtitle) + '</p>' : '') +
+              (book.author ? '<p class="single-author">By <strong>' + e(book.author) + '</strong></p>' : '') +
+              '<div class="single-actions">' + actions + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+        '<section class="single-body">' +
+          '<div class="container">' +
+            '<div class="single-content">' +
+              (book.description ? '<p class="lead">' + e(book.description) + '</p>' : '') +
+              (lessons.length
+                ? '<h2>Key Lessons</h2><ul class="lessons">' + lessons.map(function(l){ return '<li>' + e(l) + '</li>'; }).join('') + '</ul>'
+                : '') +
+              '<div class="single-back">' +
+                '<a class="btn btn-blue" href="books.html"><span>Back to Books</span><span class="btn-circle"><i class="fa-solid fa-arrow-left"></i></span></a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    }
+
+    /* =========================================================
+       BOOT
+    ========================================================= */
+    async function bootList(){
+      singleView.classList.remove('active');
+      listView.classList.remove('hidden');
+      renderLoading();
+      await loadBooks();
+      fillDataAttrs();
+      if (LOAD_ERROR) renderError(LOAD_ERROR);
+      else renderBooksGrid();
+    }
+
+    async function bootSingle(slug){
+      renderLoading();
+      var book = await loadSingleBook(slug);
+      fillDataAttrs();
+      if (LOAD_ERROR) {
+        renderSingle(null);
+        return;
+      }
+      if (!book) {
+        renderSingle(null);
+        return;
+      }
+      renderSingle(book);
+    }
+
+    function boot(){
+      initHeader();
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get('slug');
+      if (slug) bootSingle(slug);
+      else bootList();
+      document.documentElement.classList.remove('no-js');
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+  </script>
+</body>
+</html>

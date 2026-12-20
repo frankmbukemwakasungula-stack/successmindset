@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console | Success Mindset — Wycliff Makakala</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #05070b;
+      --bg-panel: #0b111c;
+      --bg-panel-2: #101827;
+      --bg-input: rgba(255, 255, 255, 0.045);
+      --bg-input-focus: rgba(255, 255, 255, 0.09);
+
+      --white: #ffffff;
+      --white-soft: rgba(255, 255, 255, 0.86);
+      --white-muted: rgba(255, 255, 255, 0.68);
+      --white-faint: rgba(255, 255, 255, 0.42);
+
+      --blue: #1a66ff;
+      --blue-hover: #0f56e3;
+      --blue-soft: rgba(26, 102, 255, 0.22);
+      --cyan: #79b0ff;
+      --gold: #f4b942;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.22);
+      --amber-soft: rgba(244, 185, 66, 0.18);
+
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.2);
+
+      --radius-xl: 22px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+
+      --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: #05080f;
+      color: var(--white);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    img { display: block; max-width: 100%; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .login-gate {
+      position: fixed; inset: 0; z-index: 5000;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(26, 102, 255, 0.34), transparent 42%),
+        linear-gradient(135deg, #05070b 0%, #091530 55%, #0d3199 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .login-gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .login-box {
+      width: min(430px, 100%); padding: 38px; border-radius: 24px;
+      background: rgba(8, 13, 23, 0.9);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow); backdrop-filter: blur(20px);
+    }
+
+    .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+
+    .brand-symbol {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--line-strong);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .brand-symbol img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-copy strong { font-family: var(--font-display); font-size: 17px; font-weight: 800; display: block; }
+    .brand-copy em { font-style: normal; color: var(--cyan); }
+    .brand-copy small { font-size: 9px; letter-spacing: 0.16em; color: var(--white-muted); font-weight: 700; }
+
+    .login-box h2 { font-family: var(--font-display); font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .login-box p { font-size: 13.5px; color: var(--white-muted); margin-bottom: 22px; }
+
+    .login-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .login-field label { font-size: 12px; font-weight: 700; color: var(--white-soft); }
+    .password-wrap { position: relative; }
+    .login-field input {
+      width: 100%;
+      padding: 12px 44px 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-input); color: #fff; font-size: 14px;
+    }
+    .login-field input:focus { outline: none; border-color: var(--cyan); background: var(--bg-input-focus); }
+    .pw-toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--white-muted);
+    }
+    .pw-toggle:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+    .login-error { color: #fca5a5; font-size: 12.5px; margin-bottom: 10px; display: none; }
+    .login-error.show { display: block; }
+
+    .login-btn {
+      width: 100%; padding: 13px; border-radius: var(--radius-pill);
+      background: var(--blue); color: #fff; font-weight: 700; font-size: 14px;
+      box-shadow: 0 10px 26px rgba(26, 102, 255, 0.4);
+      transition: var(--transition);
+    }
+    .login-btn:hover { background: var(--blue-hover); }
+    .login-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .login-hint {
+      margin-top: 16px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+      font-size: 12px; color: var(--white-muted); text-align: center;
+    }
+    .login-hint strong { color: #fff; }
+
+    .admin-shell { display: grid; grid-template-columns: 285px 1fr; min-height: 100vh; }
+
+    .sidebar {
+      background: var(--bg-dark); border-right: 1px solid var(--line);
+      padding: 18px 13px; display: flex; flex-direction: column; gap: 14px;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 10px; padding: 2px 6px; }
+
+    .admin-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border-radius: 99px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(121, 176, 255, 0.35);
+      color: var(--cyan); font-size: 10px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; width: fit-content;
+    }
+
+    .side-nav {
+      display: grid; gap: 3px; flex: 1;
+      overflow-y: auto; padding-right: 2px;
+    }
+
+    .side-link {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 11px; border-radius: 10px;
+      font-size: 12.8px; font-weight: 600;
+      color: rgba(255, 255, 255, 0.74);
+      transition: var(--transition);
+      text-align: left; width: 100%;
+    }
+    .side-link:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .side-link.active { background: var(--blue); color: #fff; box-shadow: 0 8px 18px rgba(26, 102, 255, 0.35); }
+
+    .side-link .count {
+      font-size: 10px; padding: 2px 6px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14); font-weight: 700;
+    }
+    .side-link .count.alert {
+      background: var(--gold); color: #1a1205;
+    }
+
+    .side-footer { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+    .side-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 10px; border-radius: 10px;
+      font-size: 11.8px; font-weight: 700;
+      border: 1px solid var(--line); color: var(--white-soft);
+      transition: var(--transition); text-align: center;
+    }
+    .side-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .side-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .side-btn.primary:hover { background: var(--blue-hover); }
+    .side-btn.danger:hover { background: var(--red-soft); border-color: var(--red); color: #fca5a5; }
+
+    .main-area { padding: 22px 30px 70px; min-width: 0; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px;
+      border-bottom: 1px solid var(--line); margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-family: var(--font-display); font-size: clamp(21px, 2.8vw, 29px); font-weight: 800; letter-spacing: -0.03em; }
+    .topbar p { font-size: 12.8px; color: var(--white-muted); margin-top: 2px; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: var(--radius-pill);
+      font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line); color: #fff;
+      transition: var(--transition);
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.13); }
+    .pill-btn.blue { background: var(--blue); border-color: var(--blue); box-shadow: 0 8px 20px rgba(26, 102, 255, 0.35); }
+    .pill-btn.blue:hover { background: var(--blue-hover); }
+    .pill-btn.red { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .pill-btn.green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+
+    .admin-view { display: none; }
+    .admin-view.active { display: block; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 20px; }
+
+    .stat-card { padding: 17px; border-radius: var(--radius-lg); background: var(--bg-panel); border: 1px solid var(--line); }
+    .stat-card .label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white-muted); }
+    .stat-card strong { display: block; font-family: var(--font-display); font-size: 31px; font-weight: 800; letter-spacing: -0.03em; margin: 5px 0 3px; color: #fff; }
+    .stat-card small { font-size: 11.5px; color: var(--white-muted); }
+
+    .panel { background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 21px; margin-bottom: 20px; }
+
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .panel-head h2 { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+    .panel-head p { font-size: 12.3px; color: var(--white-muted); margin-top: 2px; }
+
+    .search-box { position: relative; min-width: 210px; }
+    .search-box i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--white-faint); font-size: 12px; }
+    .search-box input {
+      width: 100%; padding: 8px 12px 8px 33px;
+      border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg-input); color: #fff; font-size: 12.3px;
+    }
+    .search-box input:focus { outline: none; border-color: var(--cyan); background: var(--bg-input-focus); }
+
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-tab {
+      padding: 6px 12px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line); color: var(--white-muted);
+    }
+    .filter-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .item-list { display: grid; gap: 10px; }
+
+    .item-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 14px; padding: 13px 15px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--line);
+      transition: var(--transition);
+      min-width: 0;
+    }
+    .item-row:hover { border-color: rgba(121, 176, 255, 0.35); background: rgba(255, 255, 255, 0.052); }
+    .item-row.dragging { opacity: 0.45; }
+    .item-row.drag-over { border-color: var(--cyan); border-style: dashed; }
+
+    .drag-handle {
+      cursor: grab; padding: 6px 4px; color: var(--white-faint);
+      font-size: 13px; user-select: none; flex-shrink: 0;
+      display: inline-flex; align-items: center;
+    }
+    .drag-handle:hover { color: #fff; }
+    .drag-handle:active { cursor: grabbing; }
+
+    .item-row-main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1; }
+
+    .item-thumb { width: 92px; height: 58px; border-radius: 9px; overflow: hidden; background: #0b1d42; flex-shrink: 0; border: 1px solid var(--line); }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .item-info { min-width: 0; overflow-wrap: anywhere; }
+    .item-info h3 { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .item-info p { font-size: 12.3px; color: var(--white-muted); line-height: 1.45; }
+
+    .item-tag {
+      display: inline-block; margin-top: 5px;
+      padding: 2px 8px; border-radius: 99px;
+      background: var(--blue-soft); color: var(--cyan);
+      font-size: 9.8px; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .item-tag.green { background: var(--green-soft); color: #6ee7b7; }
+    .item-tag.gold { background: var(--amber-soft); color: #fcd34d; }
+    .item-tag.red { background: var(--red-soft); color: #fca5a5; }
+    .item-tag.draft { background: rgba(255,255,255,0.08); color: var(--white-muted); }
+
+    .item-actions { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+
+    .icon-btn {
+      width: 31px; height: 31px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line); color: var(--white-soft);
+      font-size: 12px; transition: var(--transition);
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .icon-btn.danger:hover { background: var(--red-soft); border-color: var(--red); color: #fca5a5; }
+
+    .empty-state {
+      text-align: center; padding: 38px 20px;
+      color: var(--white-muted); font-size: 13px;
+      border: 1px dashed var(--line); border-radius: 14px;
+      background: rgba(255,255,255,0.02);
+    }
+    .empty-state i { font-size: 24px; color: var(--white-faint); margin-bottom: 10px; display: block; }
+    .empty-state strong { display: block; color: #fff; font-size: 14px; margin-bottom: 4px; }
+    .empty-state .pill-btn { margin-top: 14px; }
+
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .media-card { border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+    .media-card-preview { height: 130px; background: #0b1d42; overflow: hidden; position: relative; }
+    .media-card-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .media-card-body { padding: 13px; }
+    .media-card-body strong { display: block; font-size: 13px; color: #fff; margin-bottom: 3px; }
+    .media-card-body code { font-size: 11px; color: var(--cyan); word-break: break-all; display: block; margin-bottom: 8px; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 4000;
+      background: rgba(3, 6, 12, 0.86); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px; opacity: 0; visibility: hidden;
+      transition: all 0.22s ease;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal-box {
+      width: min(640px, 100%); max-height: 90vh; overflow-y: auto;
+      padding: 26px; border-radius: 22px; background: #0c1422;
+      border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-head h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+    .modal-close { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--white-soft); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-input); color: #fff; font-size: 13px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cyan); background: var(--bg-input-focus); }
+    .field select option { background: #0c1422; color: #fff; }
+    .field .hint { font-size: 11px; color: var(--white-muted); }
+    .field .counter { font-size: 10.5px; color: var(--white-faint); text-align: right; }
+
+    .modal-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 9px; margin-top: 8px; }
+
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 4500;
+      background: rgba(3, 6, 12, 0.7); backdrop-filter: blur(6px);
+      opacity: 0; visibility: hidden; transition: all 0.25s ease;
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 4600;
+      width: min(520px, 100%);
+      background: #0c1422; border-left: 1px solid var(--line-strong);
+      box-shadow: -20px 0 50px rgba(0,0,0,0.5);
+      transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .drawer-head h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+    .drawer-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+    .detail-row { margin-bottom: 14px; }
+    .detail-row .k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white-muted); margin-bottom: 4px; }
+    .detail-row .v { font-size: 13.5px; color: #fff; overflow-wrap: anywhere; }
+    .detail-row .v.pre { white-space: pre-wrap; line-height: 1.55; }
+
+    .timeline { display: grid; gap: 0; margin-top: 8px; }
+    .timeline-item { display: flex; gap: 10px; padding: 9px 0; border-left: 2px solid var(--line); padding-left: 14px; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -5px; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+    .timeline-item .t { font-size: 11px; color: var(--white-faint); }
+    .timeline-item .d { font-size: 12.5px; color: var(--white-soft); }
+
+    .palette-overlay {
+      position: fixed; inset: 0; z-index: 4800;
+      background: rgba(3, 6, 12, 0.72); backdrop-filter: blur(6px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 90px 18px 18px;
+      opacity: 0; visibility: hidden; transition: all 0.2s ease;
+    }
+    .palette-overlay.open { opacity: 1; visibility: visible; }
+    .palette {
+      width: min(580px, 100%);
+      background: #0c1422; border: 1px solid var(--line-strong);
+      border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .palette-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .palette-input-wrap i { color: var(--white-faint); font-size: 14px; }
+    .palette-input-wrap input {
+      flex: 1; background: transparent; border: 0; outline: none;
+      color: #fff; font-size: 14.5px;
+    }
+    .palette-list { max-height: 360px; overflow-y: auto; padding: 6px; }
+    .palette-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: 10px;
+      font-size: 13px; color: var(--white-soft);
+      width: 100%; text-align: left;
+    }
+    .palette-item:hover, .palette-item.selected { background: rgba(121, 176, 255, 0.14); color: #fff; }
+    .palette-item i { width: 18px; color: var(--cyan); font-size: 12px; }
+    .palette-item .sub { margin-left: auto; font-size: 11px; color: var(--white-faint); }
+    .palette-empty { padding: 22px; text-align: center; color: var(--white-muted); font-size: 12.5px; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 6000;
+      padding: 11px 17px; border-radius: 11px;
+      background: var(--blue); color: #fff;
+      font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(26, 102, 255, 0.45);
+      opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { background: var(--red); box-shadow: 0 12px 30px rgba(239,68,68,0.45); }
+
+    .booking-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 4px 0 16px; }
+    .booking-toolbar .search-box { flex: 1; min-width: 230px; }
+    .booking-toolbar select { min-width: 145px; }
+    .booking-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .booking-table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 12px; }
+    .booking-table th, .booking-table td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .booking-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white-muted); background: rgba(255, 255, 255, 0.035); white-space: nowrap; }
+    .booking-table td { color: var(--white-soft); }
+    .booking-table tr:last-child td { border-bottom: 0; }
+    .booking-table .contact-name { font-weight: 700; color: var(--white); }
+    .booking-table .subline { display: block; color: var(--white-muted); font-size: 11px; margin-top: 3px; }
+    .booking-table .reference { font-family: monospace; color: var(--cyan); white-space: nowrap; }
+    .booking-table select { max-width: 132px; }
+    .booking-footnote { margin-top: 13px; color: var(--white-faint); font-size: 11px; line-height: 1.5; }
+    .booking-empty { text-align: center !important; padding: 28px !important; color: var(--white-muted) !important; }
+
+    .crm-status-select { background: var(--bg-input); color: var(--white); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 9px; font: inherit; font-size: 11px; }
+    .crm-status-select option { background: var(--bg-panel); color: var(--white); }
+
+    .confirm-overlay {
+      position: fixed; inset: 0; z-index: 4900;
+      background: rgba(3, 6, 12, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px; opacity: 0; visibility: hidden; transition: all 0.2s ease;
+    }
+    .confirm-overlay.open { opacity: 1; visibility: visible; }
+    .confirm-box {
+      width: min(400px, 100%); padding: 24px; border-radius: 18px;
+      background: #0c1422; border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+    }
+    .confirm-box h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .confirm-box p { font-size: 13px; color: var(--white-muted); margin-bottom: 18px; line-height: 1.5; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .help-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; background: rgba(255,255,255,0.04); border-radius: 8px; font-size: 12px; }
+    .help-row kbd { font-family: monospace; font-size: 11px; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.1); border: 1px solid var(--line); color: #fff; }
+
+    .drop-zone {
+      border: 1.5px dashed var(--line-strong); border-radius: 12px;
+      padding: 22px; text-align: center; color: var(--white-muted);
+      font-size: 12.5px; transition: var(--transition);
+      cursor: pointer;
+    }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: var(--cyan); background: rgba(121,176,255,0.06); color: #fff; }
+    .drop-zone i { font-size: 20px; color: var(--cyan); display: block; margin-bottom: 8px; }
+
+    @media (max-width: 1080px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .side-nav { grid-template-columns: repeat(2, 1fr); }
+      .main-area { padding: 16px 13px 48px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: 1fr; }
+      .item-row { flex-direction: column; }
+      .item-actions { align-self: flex-end; }
+      .help-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .sidebar, .topbar, .login-gate, .modal-overlay, .drawer-overlay, .drawer,
+      .palette-overlay, .toast, .confirm-overlay, .side-footer, .item-actions,
+      .booking-toolbar, .panel-head .pill-btn, .pill-btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      .admin-shell { display: block; }
+      .main-area { padding: 0; }
+      .panel { border: 1px solid #ccc; background: #fff; box-shadow: none; }
+      .booking-table th, .booking-table td { color: #000; border-color: #ccc; }
+      .booking-table .reference { color: #000; }
+      .drawer { position: static; width: 100%; transform: none; border: 0; box-shadow: none; }
+      .drawer-overlay { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN GATE -->
+  <div class="login-gate" id="loginGate">
+    <form class="login-box" id="loginForm" autocomplete="off">
+      <div class="login-brand">
+        <span class="brand-symbol">
+          <img src="images/logo.png" alt="Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+            <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SUCCESS <em>MINDSET</em></strong>
+          <small>WYCLIFF MAKAKALA</small>
+        </span>
+      </div>
+
+      <h2>Admin Sign In</h2>
+      <p>Enter your console password to manage the entire Success Mindset website.</p>
+
+      <div class="login-error" id="loginError" role="alert">Incorrect password. Try again.</div>
+
+      <div class="login-field">
+        <label for="adminPass">Password</label>
+        <div class="password-wrap">
+          <input id="adminPass" type="password" placeholder="Enter password" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn" id="loginSubmit">
+        Unlock Console <i class="fa-solid fa-arrow-right" style="margin-left:6px;"></i>
+      </button>
+
+      <div class="login-hint">
+        Admin access is currently running in temporary browser-only mode.
+      </div>
+    </form>
+  </div>
+
+  <!-- ADMIN SHELL -->
+  <div class="admin-shell" id="adminShell" hidden>
+
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-symbol">
+          <img src="images/logo.png" alt="Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+            <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SUCCESS <em>MINDSET</em></strong>
+          <small>WYCLIFF MAKAKALA</small>
+        </span>
+      </a>
+
+      <span class="admin-tag"><i class="fa-solid fa-rocket"></i> Enterprise Launch CMS</span>
+
+      <nav class="side-nav" aria-label="Admin navigation" id="sideNav">
+        <button class="side-link active" data-view="overview"><span><i class="fa-solid fa-chart-pie" style="margin-right:7px;"></i> Overview</span></button>
+        <button class="side-link" data-view="videos"><span><i class="fa-brands fa-youtube" style="margin-right:7px;"></i> Videos</span><span class="count" id="countVideos">0</span></button>
+        <button class="side-link" data-view="banners"><span><i class="fa-solid fa-image" style="margin-right:7px;"></i> Banners</span><span class="count" id="countBanners">0</span></button>
+        <button class="side-link" data-view="programs"><span><i class="fa-solid fa-layer-group" style="margin-right:7px;"></i> Programs</span><span class="count" id="countPrograms">0</span></button>
+        <button class="side-link" data-view="books"><span><i class="fa-solid fa-book" style="margin-right:7px;"></i> Books</span><span class="count" id="countBooks">0</span></button>
+        <button class="side-link" data-view="blog"><span><i class="fa-solid fa-pen-nib" style="margin-right:7px;"></i> Blog Posts</span><span class="count" id="countBlog">0</span></button>
+        <button class="side-link" data-view="stories"><span><i class="fa-solid fa-quote-left" style="margin-right:7px;"></i> Stories</span><span class="count" id="countStories">0</span></button>
+        <button class="side-link" data-view="events"><span><i class="fa-regular fa-calendar" style="margin-right:7px;"></i> Events</span><span class="count" id="countEvents">0</span></button>
+        <button class="side-link" data-view="resources"><span><i class="fa-solid fa-newspaper" style="margin-right:7px;"></i> Articles</span><span class="count" id="countResources">0</span></button>
+        <button class="side-link" data-view="principles"><span><i class="fa-solid fa-list-ol" style="margin-right:7px;"></i> 5 Principles</span><span class="count" id="countPrinciples">0</span></button>
+        <button class="side-link" data-view="values"><span><i class="fa-solid fa-gem" style="margin-right:7px;"></i> Core Values</span><span class="count" id="countValues">0</span></button>
+        <button class="side-link" data-view="audience"><span><i class="fa-solid fa-users" style="margin-right:7px;"></i> Who We Serve</span><span class="count" id="countAudience">0</span></button>
+        <button class="side-link" data-view="media"><span><i class="fa-solid fa-photo-film" style="margin-right:7px;"></i> Media Library</span><span class="count" id="countMedia">0</span></button>
+        <button class="side-link" data-view="messages"><span><i class="fa-solid fa-inbox" style="margin-right:7px;"></i> Inbox CRM</span><span class="count" id="countMessages">0</span></button>
+        <button class="side-link" data-view="bookings"><span><i class="fa-solid fa-calendar-check" style="margin-right:7px;"></i> Bookings</span><span class="count" id="countBookings">0</span></button>
+        <button class="side-link" data-view="settings"><span><i class="fa-solid fa-sliders" style="margin-right:7px;"></i> Site Settings</span></button>
+      </nav>
+
+      <div class="side-footer">
+        <a class="side-btn primary" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Site</a>
+        <button class="side-btn" id="exportBtn"><i class="fa-solid fa-download"></i> Export JSON Backup</button>
+        <label class="side-btn" style="cursor:pointer;">
+          <i class="fa-solid fa-upload"></i> Import JSON
+          <input type="file" id="importInput" accept="application/json" style="display:none;">
+        </label>
+        <button class="side-btn danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Lock / Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div>
+          <h1 id="viewTitle">Dashboard Overview</h1>
+          <p id="viewSubtitle">Welcome back, Wycliff. Every section of the Success Mindset platform is managed here.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="pill-btn" id="openPalette" title="Command palette (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass"></i> Search <kbd style="font-family:monospace;font-size:10px;opacity:.6;">⌘K</kbd>
+          </button>
+          <button class="pill-btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled><i class="fa-solid fa-rotate-left"></i></button>
+          <button class="pill-btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" disabled><i class="fa-solid fa-rotate-right"></i></button>
+          <span class="pill-btn" id="savedIndicator" title="Last saved">
+            <i class="fa-solid fa-cloud"></i> <span id="savedText">Saved</span>
+          </span>
+          <a class="pill-btn" href="contact.html" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i> Contact</a>
+          <a class="pill-btn blue" href="index.html" target="_blank" rel="noopener">Homepage <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- 1. OVERVIEW -->
+      <section class="admin-view active" id="view-overview">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="label">YouTube Videos</span><strong id="statVideos">0</strong><small>Managed in Resources player</small></div>
+          <div class="stat-card"><span class="label">Banners &amp; Programs</span><strong id="statBannersPrograms">0</strong><small>Home &amp; Programs page</small></div>
+          <div class="stat-card"><span class="label">Books</span><strong id="statBooks">0</strong><small>Published &amp; drafts</small></div>
+          <div class="stat-card"><span class="label">Blog Posts</span><strong id="statBlog">0</strong><small>Published &amp; drafts</small></div>
+          <div class="stat-card"><span class="label">Stories &amp; Events</span><strong id="statStoriesEvents">0</strong><small>Social proof &amp; workshops</small></div>
+          <div class="stat-card"><span class="label">Inbox Enquiries</span><strong id="statMessages">0</strong><small>Messages from contact form</small></div>
+          <div class="stat-card"><span class="label">Unresolved Enquiries</span><strong id="statPending">0</strong><small>New or in progress</small></div>
+          <div class="stat-card"><span class="label">Bookings</span><strong id="statBookings">0</strong><small>Event and program requests</small></div>
+          <div class="stat-card"><span class="label">Draft Content</span><strong id="statDrafts">0</strong><small>Not yet published</small></div>
+          <div class="stat-card"><span class="label">Media Assets</span><strong id="statMedia">0</strong><small>Local image references</small></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Quick Actions</h2><p>Add content or jump straight to any module.</p></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" id="quickActions">
+            <button class="pill-btn blue" data-open-modal="videos"><i class="fa-solid fa-plus"></i> Add Video</button>
+            <button class="pill-btn" data-open-modal="banners"><i class="fa-solid fa-plus"></i> Add Banner</button>
+            <button class="pill-btn" data-open-modal="programs"><i class="fa-solid fa-plus"></i> Add Program</button>
+            <button class="pill-btn" data-open-modal="books"><i class="fa-solid fa-plus"></i> Add Book</button>
+            <button class="pill-btn" data-open-modal="blog"><i class="fa-solid fa-plus"></i> Add Blog Post</button>
+            <button class="pill-btn" data-open-modal="stories"><i class="fa-solid fa-plus"></i> Add Story</button>
+            <button class="pill-btn" data-open-modal="events"><i class="fa-solid fa-plus"></i> Add Event</button>
+            <button class="pill-btn" data-open-modal="resources"><i class="fa-solid fa-plus"></i> Add Article</button>
+            <button class="pill-btn" data-open-modal="messages"><i class="fa-solid fa-plus"></i> Log Enquiry</button>
+            <button class="pill-btn" data-open-modal="bookings"><i class="fa-solid fa-plus"></i> Add Booking</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>All 10 Official Channels Connected</h2><p>Live in every page footer and contact hub.</p></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px; font-size:11.5px;">
+            <a class="pill-btn" href="https://whatsapp.com/channel/0029VbBKYL0JuyAHBQv0VO0A" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp Channel</a>
+            <a class="pill-btn" href="https://www.facebook.com/wyclif.makakala.5" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" style="color:#1877F2;"></i> Facebook</a>
+            <a class="pill-btn" href="https://x.com/YclifMakakala" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> X (@YclifMakakala)</a>
+            <a class="pill-btn" href="https://vm.tiktok.com/ZS9aPUfw6qmDh-Kjh1b/" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+            <a class="pill-btn" href="https://www.instagram.com/makaclif" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E4405F;"></i> Instagram (@makaclif)</a>
+            <a class="pill-btn" href="https://youtube.com/@wycliffmakakala5954?si=5UPfbnE_jtmNJt1S" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" style="color:#FF0000;"></i> YouTube Channel</a>
+            <a class="pill-btn" href="https://www.linkedin.com/in/wycliff-makakala-960358135" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" style="color:#0A66C2;"></i> LinkedIn</a>
+            <a class="pill-btn" href="https://www.threads.net/@makaclif" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i> Threads</a>
+            <a class="pill-btn" href="mailto:wycliffmakakala@gmail.com"><i class="fa-solid fa-envelope" style="color:#EA4335;"></i> wycliffmakakala@gmail.com</a>
+            <a class="pill-btn" href="#" aria-label="Phone number not configured"><i class="fa-solid fa-phone" style="color:#34A853;"></i> Phone not configured</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Recent Activity</h2><p>Latest changes across the console.</p></div>
+          </div>
+          <div class="item-list" id="activityList"></div>
+        </div>
+      </section>
+
+      <!-- 2. VIDEOS -->
+      <section class="admin-view" id="view-videos">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>YouTube Videos Manager</h2><p>Auto-extracts ID from any youtu.be or youtube.com link. Drag the handle to reorder.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchVideos" placeholder="Search videos..."></div>
+              <button class="pill-btn blue" data-open-modal="videos"><i class="fa-solid fa-plus"></i> Add Video</button>
+            </div>
+          </div>
+          <div class="item-list" id="videoList"></div>
+        </div>
+      </section>
+
+      <!-- 3. BANNERS -->
+      <section class="admin-view" id="view-banners">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Promotional Banners</h2><p>Manage the homepage and resources banners.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchBanners" placeholder="Search banners..."></div>
+              <button class="pill-btn blue" data-open-modal="banners"><i class="fa-solid fa-plus"></i> Add Banner</button>
+            </div>
+          </div>
+          <div class="item-list" id="bannerList"></div>
+        </div>
+      </section>
+
+      <!-- 4. PROGRAMS -->
+      <section class="admin-view" id="view-programs">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Featured Programs</h2><p>Manage the 4 core programs and 1/4 slider content.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchPrograms" placeholder="Search programs..."></div>
+              <button class="pill-btn blue" data-open-modal="programs"><i class="fa-solid fa-plus"></i> Add Program</button>
+            </div>
+          </div>
+          <div class="item-list" id="programList"></div>
+        </div>
+      </section>
+
+      <!-- 5. BOOKS -->
+      <section class="admin-view" id="view-books">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Books Manager</h2><p>Manage every book, cover, availability, and enquiry link. Featured books appear on the homepage.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchBooks" placeholder="Search books..."></div>
+              <button class="pill-btn blue" data-open-modal="books"><i class="fa-solid fa-plus"></i> Add Book</button>
+            </div>
+          </div>
+          <div class="item-list" id="bookList"></div>
+        </div>
+      </section>
+
+      <!-- 6. BLOG -->
+      <section class="admin-view" id="view-blog">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Blog Posts Manager</h2><p>Manage every blog article, cover image, categories, and publication state.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchBlog" placeholder="Search blog posts..."></div>
+              <button class="pill-btn blue" data-open-modal="blog"><i class="fa-solid fa-plus"></i> Add Blog Post</button>
+            </div>
+          </div>
+          <div class="item-list" id="blogList"></div>
+        </div>
+      </section>
+
+      <!-- 7. STORIES -->
+      <section class="admin-view" id="view-stories">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Success Stories</h2><p>Testimonials and transformation stories.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchStories" placeholder="Search stories..."></div>
+              <button class="pill-btn blue" data-open-modal="stories"><i class="fa-solid fa-plus"></i> Add Story</button>
+            </div>
+          </div>
+          <div class="item-list" id="storyList"></div>
+        </div>
+      </section>
+
+      <!-- 8. EVENTS -->
+      <section class="admin-view" id="view-events">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Events &amp; Workshops</h2><p>Upcoming leadership resets, workshops, and youth labs.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchEvents" placeholder="Search events..."></div>
+              <button class="pill-btn blue" data-open-modal="events"><i class="fa-solid fa-plus"></i> Add Event</button>
+            </div>
+          </div>
+          <div class="item-list" id="eventList"></div>
+        </div>
+      </section>
+
+      <!-- 9. ARTICLES / RESOURCES -->
+      <section class="admin-view" id="view-resources">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Articles &amp; Motivational Resources</h2><p>Manage articles, video cards, and reflections.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchResources" placeholder="Search articles..."></div>
+              <button class="pill-btn blue" data-open-modal="resources"><i class="fa-solid fa-plus"></i> Add Article</button>
+            </div>
+          </div>
+          <div class="item-list" id="resourceList"></div>
+        </div>
+      </section>
+
+      <!-- 10. PRINCIPLES -->
+      <section class="admin-view" id="view-principles">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>5 Practical Principles for Young Africans</h2><p>The core productivity framework displayed across the site.</p></div>
+            <button class="pill-btn blue" data-open-modal="principles"><i class="fa-solid fa-plus"></i> Add Principle</button>
+          </div>
+          <div class="item-list" id="principleList"></div>
+        </div>
+      </section>
+
+      <!-- 11. CORE VALUES -->
+      <section class="admin-view" id="view-values">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Core Values</h2><p>Resilience, Discipline, Authenticity, Empowerment, Excellence.</p></div>
+            <button class="pill-btn blue" data-open-modal="values"><i class="fa-solid fa-plus"></i> Add Value</button>
+          </div>
+          <div class="item-list" id="valueList"></div>
+        </div>
+      </section>
+
+      <!-- 12. WHO WE SERVE -->
+      <section class="admin-view" id="view-audience">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Who We Serve</h2><p>Manage the Youths, Entrepreneurs, and Leaders cards.</p></div>
+            <button class="pill-btn blue" data-open-modal="audience"><i class="fa-solid fa-plus"></i> Add Group</button>
+          </div>
+          <div class="item-list" id="audienceList"></div>
+        </div>
+      </section>
+
+      <!-- 13. MEDIA LIBRARY -->
+      <section class="admin-view" id="view-media">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Local Media Library</h2><p>All local image paths used across the website. Upload, copy, or register new assets.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="pill-btn" id="uploadMediaBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Image</button>
+              <button class="pill-btn blue" data-open-modal="media"><i class="fa-solid fa-plus"></i> Register Path</button>
+            </div>
+          </div>
+          <div class="media-grid" id="mediaGrid"></div>
+        </div>
+      </section>
+
+      <!-- 14. INBOX CRM -->
+      <section class="admin-view" id="view-messages">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Enquiry Inbox (CRM)</h2><p>Filter, search, mark replied, reply via Gmail, or follow up on WhatsApp.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div class="filter-tabs" id="msgFilters">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="new">New</button>
+                <button class="filter-tab" data-filter="in_progress">In Progress</button>
+                <button class="filter-tab" data-filter="replied">Replied</button>
+                <button class="filter-tab" data-filter="closed">Closed</button>
+              </div>
+              <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchMessages" placeholder="Search inbox..."></div>
+              <button class="pill-btn" id="exportMessagesCsv"><i class="fa-solid fa-file-csv"></i> CSV</button>
+              <button class="pill-btn blue" data-open-modal="messages"><i class="fa-solid fa-plus"></i> Log Enquiry</button>
+              <button class="pill-btn red" id="clearMessagesBtn"><i class="fa-solid fa-trash"></i> Clear</button>
+            </div>
+          </div>
+          <div class="item-list" id="messageList"></div>
+        </div>
+      </section>
+
+      <!-- 15. BOOKINGS -->
+      <section class="admin-view" id="view-bookings">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="label">Total Bookings</span><strong id="bookingTotal">0</strong><small>All event and program requests</small></div>
+          <div class="stat-card"><span class="label">Pending</span><strong id="bookingPending">0</strong><small>Awaiting review</small></div>
+          <div class="stat-card"><span class="label">Confirmed</span><strong id="bookingConfirmed">0</strong><small>Approved requests</small></div>
+          <div class="stat-card"><span class="label">Completed</span><strong id="bookingCompleted">0</strong><small>Finished engagements</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Bookings &amp; Registrations</h2><p>Review, add, edit, or update event registrations and program enquiries.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <span class="item-tag gold">Frontend demo data</span>
+              <button class="pill-btn" id="exportBookingsCsv"><i class="fa-solid fa-file-csv"></i> CSV</button>
+              <button class="pill-btn blue" data-open-modal="bookings"><i class="fa-solid fa-plus"></i> Add Booking</button>
+            </div>
+          </div>
+          <div class="booking-toolbar">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchBookings" placeholder="Search name, email, event or reference..."></div>
+            <select id="bookingTypeFilter" class="crm-status-select" aria-label="Filter booking type">
+              <option value="all">All types</option>
+              <option value="event">Events</option>
+              <option value="program">Programs</option>
+            </select>
+            <select id="bookingStatusFilter" class="crm-status-select" aria-label="Filter booking status">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="declined">Declined</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="booking-table-wrap">
+            <table class="booking-table">
+              <thead>
+                <tr>
+                  <th data-sort="reference">Reference</th>
+                  <th data-sort="name">Contact</th>
+                  <th data-sort="item">Event / Program</th>
+                  <th data-sort="type">Type</th>
+                  <th data-sort="attendees">Attendees</th>
+                  <th data-sort="date">Date</th>
+                  <th data-sort="status">Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="bookingTableBody"></tbody>
+            </table>
+          </div>
+          <p class="booking-footnote">These are sample records stored in this browser for frontend testing. They are not live visitor submissions and are not shared with other administrators.</p>
+        </div>
+      </section>
+
+      <!-- 16. SITE SETTINGS -->
+      <section class="admin-view" id="view-settings">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Site, Brand &amp; Social Settings</h2><p>All primary brand, contact, mission, vision, and social URLs.</p></div>
+          </div>
+
+          <form class="form-grid" id="settingsForm" novalidate>
+            <div class="field full"><label for="setTagline">Brand Tagline</label><input id="setTagline" type="text"></div>
+
+            <div class="field"><label for="setEmail">Active Gmail</label><input id="setEmail" type="email"></div>
+            <div class="field"><label for="setPhone">Official Phone</label><input id="setPhone" type="tel"></div>
+
+            <div class="field full"><label for="setWhatsapp">WhatsApp Channel URL</label><input id="setWhatsapp" type="url"></div>
+            <div class="field full"><label for="setYoutube">YouTube Channel URL</label><input id="setYoutube" type="url"></div>
+
+            <div class="field"><label for="setFacebook">Facebook URL</label><input id="setFacebook" type="url"></div>
+            <div class="field"><label for="setX">X (Twitter) URL</label><input id="setX" type="url"></div>
+            <div class="field"><label for="setTiktok">TikTok URL</label><input id="setTiktok" type="url"></div>
+            <div class="field"><label for="setInstagram">Instagram URL</label><input id="setInstagram" type="url"></div>
+            <div class="field"><label for="setLinkedin">LinkedIn URL</label><input id="setLinkedin" type="url"></div>
+            <div class="field"><label for="setThreads">Threads URL</label><input id="setThreads" type="url"></div>
+
+            <div class="field full"><label for="setMission">Mission Statement</label><textarea id="setMission" rows="2"></textarea></div>
+            <div class="field full"><label for="setVision">Vision Statement</label><textarea id="setVision" rows="2"></textarea></div>
+
+            <div class="field"><label for="setPassword">New Admin Password (optional)</label><input id="setPassword" type="text" placeholder="Leave blank to keep current" autocomplete="new-password"></div>
+            <div class="field"><label for="setPasswordConfirm">Confirm New Password</label><input id="setPasswordConfirm" type="text" placeholder="Repeat password" autocomplete="new-password"></div>
+
+            <div class="modal-actions" style="justify-content:flex-start;">
+              <button type="submit" class="pill-btn blue"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+              <button type="button" class="pill-btn" id="exportSettingsBtn"><i class="fa-solid fa-download"></i> Export Settings</button>
+              <button type="button" class="pill-btn red" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Factory Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Item</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <form class="form-grid" id="modalForm" novalidate></form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">Details</h3>
+      <button class="modal-close" id="drawerClose" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- COMMAND PALETTE -->
+  <div class="palette-overlay" id="paletteOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette">
+      <div class="palette-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="paletteInput" placeholder="Jump to module or run action..." autocomplete="off">
+        <kbd style="font-family:monospace;font-size:10px;opacity:.5;border:1px solid var(--line);padding:2px 6px;border-radius:5px;">Esc</kbd>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DIALOG -->
+  <div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <h3 id="confirmTitle">Confirm</h3>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button class="pill-btn" id="confirmCancel">Cancel</button>
+        <button class="pill-btn red" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Saved</div>
+    <script>
+    'use strict';
+
+    /* =========================================================
+       CONSTANTS
+    ========================================================== */
+    const STORAGE_KEY = 'success_mindset_admin_enterprise_v1';
+    const IDB_NAME = 'success_mindset_admin';
+    const IDB_STORE = 'kv';
+    const IDB_KEY = 'data';
+    const AUTH_KEY = 'success_mindset_admin_auth';
+    const PASS_KEY = 'success_mindset_admin_pass';
+    const ACTIVITY_KEY = 'success_mindset_activity';
+    const LOGIN_FAIL_KEY = 'success_mindset_login_fails';
+    const MAX_ACTIVITY = 30;
+    const MAX_UNDO = 20;
+
+    const defaultData = {
+      videos: [
+        { id: 'nUem5cGP6GE', title: 'Mindset & Leadership Reset', desc: 'Watch Wycliff Makakala break down practical principles for thinking clearly, leading with purpose, and escaping the Productivity Trap.' },
+        { id: 'TgLbwEHOxSE', title: 'Success Mindset Session 2', desc: 'Practical insights on building discipline, protecting your time, and focusing on outcomes that create real value.' },
+        { id: '6NcNMBaZSh4', title: 'Success Mindset Session 3', desc: 'Deep dive into authentic leadership, resilience, and sustainable growth for young Africans.' },
+        { id: 'oOCgKxrKXdQ', title: 'Success Mindset Session 4', desc: 'Actionable reflections to help you execute consistently and measure meaningful progress.' }
+      ],
+      banners: [
+        { label: 'Leadership Reset • 5 Principles', img: 'images/banner-1.jpg', link: 'programs.html' },
+        { label: 'Break The Productivity Trap', img: 'images/banner-2.jpg', link: 'programs.html' },
+        { label: 'Youth & Leader Workshops', img: 'images/banner-3.jpg', link: 'events.html' }
+      ],
+      programs: [
+        { title: 'One-To-One Mindset Coaching', img: 'images/service-coaching.jpg', desc: 'Personal sessions built around your goals. Break free from the Productivity Trap with clear thinking, steady guidance, and accountability.' },
+        { title: 'Youth & Entrepreneur Workshops', img: 'images/service-workshops.jpg', desc: 'Practical sessions that turn ambition into measurable outcomes, valuable skills, and disciplined execution.' },
+        { title: 'Leadership & Team Alignment', img: 'images/service-leadership.jpg', desc: 'Equip leaders and teams to lead with authenticity, protect their time, and build sustainable solutions.' },
+        { title: 'Sustainable Growth Advisory', img: 'images/service-advisory.jpg', desc: 'Long-term guidance to build systems, habits, and mindsets that create lasting value across Africa.' }
+      ],
+      books: [
+        {
+          slug: 'the-success-mindset',
+          title: 'The Success Mindset',
+          subtitle: 'Think better. Lead stronger. Grow sustainably.',
+          author: 'Wycliff Makakala',
+          description: 'A practical guide to breaking the Productivity Trap and building a mindset that turns clear thinking into consistent action.',
+          keyLessons: 'Prioritise outcomes over activities\nProtect your time ruthlessly\nInvest in skills that solve real problems',
+          cover: 'images/books/the-success-mindset.jpg',
+          availability: 'available',
+          buyUrl: 'https://yourdomain.com/store/the-success-mindset',
+          sampleUrl: '',
+          whatsappMessage: '',
+          featured: true
+        }
+      ],
+      blog: [
+        {
+          slug: 'escaping-busyness-illusion',
+          title: 'Escaping the Busyness Illusion',
+          excerpt: 'Why constant activity is not the same as progress — and how to focus on outcomes that actually matter.',
+          date: '2025-01-15',
+          readTime: '5 min read',
+          categories: 'Productivity, Mindset',
+          author: 'Wycliff Makakala',
+          cover: 'images/resource-article.jpg',
+          body: 'One of the biggest challenges facing young Africans today is not a lack of opportunities, talent, or ambition. It is the inability to distinguish between being busy and being productive.',
+          featured: true
+        }
+      ],
+      stories: [
+        { name: 'Young Entrepreneur', role: 'Founder & Problem Solver', tag: 'Entrepreneurship', img: 'images/story-1.jpg', quote: 'Success Mindset helped me stop confusing movement with progress. I now prioritise outcomes, protect my time, and measure what I actually accomplish each day.' },
+        { name: 'Emerging Leader', role: 'Youth Mentorship Participant', tag: 'Youth Growth', img: 'images/story-2.jpg', quote: 'The 5 Practical Principles gave me a simple framework for discipline. My focus at work and in my personal growth has completely shifted.' },
+        { name: 'Community Builder', role: 'Leadership Program Member', tag: 'Sustainable Growth', img: 'images/story-3.jpg', quote: 'I learned to invest in skills that solve real problems. The mindset shift toward sustainable growth and authentic leadership is lasting.' }
+      ],
+      events: [
+        { title: 'Leadership Reset Workshop', type: 'Upcoming Workshop', date: 'Upcoming Cohort', loc: 'Malawi & Online (Hybrid)', desc: 'A hands-on session covering the 5 Practical Principles for Young Africans: outcomes, time protection, valuable skills, consistent execution, and progress measurement.' },
+        { title: 'Break the Productivity Trap', type: 'Youth Engagement', date: 'Half-Day Session', loc: 'Malawi / Hybrid', desc: 'Interactive workshop for youths and emerging leaders to distinguish between being busy and being productive, with practical daily action tools.' },
+        { title: 'Sustainable Growth Masterclass', type: 'Leaders Session', date: 'Full-Day Intensive', loc: 'Malawi / Hybrid', desc: 'For entrepreneurs and leaders ready to build resilient systems, authentic leadership habits, and measurable long-term value.' }
+      ],
+      resources: [
+        { tag: 'Article', title: 'Escaping the Busyness Illusion', img: 'images/resource-article.jpg', desc: 'Why constant activity is not the same as progress—and how to focus on outcomes that actually matter.' },
+        { tag: 'Video', title: 'Leading With Authentic Purpose', img: 'images/resource-video.jpg', desc: 'A practical video walkthrough on building resilience, discipline, and genuine leadership in young Africa.' },
+        { tag: 'Motivation', title: 'Do What Matters Most Today', img: 'images/resource-motivation.jpg', desc: 'Short, actionable reflections to help you protect your time and measure meaningful progress daily.' }
+      ],
+      principles: [
+        { title: 'Prioritise outcomes over activities', desc: 'Ask yourself what must be achieved today, not simply what needs to be done.' },
+        { title: 'Protect your time', desc: 'Learn to say no to distractions, unnecessary commitments and activities that add little value.' },
+        { title: 'Invest in valuable skills', desc: 'Spend time learning skills that solve real problems and increase your relevance in the marketplace.' },
+        { title: 'Execute consistently', desc: 'Ideas, ambitions and plans have little value without disciplined action.' },
+        { title: 'Measure your progress', desc: 'At the end of each day, ask: What meaningful thing have I accomplished?' }
+      ],
+      values: [
+        { title: 'Resilience', desc: 'Embrace challenges as fuel for growth and adapt with strength and wisdom.' },
+        { title: 'Discipline', desc: 'Commit to consistent habits that build strong leadership and sustainable success.' },
+        { title: 'Authenticity', desc: 'Lead with genuine purpose to inspire real and meaningful change.' },
+        { title: 'Empowerment', desc: 'Equip others to take ownership of their mindset, leadership and growth.' },
+        { title: 'Excellence', desc: 'Pursue continuous improvement and meaningful impact in all we do.' }
+      ],
+      audience: [
+        { label: '01 / THE NEXT GENERATION', title: 'Youths', desc: 'Break free from the busyness trap. Build clear thinking, valuable skills, and disciplined habits to create real progress.', link: 'contact.html' },
+        { label: '02 / BUILDERS & SOLVERS', title: 'Entrepreneurs', desc: 'Prioritise outcomes, solve real problems, and execute consistently to build sustainable ventures and lasting value.', link: 'contact.html' },
+        { label: '03 / PURPOSE-DRIVEN LEADERS', title: 'Leaders', desc: 'Lead with authenticity and purpose. Cultivate resilience, discipline, and sustainable growth in your sphere of influence.', link: 'contact.html' }
+      ],
+      media: [
+        { label: 'Brand Logo', path: 'images/logo.png' },
+        { label: 'Hero Speaker Portrait', path: 'images/hero-speaker.jpg' },
+        { label: 'Team Collaboration', path: 'images/team-collab.jpg' },
+        { label: 'Founder Photo', path: 'images/about-founder.jpg' },
+        { label: 'Banner 1', path: 'images/banner-1.jpg' },
+        { label: 'Banner 2', path: 'images/banner-2.jpg' },
+        { label: 'Banner 3', path: 'images/banner-3.jpg' }
+      ],
+      messages: [],
+      bookings: [
+        { id: 'BK-001', reference: 'SM-DEMO-001', type: 'event', item: 'Leadership Reset Workshop', name: 'Grace Phiri', email: 'grace@example.com', phone: '+265 991 000 111', organisation: 'Rise Youth Network', attendees: 2, date: '2026-12-18', status: 'pending', message: 'I would like to register two participants.', notes: '', history: [{ status: 'pending', at: '2026-12-15T09:00:00.000Z' }] },
+        { id: 'BK-002', reference: 'SM-DEMO-002', type: 'program', item: 'One-To-One Mindset Coaching', name: 'Peter Banda', email: 'peter@example.com', phone: '+265 888 000 222', organisation: '', attendees: 1, date: '2026-12-17', status: 'confirmed', message: 'Please share available coaching dates.', notes: 'Follow up with available session dates.', history: [{ status: 'pending', at: '2026-12-14T09:00:00.000Z' }, { status: 'confirmed', at: '2026-12-15T11:30:00.000Z' }] },
+        { id: 'BK-003', reference: 'SM-DEMO-003', type: 'event', item: 'Break the Productivity Trap', name: 'Thoko Mbewe', email: 'thoko@example.com', phone: '+265 999 000 333', organisation: 'Mwayi College', attendees: 15, date: '2026-12-15', status: 'completed', message: 'Interested in bringing a student group.', notes: 'Demo record marked completed.', history: [{ status: 'pending', at: '2026-12-10T09:00:00.000Z' }, { status: 'confirmed', at: '2026-12-11T09:00:00.000Z' }, { status: 'completed', at: '2026-12-15T18:00:00.000Z' }] },
+        { id: 'BK-004', reference: 'SM-DEMO-004', type: 'program', item: 'Sustainable Growth Advisory', name: 'James Chirwa', email: 'james@example.com', phone: '+265 881 000 444', organisation: 'JC Enterprises', attendees: 1, date: '2026-12-12', status: 'declined', message: 'Enquiring about advisory support.', notes: '', history: [{ status: 'pending', at: '2026-12-09T09:00:00.000Z' }, { status: 'declined', at: '2026-12-10T14:00:00.000Z' }] }
+      ],
+      settings: {
+        tagline: 'Think better. Lead stronger. Grow sustainably.',
+        email: 'wycliffmakakala@gmail.com',
+        phone: '+265 000 000 000',
+        whatsapp: 'https://whatsapp.com/channel/0029VbBKYL0JuyAHBQv0VO0A',
+        youtube: 'https://youtube.com/@wycliffmakakala5954?si=5UPfbnE_jtmNJt1S',
+        facebook: 'https://www.facebook.com/wyclif.makakala.5',
+        x: 'https://x.com/YclifMakakala',
+        tiktok: 'https://vm.tiktok.com/ZS9aPUfw6qmDh-Kjh1b/',
+        instagram: 'https://www.instagram.com/makaclif',
+        linkedin: 'https://www.linkedin.com/in/wycliff-makakala-960358135',
+        threads: 'https://www.threads.net/@makaclif',
+        mission: 'To empower youths, entrepreneurs, and leaders to think better, lead stronger, and grow sustainably by transforming mindset into clear action and lasting impact.',
+        vision: 'To be the leading platform where youths, entrepreneurs, and leaders are equipped to thrive through clear thinking, strong leadership, and sustainable growth that creates lasting value.'
+      }
+    };
+
+    /* STATE */
+    let data = cloneDefaultData();
+    let editing = null;
+    let msgFilter = 'all';
+    let bookingSort = { key: 'date', dir: 'desc' };
+    let activeView = 'overview';
+    let activityLog = [];
+    let undoStack = [];
+    let redoStack = [];
+    let paletteIndex = 0;
+    let paletteItems = [];
+    let confirmResolver = null;
+    let savedTimer = null;
+
+    /* IDB */
+    function idbOpen() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbGet(key) {
+      const db = await idbOpen();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbSet(key, value) {
+      const db = await idbOpen();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    /* DATA */
+    function cloneDefaultData() { return JSON.parse(JSON.stringify(defaultData)); }
+    function normalizeData(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid data shape.');
+      const collections = ['videos', 'banners', 'programs', 'books', 'blog', 'stories', 'events',
+        'resources', 'principles', 'values', 'audience', 'media', 'messages', 'bookings'];
+      const out = { ...cloneDefaultData(), ...parsed, settings: { ...defaultData.settings, ...(parsed.settings || {}) } };
+      for (const key of collections) {
+        if (!Array.isArray(out[key])) out[key] = [];
+        out[key] = out[key].filter(item => item && typeof item === 'object' && !Array.isArray(item));
+      }
+      out.bookings.forEach((b, i) => {
+        if (!b.reference) b.reference = 'SM-' + String(i + 1).padStart(3, '0');
+        if (!b.id) b.id = 'BK-' + String(i + 1).padStart(3, '0');
+        if (!Array.isArray(b.history)) b.history = [];
+      });
+      out.books.forEach((b, i) => { if (!b.slug) b.slug = slugify(b.title || 'book-' + (i + 1)); });
+      out.blog.forEach((b, i) => { if (!b.slug) b.slug = slugify(b.title || 'post-' + (i + 1)); });
+      return out;
+    }
+
+    async function loadData() {
+      try {
+        let parsed = null;
+        try { parsed = await idbGet(IDB_KEY); } catch (e) {}
+        if (!parsed) {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) parsed = JSON.parse(saved);
+        }
+        if (!parsed) return cloneDefaultData();
+        return normalizeData(parsed);
+      } catch (error) {
+        console.error('Unable to load saved admin data:', error);
+        return cloneDefaultData();
+      }
+    }
+
+    let saveInFlight = false;
+    let saveQueued = false;
+    async function saveData(snapshot = true) {
+      if (snapshot) pushUndo();
+      if (saveInFlight) { saveQueued = true; return; }
+      saveInFlight = true;
+      try {
+        try { await idbSet(IDB_KEY, data); }
+        catch (e) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+        renderScoped();
+        markSaved();
+        return true;
+      } catch (error) {
+        console.error('Unable to save admin data:', error);
+        showToast('Save failed. Browser storage may be full or unavailable.', true);
+        return false;
+      } finally {
+        saveInFlight = false;
+        if (saveQueued) { saveQueued = false; saveData(false); }
+      }
+    }
+    function markSaved() {
+      const el = document.getElementById('savedText');
+      if (!el) return;
+      el.textContent = 'Saved';
+      const ind = document.getElementById('savedIndicator');
+      if (ind) ind.style.borderColor = 'var(--line)';
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(() => { el.textContent = 'Saved'; }, 2000);
+    }
+
+    /* UNDO/REDO */
+    function pushUndo() {
+      try {
+        undoStack.push(JSON.stringify(data));
+        if (undoStack.length > MAX_UNDO) undoStack.shift();
+        redoStack = [];
+        updateUndoButtons();
+      } catch (e) {}
+    }
+    function undo() {
+      if (!undoStack.length) return;
+      redoStack.push(JSON.stringify(data));
+      data = JSON.parse(undoStack.pop());
+      saveData(false); renderScoped(); updateUndoButtons(); showToast('Undone');
+    }
+    function redo() {
+      if (!redoStack.length) return;
+      undoStack.push(JSON.stringify(data));
+      data = JSON.parse(redoStack.pop());
+      saveData(false); renderScoped(); updateUndoButtons(); showToast('Redone');
+    }
+    function updateUndoButtons() {
+      const u = document.getElementById('undoBtn');
+      const r = document.getElementById('redoBtn');
+      if (u) u.disabled = undoStack.length === 0;
+      if (r) r.disabled = redoStack.length === 0;
+    }
+
+    /* ACTIVITY */
+    function loadActivity() {
+      try {
+        activityLog = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || '[]');
+        if (!Array.isArray(activityLog)) activityLog = [];
+      } catch (e) { activityLog = []; }
+    }
+    function logActivity(action, detail) {
+      activityLog.unshift({ action, detail, at: new Date().toISOString() });
+      if (activityLog.length > MAX_ACTIVITY) activityLog.length = MAX_ACTIVITY;
+      try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activityLog)); } catch (e) {}
+      if (activeView === 'overview') renderActivity();
+    }
+    function renderActivity() {
+      const el = document.getElementById('activityList');
+      if (!el) return;
+      if (!activityLog.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><strong>No activity yet</strong>Changes you make will appear here.</div>`;
+        return;
+      }
+      el.innerHTML = activityLog.slice(0, 12).map(a => `
+        <div class="item-row">
+          <div class="item-info">
+            <h3 style="font-size:13px;">${escapeHTML(a.action)}</h3>
+            <p>${escapeHTML(a.detail || '')}</p>
+          </div>
+          <span class="item-tag">${formatRelativeTime(a.at)}</span>
+        </div>
+      `).join('');
+    }
+    function formatRelativeTime(iso) {
+      const diff = Date.now() - new Date(iso).getTime();
+      const m = Math.floor(diff / 60000);
+      if (m < 1) return 'just now';
+      if (m < 60) return m + 'm ago';
+      const h = Math.floor(m / 60);
+      if (h < 24) return h + 'h ago';
+      const d = Math.floor(h / 24);
+      return d + 'd ago';
+    }
+
+    /* HELPERS */
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function escapeText(value) {
+      return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function isSafeLocalPath(value) {
+      const path = String(value || '').trim();
+      if (/^data:image\//i.test(path)) return true;
+      return /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[a-zA-Z0-9_./ -]+$/.test(path);
+    }
+    function isSafeLink(value) {
+      const link = String(value || '').trim();
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(link)) return true;
+      return /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[a-zA-Z0-9_./#?=&%-]+$/.test(link);
+    }
+    function isSafeUrl(value) { return /^https?:\/\//i.test(String(value || '').trim()); }
+    function extractVideoId(input) {
+      const str = (input || '').trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+      const m = str.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+    function slugify(str) {
+      return String(str || '').toLowerCase().trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '') || 'item';
+    }
+    function debounce(fn, ms = 150) {
+      let t;
+      return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+    }
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.toggle('error', isError);
+      t.classList.add('show');
+      clearTimeout(window.__toast);
+      window.__toast = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+    function formatDate(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return iso; }
+    }
+
+    /* CONFIRM */
+    function confirmDialog(title, message, okLabel = 'Confirm') {
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmOk').textContent = okLabel;
+        document.getElementById('confirmOverlay').classList.add('open');
+      });
+    }
+    document.getElementById('confirmCancel').addEventListener('click', () => {
+      document.getElementById('confirmOverlay').classList.remove('open');
+      if (confirmResolver) { confirmResolver(false); confirmResolver = null; }
+    });
+    document.getElementById('confirmOk').addEventListener('click', () => {
+      document.getElementById('confirmOverlay').classList.remove('open');
+      if (confirmResolver) { confirmResolver(true); confirmResolver = null; }
+    });
+
+    /* AUTH */
+    const loginGate = document.getElementById('loginGate');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const adminShell = document.getElementById('adminShell');
+    const loginSubmit = document.getElementById('loginSubmit');
+    function getPass() { return localStorage.getItem(PASS_KEY) || 'admin123'; }
+
+    const SESSION_IDLE_LIMIT = 30 * 60 * 1000;
+    let lastActivity = Date.now();
+    ['click','keydown','mousemove','touchstart'].forEach(type =>
+      document.addEventListener(type, () => { lastActivity = Date.now(); }, { passive: true })
+    );
+    setInterval(() => {
+      if (sessionStorage.getItem(AUTH_KEY) === 'yes' && Date.now() - lastActivity > SESSION_IDLE_LIMIT) {
+        sessionStorage.removeItem(AUTH_KEY);
+        lockConsole('Session expired due to inactivity.');
+      }
+    }, 60000);
+
+    function unlockConsole() {
+      loginGate.classList.add('hidden');
+      adminShell.hidden = false;
+      setTimeout(() => renderScoped(), 0);
+    }
+    function lockConsole(message) {
+      sessionStorage.removeItem(AUTH_KEY);
+      loginGate.classList.remove('hidden');
+      adminShell.hidden = true;
+      document.getElementById('adminPass').value = '';
+      if (message) showToast(message);
+    }
+    function checkLoginLockout() {
+      try {
+        const raw = localStorage.getItem(LOGIN_FAIL_KEY);
+        if (!raw) return null;
+        const state = JSON.parse(raw);
+        if (state.lockedUntil && Date.now() < state.lockedUntil) {
+          return Math.ceil((state.lockedUntil - Date.now()) / 1000);
+        }
+      } catch (e) {}
+      return null;
+    }
+    function recordLoginFail() {
+      let state = { fails: 0, lockedUntil: 0 };
+      try { state = JSON.parse(localStorage.getItem(LOGIN_FAIL_KEY) || '{}'); } catch (e) {}
+      state.fails = (state.fails || 0) + 1;
+      if (state.fails >= 5) { state.lockedUntil = Date.now() + 60000; state.fails = 0; }
+      try { localStorage.setItem(LOGIN_FAIL_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function clearLoginFail() { try { localStorage.removeItem(LOGIN_FAIL_KEY); } catch (e) {} }
+
+    if (sessionStorage.getItem(AUTH_KEY) === 'yes') unlockConsole();
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const locked = checkLoginLockout();
+      if (locked) {
+        loginError.textContent = `Too many attempts. Try again in ${locked}s.`;
+        loginError.classList.add('show');
+        return;
+      }
+      const val = document.getElementById('adminPass').value;
+      if (val === getPass()) {
+        clearLoginFail();
+        sessionStorage.setItem(AUTH_KEY, 'yes');
+        loginError.classList.remove('show');
+        unlockConsole();
+        showToast('Welcome to Admin Console');
+        logActivity('Signed in', 'Admin console unlocked');
+      } else {
+        recordLoginFail();
+        loginError.textContent = 'Incorrect password. Try again.';
+        loginError.classList.add('show');
+      }
+    });
+
+    document.getElementById('pwToggle').addEventListener('click', () => {
+      const input = document.getElementById('adminPass');
+      const icon = document.querySelector('#pwToggle i');
+      if (input.type === 'password') {
+        input.type = 'text'; icon.className = 'fa-solid fa-eye-slash';
+        document.getElementById('pwToggle').setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password'; icon.className = 'fa-solid fa-eye';
+        document.getElementById('pwToggle').setAttribute('aria-label', 'Show password');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => lockConsole('Signed out.'));
+
+    /* MODAL ENGINE */
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalForm = document.getElementById('modalForm');
+    const modalClose = document.getElementById('modalClose');
+    const modalBox = document.getElementById('modalBox');
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      editing = null;
+      modalForm.innerHTML = '';
+      if (document.body.dataset.modalOpen === '1') {
+        document.body.removeAttribute('data-modal-open');
+        document.getElementById('openPalette')?.focus();
+      }
+    }
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    modalOverlay.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const focusables = modalBox.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    const MODAL_FIELDS = {
+      videos: item => `
+        <div class="field full"><label for="f-id">YouTube Link or ID</label><input id="f-id" name="id" value="${escapeHTML(item.id || '')}" placeholder="https://youtu.be/nUem5cGP6GE" required></div>
+        <div class="field full"><label for="f-title">Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Video</button></div>
+      `,
+      banners: item => `
+        <div class="field full"><label for="f-label">Banner Label</label><input id="f-label" name="label" value="${escapeHTML(item.label || '')}" required></div>
+        <div class="field"><label for="f-img">Local Image Path</label><input id="f-img" name="img" value="${escapeHTML(item.img || 'images/banner-1.jpg')}" required></div>
+        <div class="field"><label for="f-link">Destination Link</label><input id="f-link" name="link" value="${escapeHTML(item.link || 'programs.html')}" required></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Banner</button></div>
+      `,
+      programs: item => `
+        <div class="field full"><label for="f-title">Program Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field full"><label for="f-img">Local Image Path</label><input id="f-img" name="img" value="${escapeHTML(item.img || 'images/service-coaching.jpg')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Program</button></div>
+      `,
+      books: item => `
+        <div class="field full"><label for="f-title">Book Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field"><label for="f-slug">URL Slug (optional)</label><input id="f-slug" name="slug" value="${escapeHTML(item.slug || '')}" placeholder="auto-generated from title"></div>
+        <div class="field"><label for="f-author">Author</label><input id="f-author" name="author" value="${escapeHTML(item.author || 'Wycliff Makakala')}" required></div>
+        <div class="field full"><label for="f-subtitle">Subtitle</label><input id="f-subtitle" name="subtitle" value="${escapeHTML(item.subtitle || '')}"></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="description" rows="3" required>${escapeText(item.description || '')}</textarea></div>
+        <div class="field full"><label for="f-lessons">Key Lessons <span class="hint">(one per line)</span></label><textarea id="f-lessons" name="keyLessons" rows="3">${escapeText(item.keyLessons || '')}</textarea></div>
+        <div class="field"><label for="f-cover">Cover Image Path</label><input id="f-cover" name="cover" value="${escapeHTML(item.cover || 'images/books/cover.jpg')}"></div>
+        <div class="field"><label for="f-availability">Availability</label><select id="f-availability" name="availability">
+          <option value="available" ${item.availability === 'available' || !item.availability ? 'selected' : ''}>Available</option>
+          <option value="coming_soon" ${item.availability === 'coming_soon' ? 'selected' : ''}>Coming Soon</option>
+          <option value="out_of_stock" ${item.availability === 'out_of_stock' ? 'selected' : ''}>Out of Stock</option>
+          <option value="preorder" ${item.availability === 'preorder' ? 'selected' : ''}>Pre-order</option>
+        </select></div>
+        <div class="field"><label for="f-buy">Buy URL (optional)</label><input id="f-buy" name="buyUrl" value="${escapeHTML(item.buyUrl || '')}" placeholder="https://..."></div>
+        <div class="field"><label for="f-sample">Sample URL (optional)</label><input id="f-sample" name="sampleUrl" value="${escapeHTML(item.sampleUrl || '')}" placeholder="https://..."></div>
+        <div class="field full"><label for="f-wa">WhatsApp Enquiry Message (optional)</label><input id="f-wa" name="whatsappMessage" value="${escapeHTML(item.whatsappMessage || '')}" placeholder="Hi, I would like to enquire about..."></div>
+        <div class="field"><label for="f-featured">Homepage</label><select id="f-featured" name="featured"><option value="no" ${!item.featured ? 'selected' : ''}>Standard</option><option value="yes" ${item.featured ? 'selected' : ''}>Featured on Homepage</option></select></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Book</button></div>
+      `,
+      blog: item => `
+        <div class="field full"><label for="f-title">Post Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field"><label for="f-slug">URL Slug (optional)</label><input id="f-slug" name="slug" value="${escapeHTML(item.slug || '')}" placeholder="auto-generated from title"></div>
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" value="${escapeHTML(item.date || '')}" required></div>
+        <div class="field"><label for="f-read">Read Time</label><input id="f-read" name="readTime" value="${escapeHTML(item.readTime || '4 min read')}" required></div>
+        <div class="field"><label for="f-author">Author</label><input id="f-author" name="author" value="${escapeHTML(item.author || 'Wycliff Makakala')}" required></div>
+        <div class="field full"><label for="f-excerpt">Excerpt</label><textarea id="f-excerpt" name="excerpt" rows="2" required>${escapeText(item.excerpt || '')}</textarea></div>
+        <div class="field full"><label for="f-cover">Cover Image Path</label><input id="f-cover" name="cover" value="${escapeHTML(item.cover || 'images/blog-cover.jpg')}"></div>
+        <div class="field full"><label for="f-cats">Categories <span class="hint">(comma separated)</span></label><input id="f-cats" name="categories" value="${escapeHTML(item.categories || 'Productivity, Mindset')}"></div>
+        <div class="field full"><label for="f-body">Post Body (HTML or plain text)</label><textarea id="f-body" name="body" rows="6" required>${escapeText(item.body || '')}</textarea></div>
+        <div class="field"><label for="f-featured">Homepage</label><select id="f-featured" name="featured"><option value="no" ${!item.featured ? 'selected' : ''}>Standard</option><option value="yes" ${item.featured ? 'selected' : ''}>Featured</option></select></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Post</button></div>
+      `,
+      stories: item => `
+        <div class="field"><label for="f-name">Member Name</label><input id="f-name" name="name" value="${escapeHTML(item.name || '')}" required></div>
+        <div class="field"><label for="f-role">Role / Program</label><input id="f-role" name="role" value="${escapeHTML(item.role || '')}" required></div>
+        <div class="field"><label for="f-tag">Category Tag</label><input id="f-tag" name="tag" value="${escapeHTML(item.tag || 'Entrepreneurship')}" required></div>
+        <div class="field"><label for="f-img">Avatar Image Path</label><input id="f-img" name="img" value="${escapeHTML(item.img || 'images/story-1.jpg')}" required></div>
+        <div class="field full"><label for="f-quote">Quote / Story</label><textarea id="f-quote" name="quote" rows="3" required>${escapeText(item.quote || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Story</button></div>
+      `,
+      events: item => `
+        <div class="field full"><label for="f-title">Event Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field"><label for="f-type">Event Type / Badge</label><input id="f-type" name="type" value="${escapeHTML(item.type || 'Workshop')}" required></div>
+        <div class="field"><label for="f-date">Date / Schedule</label><input id="f-date" name="date" value="${escapeHTML(item.date || 'Upcoming Cohort')}" required></div>
+        <div class="field full"><label for="f-loc">Location / Mode</label><input id="f-loc" name="loc" value="${escapeHTML(item.loc || 'Malawi & Online (Hybrid)')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Event</button></div>
+      `,
+      resources: item => `
+        <div class="field"><label for="f-tag">Category Tag</label><input id="f-tag" name="tag" value="${escapeHTML(item.tag || 'Article')}" required></div>
+        <div class="field"><label for="f-img">Local Image Path</label><input id="f-img" name="img" value="${escapeHTML(item.img || 'images/resource-article.jpg')}" required></div>
+        <div class="field full"><label for="f-title">Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Article</button></div>
+      `,
+      principles: item => `
+        <div class="field full"><label for="f-title">Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Principle</button></div>
+      `,
+      values: item => `
+        <div class="field full"><label for="f-title">Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Value</button></div>
+      `,
+      audience: item => `
+        <div class="field"><label for="f-label">Label / Kicker</label><input id="f-label" name="label" value="${escapeHTML(item.label || '')}" required></div>
+        <div class="field"><label for="f-title">Title</label><input id="f-title" name="title" value="${escapeHTML(item.title || '')}" required></div>
+        <div class="field full"><label for="f-desc">Description</label><textarea id="f-desc" name="desc" rows="3" required>${escapeText(item.desc || '')}</textarea></div>
+        <div class="field full"><label for="f-link">CTA Link</label><input id="f-link" name="link" value="${escapeHTML(item.link || 'contact.html')}" required></div>
+        <div class="field"><label for="f-status">Publishing Status</label><select id="f-status" name="status"><option value="draft" ${item.status === 'draft' || !item.status ? 'selected' : ''}>Draft</option><option value="published" ${item.status === 'published' ? 'selected' : ''}>Published</option></select></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Group</button></div>
+      `,
+      media: item => `
+        <div class="field full"><label for="f-label">Asset Label</label><input id="f-label" name="label" value="${escapeHTML(item.label || '')}" required></div>
+        <div class="field full"><label for="f-path">Local Image Path</label><input id="f-path" name="path" value="${escapeHTML(item.path || 'images/')}" required></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Asset</button></div>
+      `,
+      messages: item => `
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required></div>
+        <div class="field"><label for="f-interest">Interest</label><input id="f-interest" name="interest" value="General Enquiry" required></div>
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" value="Today" required></div>
+        <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="3" required></textarea></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Log Enquiry</button></div>
+      `,
+      bookings: item => `
+        <div class="field"><label for="f-name">Contact Name</label><input id="f-name" name="name" value="${escapeHTML(item.name || '')}" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" value="${escapeHTML(item.email || '')}" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" value="${escapeHTML(item.phone || '')}"></div>
+        <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="organisation" value="${escapeHTML(item.organisation || '')}"></div>
+        <div class="field"><label for="f-type">Type</label><select id="f-type" name="type"><option value="event" ${item.type === 'event' ? 'selected' : ''}>Event</option><option value="program" ${item.type === 'program' ? 'selected' : ''}>Program</option></select></div>
+        <div class="field"><label for="f-item">Event / Program</label><input id="f-item" name="item" value="${escapeHTML(item.item || '')}" required></div>
+        <div class="field"><label for="f-attendees">Attendees</label><input id="f-attendees" name="attendees" type="number" min="1" value="${Number(item.attendees || 1)}" required></div>
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" value="${escapeHTML(item.date || '')}" required></div>
+        <div class="field"><label for="f-status">Status</label><select id="f-status" name="status">
+          ${['pending','confirmed','declined','completed','cancelled'].map(v => `<option value="${v}" ${item.status === v || (!item.status && v === 'pending') ? 'selected' : ''}>${v.charAt(0).toUpperCase()+v.slice(1)}</option>`).join('')}
+        </select></div>
+        <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="2">${escapeText(item.message || '')}</textarea></div>
+        <div class="field full"><label for="f-notes">Internal Notes</label><textarea id="f-notes" name="notes" rows="2">${escapeText(item.notes || '')}</textarea></div>
+        <div class="modal-actions"><button type="button" class="pill-btn" data-close-modal>Cancel</button><button type="submit" class="pill-btn blue">Save Booking</button></div>
+      `
+    };
+
+    const MODAL_LABELS = {
+      videos: 'Video', banners: 'Banner', programs: 'Program', books: 'Book', blog: 'Blog Post',
+      stories: 'Story', events: 'Event', resources: 'Article', principles: 'Principle',
+      values: 'Value', audience: 'Audience Group', media: 'Media Asset', messages: 'Enquiry', bookings: 'Booking'
+    };
+
+    function openModal(type, index = null) {
+      if (!MODAL_FIELDS[type]) return;
+      editing = { type, index };
+      const item = index !== null ? data[type][index] : {};
+      const label = MODAL_LABELS[type] || type;
+      modalTitle.textContent = (index !== null ? 'Edit ' : 'Add ') + label;
+      modalForm.innerHTML = MODAL_FIELDS[type](item);
+      modalOverlay.classList.add('open');
+      document.body.dataset.modalOpen = '1';
+      setTimeout(() => {
+        const first = modalForm.querySelector('input, textarea, select');
+        if (first) first.focus();
+      }, 50);
+    }
+
+    modalForm.addEventListener('click', e => { if (e.target.closest('[data-close-modal]')) closeModal(); });
+
+    modalForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!editing) return;
+      const submitButton = modalForm.querySelector('button[type="submit"]');
+      if (submitButton?.disabled) return;
+      if (!modalForm.reportValidity()) return;
+      if (submitButton) submitButton.disabled = true;
+
+      const obj = Object.fromEntries(new FormData(modalForm).entries());
+      Object.keys(obj).forEach(key => { if (typeof obj[key] === 'string') obj[key] = obj[key].trim(); });
+
+      if (editing.type !== 'messages') {
+        obj.status = obj.status || (editing.index !== null ? (data[editing.type][editing.index].status || 'published') : 'draft');
+        obj.updatedAt = new Date().toISOString();
+        if (editing.index === null) obj.createdAt = obj.updatedAt;
+      }
+
+      if (editing.type === 'videos') {
+        obj.id = extractVideoId(obj.id);
+        if (!obj.id) { showToast('Enter a valid YouTube URL or 11-character video ID.', true); if (submitButton) submitButton.disabled = false; return; }
+      }
+      if (['banners','programs','stories','resources','media','books','blog'].includes(editing.type)) {
+        const path = obj.img || obj.path || obj.cover || '';
+        if (path && !isSafeLocalPath(path)) { showToast('Use a safe relative image path, e.g. images/photo.jpg', true); if (submitButton) submitButton.disabled = false; return; }
+      }
+      if (['banners','audience'].includes(editing.type) && obj.link && !isSafeLink(obj.link)) {
+        showToast('Enter a valid website URL or local page path.', true); if (submitButton) submitButton.disabled = false; return;
+      }
+      if (editing.type === 'books') {
+        if (obj.buyUrl && !isSafeUrl(obj.buyUrl)) { showToast('Buy URL must start with http:// or https://', true); if (submitButton) submitButton.disabled = false; return; }
+        if (obj.sampleUrl && !isSafeUrl(obj.sampleUrl)) { showToast('Sample URL must start with http:// or https://', true); if (submitButton) submitButton.disabled = false; return; }
+        obj.slug = obj.slug ? slugify(obj.slug) : slugify(obj.title);
+        obj.featured = obj.featured === 'yes';
+      }
+      if (editing.type === 'blog') {
+        obj.slug = obj.slug ? slugify(obj.slug) : slugify(obj.title);
+        obj.featured = obj.featured === 'yes';
+      }
+      if (editing.type === 'messages') {
+        obj.status = editing.index !== null ? (data.messages[editing.index].status || 'new') : 'new';
+        obj.replied = editing.index !== null ? Boolean(data.messages[editing.index].replied) : false;
+      }
+      if (editing.type === 'bookings') {
+        obj.attendees = Number(obj.attendees) || 1;
+        if (editing.index === null) {
+          obj.id = 'BK-' + Date.now().toString(36).toUpperCase();
+          obj.reference = 'SM-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+          obj.history = [{ status: obj.status, at: new Date().toISOString() }];
+        } else {
+          const prev = data.bookings[editing.index];
+          if (prev.status !== obj.status) {
+            obj.history = [...(prev.history || []), { status: obj.status, at: new Date().toISOString() }];
+          } else {
+            obj.history = prev.history || [];
+          }
+        }
+      }
+
+      if (editing.index !== null) {
+        data[editing.type][editing.index] = { ...data[editing.type][editing.index], ...obj };
+        logActivity('Updated ' + MODAL_LABELS[editing.type], obj.title || obj.name || obj.label || obj.item || '');
+        showToast('Updated successfully');
+      } else {
+        data[editing.type].unshift(obj);
+        logActivity('Added ' + MODAL_LABELS[editing.type], obj.title || obj.name || obj.label || obj.item || '');
+        showToast('Added successfully');
+      }
+
+      await saveData();
+      closeModal();
+      if (submitButton) submitButton.disabled = false;
+    });
+
+    /* DRAG & DROP */
+    let dragSource = null;
+    function makeDraggableRows(container, type) {
+      container.querySelectorAll('.item-row[data-index]').forEach(row => {
+        const handle = row.querySelector('.drag-handle');
+        if (!handle) return;
+        handle.addEventListener('mousedown', () => row.setAttribute('draggable', 'true'));
+        handle.addEventListener('mouseup', () => row.setAttribute('draggable', 'false'));
+        row.addEventListener('dragstart', e => {
+          dragSource = { type, index: Number(row.dataset.index) };
+          row.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', String(row.dataset.index)); } catch (err) {}
+        });
+        row.addEventListener('dragend', () => {
+          row.classList.remove('dragging');
+          row.removeAttribute('draggable');
+          container.querySelectorAll('.drag-over').forEach(r => r.classList.remove('drag-over'));
+          dragSource = null;
+        });
+        row.addEventListener('dragover', e => {
+          if (!dragSource || dragSource.type !== type) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          row.classList.add('drag-over');
+        });
+        row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+        row.addEventListener('drop', async e => {
+          e.preventDefault();
+          row.classList.remove('drag-over');
+          if (!dragSource || dragSource.type !== type) return;
+          const from = dragSource.index;
+          const to = Number(row.dataset.index);
+          if (from === to) return;
+          const arr = data[type];
+          const [moved] = arr.splice(from, 1);
+          arr.splice(to, 0, moved);
+          dragSource = null;
+          await saveData();
+          showToast('Order updated');
+        });
+      });
+    }
+
+    /* RENDERERS */
+    function renderVideos() {
+      const q = (document.getElementById('searchVideos')?.value || '').toLowerCase();
+      const filtered = data.videos.filter(v => (v.title || '').toLowerCase().includes(q) || (v.desc || '').toLowerCase().includes(q));
+      document.getElementById('countVideos').textContent = data.videos.length;
+      const el = document.getElementById('videoList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><strong>No videos yet</strong>Add your first YouTube video to populate the playlist.<br><button class="pill-btn blue" data-open-modal="videos"><i class="fa-solid fa-plus"></i> Add Video</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(v => {
+        const i = data.videos.indexOf(v);
+        const status = v.status || 'published';
+        return `
+          <div class="item-row" data-index="${i}">
+            <span class="drag-handle" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>
+            <div class="item-row-main">
+              <div class="item-thumb"><img loading="lazy" src="https://img.youtube.com/vi/${escapeHTML(v.id)}/hqdefault.jpg" alt="${escapeHTML(v.title)}"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(v.title)}</h3>
+                <p>${escapeHTML(v.desc)}</p>
+                <span class="item-tag">ID: ${escapeHTML(v.id)}</span>
+                ${status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <a class="icon-btn" data-action="preview-video" data-id="${escapeHTML(v.id)}" title="Preview"><i class="fa-solid fa-play"></i></a>
+              <a class="icon-btn" href="https://youtu.be/${escapeHTML(v.id)}" target="_blank" rel="noopener" title="Open on YouTube"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <button class="icon-btn" data-action="edit" data-type="videos" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="videos" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="videos" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      makeDraggableRows(el, 'videos');
+    }
+
+    function renderBanners() {
+      const q = (document.getElementById('searchBanners')?.value || '').toLowerCase();
+      const filtered = data.banners.filter(b => (b.label || '').toLowerCase().includes(q) || (b.img || '').toLowerCase().includes(q));
+      document.getElementById('countBanners').textContent = data.banners.length;
+      const el = document.getElementById('bannerList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-image"></i><strong>No banners yet</strong>Add a promotional banner.<br><button class="pill-btn blue" data-open-modal="banners"><i class="fa-solid fa-plus"></i> Add Banner</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(b => {
+        const i = data.banners.indexOf(b);
+        return `
+          <div class="item-row" data-index="${i}">
+            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+            <div class="item-row-main">
+              <div class="item-thumb"><img loading="lazy" src="${escapeHTML(isSafeLocalPath(b.img) ? b.img : '')}" alt="${escapeHTML(b.label)}" onerror="this.style.display='none'"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(b.label)}</h3>
+                <p>Image: ${escapeHTML(b.img)}</p>
+                <span class="item-tag">Links to: ${escapeHTML(b.link)}</span>
+                ${b.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="banners" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="banners" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="banners" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      makeDraggableRows(el, 'banners');
+    }
+
+    function renderPrograms() {
+      const q = (document.getElementById('searchPrograms')?.value || '').toLowerCase();
+      const filtered = data.programs.filter(p => (p.title || '').toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q));
+      document.getElementById('countPrograms').textContent = data.programs.length;
+      const el = document.getElementById('programList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-layer-group"></i><strong>No programs yet</strong>Add your first program.<br><button class="pill-btn blue" data-open-modal="programs"><i class="fa-solid fa-plus"></i> Add Program</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(p => {
+        const i = data.programs.indexOf(p);
+        return `
+          <div class="item-row" data-index="${i}">
+            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+            <div class="item-row-main">
+              <div class="item-thumb"><img loading="lazy" src="${escapeHTML(isSafeLocalPath(p.img) ? p.img : '')}" alt="${escapeHTML(p.title)}" onerror="this.style.display='none'"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(p.title)}</h3>
+                <p>${escapeHTML(p.desc)}</p>
+                <span class="item-tag">${escapeHTML(p.img)}</span>
+                ${p.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="programs" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="programs" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="programs" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      makeDraggableRows(el, 'programs');
+    }
+
+    function renderBooks() {
+      const q = (document.getElementById('searchBooks')?.value || '').toLowerCase();
+      const filtered = data.books.filter(b => (b.title || '').toLowerCase().includes(q) || (b.author || '').toLowerCase().includes(q) || (b.description || '').toLowerCase().includes(q));
+      document.getElementById('countBooks').textContent = data.books.length;
+      const el = document.getElementById('bookList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-book"></i><strong>No books yet</strong>Add your first book.<br><button class="pill-btn blue" data-open-modal="books"><i class="fa-solid fa-plus"></i> Add Book</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(b => {
+        const i = data.books.indexOf(b);
+        const availTag = { available: 'Available', coming_soon: 'Coming Soon', out_of_stock: 'Out of Stock', preorder: 'Pre-order' }[b.availability] || 'Available';
+        const availClass = b.availability === 'available' ? 'green' : b.availability === 'out_of_stock' ? 'red' : 'gold';
+        return `
+          <div class="item-row" data-index="${i}">
+            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+            <div class="item-row-main">
+              <div class="item-thumb" style="width:64px;height:86px;"><img loading="lazy" src="${escapeHTML(isSafeLocalPath(b.cover) ? b.cover : '')}" alt="${escapeHTML(b.title)}" onerror="this.style.display='none'"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(b.title)}</h3>
+                <p>${escapeHTML(b.subtitle || '')}${b.author ? ' — ' + escapeHTML(b.author) : ''}</p>
+                <span class="item-tag ${availClass}">${availTag}</span>
+                ${b.featured ? '<span class="item-tag gold">Featured</span>' : ''}
+                <span class="item-tag draft">Slug: ${escapeHTML(b.slug || '')}</span>
+                ${b.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="books" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="books" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="books" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      makeDraggableRows(el, 'books');
+    }
+
+    function renderBlog() {
+      const q = (document.getElementById('searchBlog')?.value || '').toLowerCase();
+      const filtered = data.blog.filter(b => (b.title || '').toLowerCase().includes(q) || (b.excerpt || '').toLowerCase().includes(q) || (b.categories || '').toLowerCase().includes(q));
+      document.getElementById('countBlog').textContent = data.blog.length;
+      const el = document.getElementById('blogList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-pen-nib"></i><strong>No blog posts yet</strong>Add your first blog post.<br><button class="pill-btn blue" data-open-modal="blog"><i class="fa-solid fa-plus"></i> Add Blog Post</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(b => {
+        const i = data.blog.indexOf(b);
+        return `
+          <div class="item-row" data-index="${i}">
+            <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+            <div class="item-row-main">
+              <div class="item-thumb"><img loading="lazy" src="${escapeHTML(isSafeLocalPath(b.cover) ? b.cover : '')}" alt="${escapeHTML(b.title)}" onerror="this.style.display='none'"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(b.title)}</h3>
+                <p>${escapeHTML(b.excerpt || '')}</p>
+                <span class="item-tag">${escapeHTML(b.categories || 'General')}</span>
+                <span class="item-tag draft">${escapeHTML(b.date || '')} &bull; ${escapeHTML(b.readTime || '')}</span>
+                ${b.featured ? '<span class="item-tag gold">Featured</span>' : ''}
+                ${b.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="blog" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="blog" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="blog" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      makeDraggableRows(el, 'blog');
+    }
+
+    function renderStories() {
+      const q = (document.getElementById('searchStories')?.value || '').toLowerCase();
+      const filtered = data.stories.filter(s => (s.name || '').toLowerCase().includes(q) || (s.quote || '').toLowerCase().includes(q));
+      document.getElementById('countStories').textContent = data.stories.length;
+      const el = document.getElementById('storyList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-quote-left"></i><strong>No stories yet</strong>Add a testimonial.<br><button class="pill-btn blue" data-open-modal="stories"><i class="fa-solid fa-plus"></i> Add Story</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(s => {
+        const i = data.stories.indexOf(s);
+        return `
+          <div class="item-row" data-index="${i}">
+            <div class="item-row-main">
+              <div class="item-thumb" style="width:56px;height:56px;border-radius:50%;"><img loading="lazy" src="${escapeHTML(isSafeLocalPath(s.img) ? s.img : '')}" alt="${escapeHTML(s.name)}" onerror="this.style.display='none'"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(s.name)} &mdash; <span style="color:#79b0ff;font-weight:600;">${escapeHTML(s.role)}</span></h3>
+                <p>"${escapeHTML(s.quote)}"</p>
+                <span class="item-tag">${escapeHTML(s.tag)}</span>
+                ${s.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="stories" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="stories" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="stories" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEvents() {
+      const q = (document.getElementById('searchEvents')?.value || '').toLowerCase();
+      const filtered = data.events.filter(e => (e.title || '').toLowerCase().includes(q) || (e.desc || '').toLowerCase().includes(q));
+      document.getElementById('countEvents').textContent = data.events.length;
+      const el = document.getElementById('eventList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-regular fa-calendar"></i><strong>No events yet</strong>Add an upcoming event.<br><button class="pill-btn blue" data-open-modal="events"><i class="fa-solid fa-plus"></i> Add Event</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(e => {
+        const i = data.events.indexOf(e);
+        return `
+          <div class="item-row" data-index="${i}">
+            <div class="item-info">
+              <h3>${escapeHTML(e.title)}</h3>
+              <p>${escapeHTML(e.desc)}</p>
+              <span class="item-tag">${escapeHTML(e.type)} &bull; ${escapeHTML(e.date)} &bull; ${escapeHTML(e.loc)}</span>
+              ${e.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="events" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="events" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="events" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderResources() {
+      const q = (document.getElementById('searchResources')?.value || '').toLowerCase();
+      const filtered = data.resources.filter(r => (r.title || '').toLowerCase().includes(q) || (r.desc || '').toLowerCase().includes(q));
+      document.getElementById('countResources').textContent = data.resources.length;
+      const el = document.getElementById('resourceList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-newspaper"></i><strong>No articles yet</strong>Add your first article.<br><button class="pill-btn blue" data-open-modal="resources"><i class="fa-solid fa-plus"></i> Add Article</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(r => {
+        const i = data.resources.indexOf(r);
+        return `
+          <div class="item-row" data-index="${i}">
+            <div class="item-row-main">
+              <div class="item-thumb"><img loading="lazy" src="${escapeHTML(isSafeLocalPath(r.img) ? r.img : '')}" alt="${escapeHTML(r.title)}" onerror="this.style.display='none'"></div>
+              <div class="item-info">
+                <h3>${escapeHTML(r.title)}</h3>
+                <p>${escapeHTML(r.desc)}</p>
+                <span class="item-tag">${escapeHTML(r.tag)}</span>
+                ${r.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" data-action="edit" data-type="resources" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" data-action="duplicate" data-type="resources" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button class="icon-btn danger" data-action="delete" data-type="resources" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPrinciples() {
+      document.getElementById('countPrinciples').textContent = data.principles.length;
+      const el = document.getElementById('principleList');
+      if (!data.principles.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-list-ol"></i><strong>No principles yet</strong>Add the first principle.<br><button class="pill-btn blue" data-open-modal="principles"><i class="fa-solid fa-plus"></i> Add Principle</button></div>`;
+        return;
+      }
+      el.innerHTML = data.principles.map((p, i) => `
+        <div class="item-row" data-index="${i}">
+          <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+          <div class="item-info">
+            <h3>${String(i + 1).padStart(2, '0')} &mdash; ${escapeHTML(p.title)}</h3>
+            <p>${escapeHTML(p.desc)}</p>
+            ${p.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn" data-action="edit" data-type="principles" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button class="icon-btn" data-action="duplicate" data-type="principles" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+            <button class="icon-btn danger" data-action="delete" data-type="principles" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+      makeDraggableRows(el, 'principles');
+    }
+
+    function renderValues() {
+      document.getElementById('countValues').textContent = data.values.length;
+      const el = document.getElementById('valueList');
+      if (!data.values.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-gem"></i><strong>No values yet</strong>Add the first core value.<br><button class="pill-btn blue" data-open-modal="values"><i class="fa-solid fa-plus"></i> Add Value</button></div>`;
+        return;
+      }
+      el.innerHTML = data.values.map((v, i) => `
+        <div class="item-row" data-index="${i}">
+          <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
+          <div class="item-info">
+            <h3>${String(i + 1).padStart(2, '0')} &mdash; ${escapeHTML(v.title)}</h3>
+            <p>${escapeHTML(v.desc)}</p>
+            ${v.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn" data-action="edit" data-type="values" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button class="icon-btn" data-action="duplicate" data-type="values" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+            <button class="icon-btn danger" data-action="delete" data-type="values" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+      makeDraggableRows(el, 'values');
+    }
+
+    function renderAudience() {
+      document.getElementById('countAudience').textContent = data.audience.length;
+      const el = document.getElementById('audienceList');
+      if (!data.audience.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-users"></i><strong>No audience groups yet</strong>Add the first group.<br><button class="pill-btn blue" data-open-modal="audience"><i class="fa-solid fa-plus"></i> Add Group</button></div>`;
+        return;
+      }
+      el.innerHTML = data.audience.map((a, i) => `
+        <div class="item-row" data-index="${i}">
+          <div class="item-info">
+            <h3>${escapeHTML(a.title)} <span class="item-tag">${escapeHTML(a.label)}</span></h3>
+            <p>${escapeHTML(a.desc)}</p>
+            <span class="item-tag">CTA: ${escapeHTML(a.link)}</span>
+            ${a.status === 'draft' ? '<span class="item-tag draft">Draft</span>' : ''}
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn" data-action="edit" data-type="audience" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button class="icon-btn" data-action="duplicate" data-type="audience" data-index="${i}" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+            <button class="icon-btn danger" data-action="delete" data-type="audience" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMedia() {
+      document.getElementById('countMedia').textContent = data.media.length;
+      const el = document.getElementById('mediaGrid');
+      if (!data.media.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-photo-film"></i><strong>No media registered</strong>Upload an image or register a path.<br><button class="pill-btn blue" data-open-modal="media"><i class="fa-solid fa-plus"></i> Register Path</button></div>`;
+        return;
+      }
+      el.innerHTML = data.media.map((m, i) => {
+        const safe = isSafeLocalPath(m.path) ? m.path : '';
+        return `
+          <div class="media-card">
+            <div class="media-card-preview">
+              <img loading="lazy" src="${escapeHTML(safe)}" alt="${escapeHTML(m.label)}" onerror="this.style.display='none'">
+            </div>
+            <div class="media-card-body">
+              <strong>${escapeHTML(m.label)}</strong>
+              <code>${escapeHTML(m.path)}</code>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="pill-btn" style="padding:5px 10px; font-size:11px;" data-action="copy-path" data-path="${escapeHTML(m.path)}">
+                  <i class="fa-solid fa-copy"></i> Copy Path
+                </button>
+                <button class="pill-btn red" style="padding:5px 10px; font-size:11px;" data-action="delete" data-type="media" data-index="${i}">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMessages() {
+      const q = (document.getElementById('searchMessages')?.value || '').toLowerCase();
+      const filtered = data.messages.filter(m => {
+        const matchesQ = (m.name || '').toLowerCase().includes(q) || (m.email || '').toLowerCase().includes(q) || (m.message || '').toLowerCase().includes(q);
+        const currentStatus = m.status || (m.replied ? 'replied' : 'new');
+        const matchesFilter = msgFilter === 'all' ? true : currentStatus === msgFilter;
+        return matchesQ && matchesFilter;
+      });
+      const newCount = data.messages.filter(m => (m.status || 'new') === 'new').length;
+      const countEl = document.getElementById('countMessages');
+      countEl.textContent = data.messages.length;
+      countEl.classList.toggle('alert', newCount > 0);
+      const el = document.getElementById('messageList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-inbox"></i><strong>No matching messages</strong>Try a different filter or search term.<br><button class="pill-btn blue" data-open-modal="messages"><i class="fa-solid fa-plus"></i> Log Enquiry</button></div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(m => {
+        const i = data.messages.indexOf(m);
+        const status = m.status || (m.replied ? 'replied' : 'new');
+        const waLink = `https://wa.me/?text=${encodeURIComponent('Hello ' + (m.name || '') + ', thank you for contacting Success Mindset regarding ' + (m.interest || 'your enquiry'))}`;
+        return `
+          <div class="item-row" data-index="${i}">
+            <div class="item-info">
+              <h3>${escapeHTML(m.name)} &lt;${escapeHTML(m.email)}&gt; <span class="item-tag ${status === 'new' ? 'gold' : status === 'closed' ? 'draft' : 'green'}">${({new:'New',in_progress:'In Progress',replied:'Replied',closed:'Closed'}[status] || 'New')}</span></h3>
+              <p>${escapeHTML(m.message)}</p>
+              <span class="item-tag">${escapeHTML(m.interest)} &bull; ${escapeHTML(m.date)}</span>
+            </div>
+            <div class="item-actions">
+              <select aria-label="Enquiry status" data-action="msg-status" data-index="${i}" class="crm-status-select">
+                <option value="new" ${status === 'new' ? 'selected' : ''}>New</option>
+                <option value="in_progress" ${status === 'in_progress' ? 'selected' : ''}>In Progress</option>
+                <option value="replied" ${status === 'replied' ? 'selected' : ''}>Replied</option>
+                <option value="closed" ${status === 'closed' ? 'selected' : ''}>Closed</option>
+              </select>
+              <button class="icon-btn" data-action="msg-detail" data-index="${i}" title="Open details"><i class="fa-solid fa-expand"></i></button>
+              <a class="icon-btn" href="mailto:${encodeURIComponent(m.email)}?subject=Re%3A%20Success%20Mindset%20Enquiry" title="Reply via Gmail"><i class="fa-solid fa-reply"></i></a>
+              <a class="icon-btn" href="${waLink}" target="_blank" rel="noopener" title="Follow up on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              <button class="icon-btn danger" data-action="delete" data-type="messages" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBookings() {
+      const bookings = data.bookings;
+      const q = (document.getElementById('searchBookings')?.value || '').trim().toLowerCase();
+      const type = document.getElementById('bookingTypeFilter')?.value || 'all';
+      const status = document.getElementById('bookingStatusFilter')?.value || 'all';
+      const filtered = bookings.filter(b => {
+        const haystack = [b.reference, b.name, b.email, b.phone, b.organisation, b.item, b.message].join(' ').toLowerCase();
+        return (!q || haystack.includes(q)) && (type === 'all' || b.type === type) && (status === 'all' || b.status === status);
+      }).sort((a, b) => {
+        const k = bookingSort.key;
+        const av = (a[k] ?? '').toString().toLowerCase();
+        const bv = (b[k] ?? '').toString().toLowerCase();
+        if (av < bv) return bookingSort.dir === 'asc' ? -1 : 1;
+        if (av > bv) return bookingSort.dir === 'asc' ? 1 : -1;
+        return 0;
+      });
+      const count = s => bookings.filter(b => b.status === s).length;
+      const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      set('countBookings', bookings.length);
+      set('bookingTotal', bookings.length);
+      set('bookingPending', count('pending'));
+      set('bookingConfirmed', count('confirmed'));
+      set('bookingCompleted', count('completed'));
+      const body = document.getElementById('bookingTableBody');
+      if (!body) return;
+      if (!filtered.length) {
+        body.innerHTML = `<tr><td class="booking-empty" colspan="8">No bookings match your search or filters.<br><button class="pill-btn blue" data-open-modal="bookings" style="margin-top:10px;"><i class="fa-solid fa-plus"></i> Add Booking</button></td></tr>`;
+        return;
+      }
+      body.innerHTML = filtered.map(b => {
+        const i = bookings.indexOf(b);
+        return `<tr>
+          <td><span class="reference">${escapeHTML(b.reference || b.id || '—')}</span></td>
+          <td><span class="contact-name">${escapeHTML(b.name || '')}</span><span class="subline">${escapeHTML(b.email || '')}</span></td>
+          <td>${escapeHTML(b.item || '')}</td>
+          <td><span class="item-tag">${escapeHTML((b.type || '').toUpperCase())}</span></td>
+          <td>${Number(b.attendees || 1)}</td>
+          <td>${escapeHTML(b.date || '')}</td>
+          <td><select class="crm-status-select" aria-label="Booking status" data-action="booking-status" data-index="${i}">
+            ${['pending','confirmed','declined','completed','cancelled'].map(v => `<option value="${v}" ${b.status === v ? 'selected' : ''}>${v.charAt(0).toUpperCase()+v.slice(1)}</option>`).join('')}
+          </select></td>
+          <td>
+            <button class="pill-btn" data-action="booking-detail" data-index="${i}" style="padding:6px 10px;font-size:11px;"><i class="fa-solid fa-eye"></i> View</button>
+            <button class="icon-btn" data-action="edit" data-type="bookings" data-index="${i}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button class="icon-btn danger" data-action="delete" data-type="bookings" data-index="${i}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderStats() {
+      const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      set('statVideos', data.videos.length);
+      set('statBannersPrograms', data.banners.length + data.programs.length);
+      set('statBooks', data.books.length);
+      set('statBlog', data.blog.length);
+      set('statStoriesEvents', data.stories.length + data.events.length);
+      set('statMessages', data.messages.length);
+      const pending = data.messages.filter(m => !['replied','closed'].includes(m.status || (m.replied ? 'replied' : 'new'))).length;
+      set('statPending', pending);
+      set('statBookings', data.bookings.length);
+      const contentTypes = ['videos','banners','programs','books','blog','stories','events','resources','principles','values','audience'];
+      const drafts = contentTypes.reduce((sum, key) => sum + data[key].filter(item => item.status === 'draft').length, 0);
+      set('statDrafts', drafts);
+      set('statMedia', data.media.length);
+    }
+
+    const RENDER_BY_VIEW = {
+      overview: () => { renderStats(); renderActivity(); },
+      videos: renderVideos,
+      banners: renderBanners,
+      programs: renderPrograms,
+      books: renderBooks,
+      blog: renderBlog,
+      stories: renderStories,
+      events: renderEvents,
+      resources: renderResources,
+      principles: renderPrinciples,
+      values: renderValues,
+      audience: renderAudience,
+      media: renderMedia,
+      messages: renderMessages,
+      bookings: renderBookings,
+      settings: populateSettings
+    };
+
+    function renderScoped() {
+      renderStats();
+      const fn = RENDER_BY_VIEW[activeView];
+      if (fn) fn();
+      document.getElementById('countVideos').textContent = data.videos.length;
+      document.getElementById('countBanners').textContent = data.banners.length;
+      document.getElementById('countPrograms').textContent = data.programs.length;
+      document.getElementById('countBooks').textContent = data.books.length;
+      document.getElementById('countBlog').textContent = data.blog.length;
+      document.getElementById('countStories').textContent = data.stories.length;
+      document.getElementById('countEvents').textContent = data.events.length;
+      document.getElementById('countResources').textContent = data.resources.length;
+      document.getElementById('countPrinciples').textContent = data.principles.length;
+      document.getElementById('countValues').textContent = data.values.length;
+      document.getElementById('countAudience').textContent = data.audience.length;
+      document.getElementById('countMedia').textContent = data.media.length;
+      const msgCount = document.getElementById('countMessages');
+      const newCount = data.messages.filter(m => (m.status || 'new') === 'new').length;
+      msgCount.textContent = data.messages.length;
+      msgCount.classList.toggle('alert', newCount > 0);
+      document.getElementById('countBookings').textContent = data.bookings.length;
+    }
+
+    /* DRAWER */
+    const drawer = document.getElementById('drawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerBody = document.getElementById('drawerBody');
+    const drawerFoot = document.getElementById('drawerFoot');
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerOverlay.classList.remove('open');
+    }
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    function openMessageDrawer(i) {
+      const m = data.messages[i];
+      if (!m) return;
+      const status = m.status || (m.replied ? 'replied' : 'new');
+      drawerTitle.textContent = 'Enquiry from ' + m.name;
+      drawerBody.innerHTML = `
+        <div class="detail-row"><div class="k">Name</div><div class="v">${escapeHTML(m.name)}</div></div>
+        <div class="detail-row"><div class="k">Email</div><div class="v"><a href="mailto:${encodeURIComponent(m.email)}" style="color:var(--cyan);">${escapeHTML(m.email)}</a></div></div>
+        <div class="detail-row"><div class="k">Interest</div><div class="v">${escapeHTML(m.interest)}</div></div>
+        <div class="detail-row"><div class="k">Date</div><div class="v">${escapeHTML(m.date)}</div></div>
+        <div class="detail-row"><div class="k">Status</div><div class="v"><span class="item-tag ${status === 'new' ? 'gold' : 'green'}">${({new:'New',in_progress:'In Progress',replied:'Replied',closed:'Closed'}[status] || 'New')}</span></div></div>
+        <div class="detail-row"><div class="k">Message</div><div class="v pre">${escapeHTML(m.message)}</div></div>
+      `;
+      drawerFoot.innerHTML = `
+        <button class="pill-btn" data-action="msg-status-drawer" data-index="${i}" data-status="new">Mark New</button>
+        <button class="pill-btn green" data-action="msg-status-drawer" data-index="${i}" data-status="replied"><i class="fa-solid fa-check"></i> Replied</button>
+        <button class="pill-btn" data-action="msg-status-drawer" data-index="${i}" data-status="closed">Close</button>
+        <a class="pill-btn" href="mailto:${encodeURIComponent(m.email)}?subject=Re%3A%20Success%20Mindset%20Enquiry"><i class="fa-solid fa-reply"></i> Reply</a>
+      `;
+      drawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+    }
+
+    function openBookingDrawer(i) {
+      const b = data.bookings[i];
+      if (!b) return;
+      drawerTitle.textContent = 'Booking ' + (b.reference || b.id);
+      const history = (b.history || []).slice().reverse();
+      drawerBody.innerHTML = `
+        <div class="detail-row"><div class="k">Contact</div><div class="v"><strong>${escapeHTML(b.name)}</strong><br>${escapeHTML(b.email)}${b.phone ? '<br>' + escapeHTML(b.phone) : ''}${b.organisation ? '<br>' + escapeHTML(b.organisation) : ''}</div></div>
+        <div class="detail-row"><div class="k">Item</div><div class="v">${escapeHTML(b.item)} <span class="item-tag">${escapeHTML((b.type || '').toUpperCase())}</span></div></div>
+        <div class="detail-row"><div class="k">Attendees</div><div class="v">${Number(b.attendees || 1)}</div></div>
+        <div class="detail-row"><div class="k">Date</div><div class="v">${escapeHTML(b.date)}</div></div>
+        <div class="detail-row"><div class="k">Status</div><div class="v"><span class="item-tag ${b.status === 'confirmed' || b.status === 'completed' ? 'green' : b.status === 'declined' || b.status === 'cancelled' ? 'red' : 'gold'}">${escapeHTML(b.status)}</span></div></div>
+        <div class="detail-row"><div class="k">Message</div><div class="v pre">${escapeHTML(b.message || '—')}</div></div>
+        <div class="detail-row"><div class="k">Internal Notes</div><div class="v"><textarea id="drawerNotes" rows="3" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-input);color:#fff;font:inherit;">${escapeText(b.notes || '')}</textarea></div></div>
+        <div class="detail-row"><div class="k">History</div>
+          <div class="timeline">
+            ${history.length ? history.map(h => `<div class="timeline-item"><div><div class="d">${escapeHTML(h.status)}</div><div class="t">${formatDate(h.at)}</div></div></div>`).join('') : '<div class="v">No history recorded.</div>'}
+          </div>
+        </div>
+      `;
+      drawerFoot.innerHTML = `
+        <button class="pill-btn" data-action="booking-status-drawer" data-index="${i}" data-status="pending">Pending</button>
+        <button class="pill-btn green" data-action="booking-status-drawer" data-index="${i}" data-status="confirmed">Confirm</button>
+        <button class="pill-btn" data-action="booking-status-drawer" data-index="${i}" data-status="completed">Complete</button>
+        <button class="pill-btn red" data-action="booking-status-drawer" data-index="${i}" data-status="declined">Decline</button>
+        <button class="pill-btn blue" data-action="booking-save-notes" data-index="${i}"><i class="fa-solid fa-floppy-disk"></i> Save Notes</button>
+      `;
+      drawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+    }
+
+    function openVideoPreviewDrawer(id) {
+      drawerTitle.textContent = 'Video Preview';
+      drawerBody.innerHTML = `
+        <div style="aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;">
+          <iframe src="https://www.youtube.com/embed/${escapeHTML(id)}" style="width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="detail-row" style="margin-top:14px;"><div class="k">Video ID</div><div class="v">${escapeHTML(id)}</div></div>
+      `;
+      drawerFoot.innerHTML = `<a class="pill-btn blue" href="https://youtu.be/${escapeHTML(id)}" target="_blank" rel="noopener">Open on YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`;
+      drawer.classList.add('open');
+      drawerOverlay.classList.add('open');
+    }
+
+    /* PALETTE */
+    const paletteOverlay = document.getElementById('paletteOverlay');
+    const paletteInput = document.getElementById('paletteInput');
+    const paletteList = document.getElementById('paletteList');
+
+    const viewMeta = {
+      overview: ['Dashboard Overview', 'Welcome back, Wycliff. Every section of the Success Mindset platform is managed here.'],
+      videos: ['YouTube Videos', 'Add, edit, reorder, or remove videos shown on the site.'],
+      banners: ['Promotional Banners', 'Manage the promotional banner cards.'],
+      programs: ['Featured Programs', 'Manage the 4 core programs and 1/4 slider.'],
+      books: ['Books Manager', 'Manage books, covers, availability, and enquiry links.'],
+      blog: ['Blog Posts Manager', 'Manage blog posts, covers, categories, and publication state.'],
+      stories: ['Success Stories', 'Manage testimonials and transformation stories.'],
+      events: ['Events & Activities', 'Manage workshops, leadership resets, and engagements.'],
+      resources: ['Articles & Resources', 'Manage articles, video cards, and reflections.'],
+      principles: ['5 Practical Principles', 'Manage the 5 Practical Principles for Young Africans.'],
+      values: ['Core Values', 'Manage Resilience, Discipline, Authenticity, Empowerment, Excellence.'],
+      audience: ['Who We Serve', 'Manage the Youths, Entrepreneurs, and Leaders cards.'],
+      media: ['Media Library', 'Manage all local image paths used across the website.'],
+      messages: ['Enquiry Inbox (CRM)', 'Track, filter, reply, or log contact enquiries.'],
+      bookings: ['Bookings & Registrations', 'Review event registrations and program enquiries.'],
+      settings: ['Site & Social Settings', 'Update primary contact, social, mission, vision, and security.']
+    };
+
+    function buildPaletteItems() {
+      const items = [];
+      const q = paletteInput.value.toLowerCase().trim();
+      const actions = [
+        { icon: 'fa-plus', label: 'Add Video', run: () => openModal('videos') },
+        { icon: 'fa-plus', label: 'Add Banner', run: () => openModal('banners') },
+        { icon: 'fa-plus', label: 'Add Program', run: () => openModal('programs') },
+        { icon: 'fa-plus', label: 'Add Book', run: () => openModal('books') },
+        { icon: 'fa-plus', label: 'Add Blog Post', run: () => openModal('blog') },
+        { icon: 'fa-plus', label: 'Add Story', run: () => openModal('stories') },
+        { icon: 'fa-plus', label: 'Add Event', run: () => openModal('events') },
+        { icon: 'fa-plus', label: 'Add Article', run: () => openModal('resources') },
+        { icon: 'fa-plus', label: 'Add Booking', run: () => openModal('bookings') },
+        { icon: 'fa-plus', label: 'Log Enquiry', run: () => openModal('messages') },
+        { icon: 'fa-download', label: 'Export JSON Backup', run: () => exportBackup() },
+        { icon: 'fa-rotate-left', label: 'Factory Reset', run: () => factoryReset() },
+        { icon: 'fa-right-from-bracket', label: 'Sign Out', run: () => lockConsole('Signed out.') },
+        { icon: 'fa-question', label: 'Keyboard Shortcuts', run: () => showShortcutsHelp() }
+      ];
+      actions.forEach(a => {
+        if (!q || a.label.toLowerCase().includes(q)) items.push({ icon: a.icon, label: a.label, sub: 'Action', run: a.run });
+      });
+      Object.entries(viewMeta).forEach(([key, [title]]) => {
+        if (!q || title.toLowerCase().includes(q) || key.includes(q)) {
+          items.push({ icon: 'fa-arrow-right', label: title, sub: 'Go to', run: () => switchView(key) });
+        }
+      });
+      if (q) {
+        const collections = [
+          ['videos','title','Video'], ['banners','label','Banner'], ['programs','title','Program'],
+          ['books','title','Book'], ['blog','title','Blog Post'], ['stories','name','Story'],
+          ['events','title','Event'], ['resources','title','Article'], ['principles','title','Principle'],
+          ['values','title','Value'], ['audience','title','Audience'], ['media','label','Media'],
+          ['messages','name','Enquiry'], ['bookings','name','Booking']
+        ];
+        collections.forEach(([col, field, typeLabel]) => {
+          data[col].forEach((item, idx) => {
+            const text = (item[field] || '').toLowerCase();
+            if (text.includes(q)) {
+              items.push({ icon: 'fa-magnifying-glass', label: item[field], sub: typeLabel, run: () => { switchView(col); setTimeout(() => openModal(col, idx), 120); } });
+            }
+          });
+        });
+      }
+      return items;
+    }
+
+    function renderPalette() {
+      paletteItems = buildPaletteItems();
+      paletteIndex = 0;
+      if (!paletteItems.length) { paletteList.innerHTML = `<div class="palette-empty">No matches. Try a different term.</div>`; return; }
+      paletteList.innerHTML = paletteItems.slice(0, 12).map((it, i) => `
+        <button class="palette-item ${i === 0 ? 'selected' : ''}" data-palette-index="${i}">
+          <i class="fa-solid ${it.icon}"></i>
+          <span>${escapeHTML(it.label)}</span>
+          <span class="sub">${escapeHTML(it.sub)}</span>
+        </button>
+      `).join('');
+    }
+
+    function openPalette() {
+      paletteInput.value = '';
+      renderPalette();
+      paletteOverlay.classList.add('open');
+      setTimeout(() => paletteInput.focus(), 40);
+    }
+    function closePalette() { paletteOverlay.classList.remove('open'); }
+    function runPaletteItem(i) {
+      const item = paletteItems[i];
+      if (!item) return;
+      closePalette();
+      setTimeout(() => item.run(), 60);
+    }
+    paletteInput.addEventListener('input', renderPalette);
+    paletteInput.addEventListener('keydown', e => {
+      const max = Math.min(paletteItems.length, 12);
+      if (e.key === 'ArrowDown') { e.preventDefault(); paletteIndex = (paletteIndex + 1) % max; updatePaletteSelection(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); paletteIndex = (paletteIndex - 1 + max) % max; updatePaletteSelection(); }
+      else if (e.key === 'Enter') { e.preventDefault(); runPaletteItem(paletteIndex); }
+    });
+    function updatePaletteSelection() {
+      paletteList.querySelectorAll('.palette-item').forEach((el, i) => el.classList.toggle('selected', i === paletteIndex));
+    }
+    paletteList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-palette-index]');
+      if (btn) runPaletteItem(Number(btn.dataset.paletteIndex));
+    });
+    paletteOverlay.addEventListener('click', e => { if (e.target === paletteOverlay) closePalette(); });
+
+    function showShortcutsHelp() {
+      modalTitle.textContent = 'Keyboard Shortcuts';
+      modalForm.innerHTML = `
+        <div class="full">
+          <div class="help-grid">
+            <div class="help-row"><span>Command palette</span><kbd>Ctrl K</kbd></div>
+            <div class="help-row"><span>Save (settings)</span><kbd>Ctrl S</kbd></div>
+            <div class="help-row"><span>Undo</span><kbd>Ctrl Z</kbd></div>
+            <div class="help-row"><span>Redo</span><kbd>Ctrl Shift Z</kbd></div>
+            <div class="help-row"><span>New item (current view)</span><kbd>N</kbd></div>
+            <div class="help-row"><span>Close modal / drawer</span><kbd>Esc</kbd></div>
+            <div class="help-row"><span>Shortcuts help</span><kbd>?</kbd></div>
+            <div class="help-row"><span>Focus search (current view)</span><kbd>/</kbd></div>
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="pill-btn blue" data-close-modal>Close</button></div>
+      `;
+      modalOverlay.classList.add('open');
+      document.body.dataset.modalOpen = '1';
+    }
+
+    /* VIEW SWITCH */
+    function switchView(view, updateHash = true) {
+      if (!RENDER_BY_VIEW[view]) view = 'overview';
+      activeView = view;
+      document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.side-link').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + view)?.classList.add('active');
+      document.querySelector(`.side-link[data-view="${view}"]`)?.classList.add('active');
+      if (viewMeta[view]) {
+        document.getElementById('viewTitle').textContent = viewMeta[view][0];
+        document.getElementById('viewSubtitle').textContent = viewMeta[view][1];
+        document.title = viewMeta[view][0] + ' | Success Mindset Admin';
+      }
+      if (updateHash) { try { location.hash = '#/' + view; } catch (e) {} }
+      renderScoped();
+    }
+    window.addEventListener('hashchange', () => {
+      const view = (location.hash || '').replace(/^#\/?/, '');
+      if (view && RENDER_BY_VIEW[view] && view !== activeView) switchView(view, false);
+    });
+
+    document.getElementById('sideNav').addEventListener('click', e => {
+      const btn = e.target.closest('.side-link');
+      if (btn) switchView(btn.dataset.view);
+    });
+
+    document.addEventListener('click', async e => {
+      const openBtn = e.target.closest('[data-open-modal]');
+      if (openBtn) { openModal(openBtn.dataset.openModal); return; }
+      const closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) { closeModal(); return; }
+      const actionBtn = e.target.closest('[data-action]');
+      if (!actionBtn) return;
+      const action = actionBtn.dataset.action;
+      if (action === 'edit') { openModal(actionBtn.dataset.type, Number(actionBtn.dataset.index)); }
+      else if (action === 'delete') {
+        const type = actionBtn.dataset.type;
+        const index = Number(actionBtn.dataset.index);
+        const ok = await confirmDialog('Delete item?', 'This action cannot be undone.', 'Delete');
+        if (ok) {
+          data[type].splice(index, 1);
+          logActivity('Deleted from ' + (MODAL_LABELS[type] || type), '');
+          await saveData();
+          showToast('Item deleted');
+        }
+      } else if (action === 'duplicate') {
+        const type = actionBtn.dataset.type;
+        const index = Number(actionBtn.dataset.index);
+        const copy = JSON.parse(JSON.stringify(data[type][index]));
+        if (copy.title) copy.title = copy.title + ' (copy)';
+        else if (copy.name) copy.name = copy.name + ' (copy)';
+        else if (copy.label) copy.label = copy.label + ' (copy)';
+        if (copy.slug) copy.slug = copy.slug + '-copy';
+        copy.createdAt = new Date().toISOString();
+        copy.updatedAt = copy.createdAt;
+        data[type].splice(index + 1, 0, copy);
+        logActivity('Duplicated in ' + (MODAL_LABELS[type] || type), '');
+        await saveData();
+        showToast('Duplicated');
+      } else if (action === 'copy-path') { copyText(actionBtn.dataset.path); }
+      else if (action === 'preview-video') { openVideoPreviewDrawer(actionBtn.dataset.id); }
+      else if (action === 'msg-detail') { openMessageDrawer(Number(actionBtn.dataset.index)); }
+      else if (action === 'msg-status-drawer') {
+        const i = Number(actionBtn.dataset.index);
+        const status = actionBtn.dataset.status;
+        if (data.messages[i]) {
+          data.messages[i].status = status;
+          data.messages[i].replied = status === 'replied' || status === 'closed';
+          data.messages[i].updatedAt = new Date().toISOString();
+          await saveData();
+          openMessageDrawer(i);
+          showToast('Status updated');
+        }
+      } else if (action === 'booking-detail') { openBookingDrawer(Number(actionBtn.dataset.index)); }
+      else if (action === 'booking-status-drawer') {
+        const i = Number(actionBtn.dataset.index);
+        const status = actionBtn.dataset.status;
+        if (data.bookings[i]) {
+          if (data.bookings[i].status !== status) {
+            data.bookings[i].history = [...(data.bookings[i].history || []), { status, at: new Date().toISOString() }];
+          }
+          data.bookings[i].status = status;
+          await saveData();
+          openBookingDrawer(i);
+          showToast('Booking status updated');
+        }
+      } else if (action === 'booking-save-notes') {
+        const i = Number(actionBtn.dataset.index);
+        const notes = document.getElementById('drawerNotes')?.value || '';
+        if (data.bookings[i]) {
+          data.bookings[i].notes = notes.slice(0, 2000);
+          await saveData();
+          showToast('Notes saved');
+        }
+      }
+    });
+
+    document.addEventListener('change', async e => {
+      const sel = e.target.closest('[data-action]');
+      if (!sel) return;
+      const action = sel.dataset.action;
+      if (action === 'msg-status') {
+        const i = Number(sel.dataset.index);
+        if (data.messages[i]) {
+          data.messages[i].status = sel.value;
+          data.messages[i].replied = sel.value === 'replied' || sel.value === 'closed';
+          data.messages[i].updatedAt = new Date().toISOString();
+          await saveData();
+          showToast('Enquiry status updated');
+        }
+      } else if (action === 'booking-status') {
+        const i = Number(sel.dataset.index);
+        if (data.bookings[i]) {
+          if (data.bookings[i].status !== sel.value) {
+            data.bookings[i].history = [...(data.bookings[i].history || []), { status: sel.value, at: new Date().toISOString() }];
+          }
+          data.bookings[i].status = sel.value;
+          await saveData();
+          showToast('Booking status updated');
+        }
+      }
+    });
+
+    async function copyText(txt) {
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(String(txt));
+        showToast('Copied successfully');
+      } catch (error) {
+        console.error('Clipboard copy failed:', error);
+        showToast('Copy unavailable. Select and copy the text manually.', true);
+      }
+    }
+
+    /* SEARCH */
+    const debouncedRender = debounce(() => renderScoped(), 150);
+    ['searchVideos','searchBanners','searchPrograms','searchBooks','searchBlog','searchStories','searchEvents','searchResources','searchMessages','searchBookings'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', debouncedRender);
+    });
+    ['bookingTypeFilter','bookingStatusFilter'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => renderBookings());
+    });
+    document.querySelectorAll('#msgFilters .filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#msgFilters .filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        msgFilter = tab.dataset.filter;
+        renderMessages();
+      });
+    });
+    document.querySelectorAll('.booking-table th[data-sort]').forEach(th => {
+      th.style.cursor = 'pointer';
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (bookingSort.key === key) bookingSort.dir = bookingSort.dir === 'asc' ? 'desc' : 'asc';
+        else { bookingSort.key = key; bookingSort.dir = 'asc'; }
+        renderBookings();
+      });
+    });
+
+    /* SETTINGS */
+    let settingsDirty = false;
+    function populateSettings() {
+      const s = data.settings || defaultData.settings;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      set('setTagline', s.tagline); set('setEmail', s.email); set('setPhone', s.phone);
+      set('setWhatsapp', s.whatsapp); set('setYoutube', s.youtube); set('setFacebook', s.facebook);
+      set('setX', s.x); set('setTiktok', s.tiktok); set('setInstagram', s.instagram);
+      set('setLinkedin', s.linkedin); set('setThreads', s.threads);
+      set('setMission', s.mission); set('setVision', s.vision);
+      settingsDirty = false;
+    }
+    document.getElementById('settingsForm').addEventListener('input', () => { settingsDirty = true; });
+    document.getElementById('settingsForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = document.getElementById('setEmail').value.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email address.', true); return; }
+      const urlFields = ['setWhatsapp','setYoutube','setFacebook','setX','setTiktok','setInstagram','setLinkedin','setThreads'];
+      for (const id of urlFields) {
+        const v = document.getElementById(id).value.trim();
+        if (v && !isSafeUrl(v)) { showToast('Enter a valid https:// URL for ' + id.replace('set',''), true); return; }
+      }
+      const newPass = document.getElementById('setPassword').value.trim();
+      const newPassConfirm = document.getElementById('setPasswordConfirm').value.trim();
+      if (newPass || newPassConfirm) {
+        if (newPass !== newPassConfirm) { showToast('Passwords do not match.', true); return; }
+        if (newPass.length < 6) { showToast('Password must be at least 6 characters.', true); return; }
+        localStorage.setItem(PASS_KEY, newPass);
+        document.getElementById('setPassword').value = '';
+        document.getElementById('setPasswordConfirm').value = '';
+        logActivity('Password changed', 'Admin password updated');
+      }
+      data.settings = {
+        tagline: document.getElementById('setTagline').value.trim(),
+        email,
+        phone: document.getElementById('setPhone').value.trim(),
+        whatsapp: document.getElementById('setWhatsapp').value.trim(),
+        youtube: document.getElementById('setYoutube').value.trim(),
+        facebook: document.getElementById('setFacebook').value.trim(),
+        x: document.getElementById('setX').value.trim(),
+        tiktok: document.getElementById('setTiktok').value.trim(),
+        instagram: document.getElementById('setInstagram').value.trim(),
+        linkedin: document.getElementById('setLinkedin').value.trim(),
+        threads: document.getElementById('setThreads').value.trim(),
+        mission: document.getElementById('setMission').value.trim(),
+        vision: document.getElementById('setVision').value.trim()
+      };
+      logActivity('Settings saved', 'Site & social settings updated');
+      await saveData();
+      settingsDirty = false;
+      showToast('Settings saved');
+    });
+
+    document.getElementById('clearMessagesBtn').addEventListener('click', async () => {
+      if (!data.messages.length) { showToast('Inbox already empty.'); return; }
+      const ok = await confirmDialog('Clear all messages?', 'This removes every enquiry from this browser. Export a backup first if needed.', 'Clear');
+      if (ok) {
+        data.messages = [];
+        logActivity('Cleared inbox', 'All enquiries removed');
+        await saveData();
+        showToast('Inbox cleared');
+      }
+    });
+
+    /* EXPORT / IMPORT */
+    function exportBackup() {
+      const backup = { app: 'Success Mindset Admin Console', schemaVersion: 3, exportedAt: new Date().toISOString(), data };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'success-mindset-backup.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      logActivity('Exported backup', 'Full JSON backup');
+      showToast('Backup exported');
+    }
+    function exportSettings() {
+      const blob = new Blob([JSON.stringify({ settings: data.settings }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'success-mindset-settings.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Settings exported');
+    }
+    function toCsv(rows, columns) {
+      const esc = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+      const header = columns.map(c => esc(c.label)).join(',');
+      const body = rows.map(r => columns.map(c => esc(r[c.key])).join(',')).join('\n');
+      return header + '\n' + body;
+    }
+    function downloadCsv(filename, csv) {
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById('exportBookingsCsv')?.addEventListener('click', () => {
+      const csv = toCsv(data.bookings, [
+        { key: 'reference', label: 'Reference' }, { key: 'name', label: 'Name' }, { key: 'email', label: 'Email' },
+        { key: 'phone', label: 'Phone' }, { key: 'organisation', label: 'Organisation' }, { key: 'type', label: 'Type' },
+        { key: 'item', label: 'Item' }, { key: 'attendees', label: 'Attendees' }, { key: 'date', label: 'Date' },
+        { key: 'status', label: 'Status' }, { key: 'message', label: 'Message' }, { key: 'notes', label: 'Notes' }
+      ]);
+      downloadCsv('success-mindset-bookings.csv', csv);
+      showToast('Bookings CSV exported');
+    });
+    document.getElementById('exportMessagesCsv')?.addEventListener('click', () => {
+      const csv = toCsv(data.messages, [
+        { key: 'name', label: 'Name' }, { key: 'email', label: 'Email' }, { key: 'interest', label: 'Interest' },
+        { key: 'date', label: 'Date' }, { key: 'status', label: 'Status' }, { key: 'message', label: 'Message' }
+      ]);
+      downloadCsv('success-mindset-messages.csv', csv);
+      showToast('Messages CSV exported');
+    });
+    document.getElementById('exportBtn')?.addEventListener('click', exportBackup);
+    document.getElementById('exportSettingsBtn')?.addEventListener('click', exportSettings);
+
+    document.getElementById('importInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { showToast('Backup is too large. Maximum size is 5 MB.', true); e.target.value = ''; return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const payload = parsed && parsed.app === 'Success Mindset Admin Console' ? parsed.data : parsed;
+          data = normalizeData(payload);
+          if (await saveData()) {
+            populateSettings();
+            logActivity('Imported backup', file.name);
+            showToast('Backup imported');
+          }
+        } catch (err) {
+          console.error('Backup import failed:', err);
+          showToast('Invalid or unsupported JSON backup.', true);
+        } finally { e.target.value = ''; }
+      };
+      reader.onerror = () => { showToast('Could not read the selected backup file.', true); e.target.value = ''; };
+      reader.readAsText(file);
+    });
+
+    async function factoryReset() {
+      const ok = await confirmDialog('Factory reset?', 'All admin data and the password will be reset to defaults. This cannot be undone.', 'Reset');
+      if (!ok) return;
+      try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(PASS_KEY); localStorage.removeItem(ACTIVITY_KEY); } catch (e) {}
+      try { await idbSet(IDB_KEY, null); } catch (e) {}
+      data = cloneDefaultData();
+      activityLog = []; undoStack = []; redoStack = [];
+      await saveData(false);
+      populateSettings(); renderScoped(); updateUndoButtons();
+      showToast('Factory reset complete');
+    }
+    document.getElementById('resetBtn')?.addEventListener('click', factoryReset);
+
+    /* MEDIA UPLOAD */
+    function compressImage(file, maxW = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, maxW / img.width);
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image load failed')); };
+        img.src = url;
+      });
+    }
+    document.getElementById('uploadMediaBtn')?.addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = async () => {
+        const file = input.files[0];
+        if (!file) return;
+        if (file.size > 10 * 1024 * 1024) { showToast('Image is too large (max 10 MB).', true); return; }
+        try {
+          const dataUrl = await compressImage(file);
+          data.media.unshift({ label: file.name.replace(/\.[^.]+$/, ''), path: dataUrl, uploadedAt: new Date().toISOString() });
+          logActivity('Uploaded media', file.name);
+          await saveData();
+          showToast('Image uploaded and stored locally');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not process image.', true);
+        }
+      };
+      input.click();
+    });
+
+    /* SHORTCUTS */
+    document.addEventListener('keydown', e => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
+      if (e.key === 'Escape') {
+        if (paletteOverlay.classList.contains('open')) { closePalette(); return; }
+        if (document.getElementById('confirmOverlay').classList.contains('open')) { document.getElementById('confirmCancel').click(); return; }
+        if (drawer.classList.contains('open')) { closeDrawer(); return; }
+        if (modalOverlay.classList.contains('open')) { closeModal(); return; }
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        if (activeView === 'settings') { e.preventDefault(); document.getElementById('settingsForm').requestSubmit(); }
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        if (typing) return;
+        e.preventDefault();
+        if (e.shiftKey) redo(); else undo();
+        return;
+      }
+      if (typing) return;
+      if (e.key === '?') { e.preventDefault(); showShortcutsHelp(); return; }
+      if (e.key.toLowerCase() === 'n') {
+        const map = { videos:'videos', banners:'banners', programs:'programs', books:'books', blog:'blog', stories:'stories', events:'events', resources:'resources', principles:'principles', values:'values', audience:'audience', media:'media', messages:'messages', bookings:'bookings' };
+        if (map[activeView]) { e.preventDefault(); openModal(map[activeView]); }
+        return;
+      }
+      if (e.key === '/') {
+        const map = { videos:'searchVideos', banners:'searchBanners', programs:'searchPrograms', books:'searchBooks', blog:'searchBlog', stories:'searchStories', events:'searchEvents', resources:'searchResources', messages:'searchMessages', bookings:'searchBookings' };
+        const id = map[activeView];
+        if (id) { e.preventDefault(); document.getElementById(id)?.focus(); }
+      }
+    });
+    document.getElementById('openPalette').addEventListener('click', openPalette);
+    document.getElementById('undoBtn').addEventListener('click', undo);
+    document.getElementById('redoBtn').addEventListener('click', redo);
+
+    window.addEventListener('beforeunload', e => {
+      if (settingsDirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    /* BOOT */
+    (async function boot() {
+      loadActivity();
+      data = await loadData();
+      undoStack = []; redoStack = [];
+      updateUndoButtons();
+      if (sessionStorage.getItem(AUTH_KEY) === 'yes') unlockConsole();
+      const initial = (location.hash || '').replace(/^#\/?/, '');
+      if (initial && RENDER_BY_VIEW[initial]) switchView(initial, false);
+      else switchView('overview', false);
+    })();
+  </script>
+
+</body>
+</html>

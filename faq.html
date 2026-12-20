@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs | Success Mindset — Wycliff Makakala</title>
+
+  <meta name="description" content="Frequently asked questions about Success Mindset, Wycliff Makakala, our programs, events, coaching, and how to get involved.">
+  <meta name="theme-color" content="#05070b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #05070b;
+      --bg-dark-2: #0b1018;
+      --bg-light: #f6f7f9;
+      --bg-white: #ffffff;
+      --bg-warm: #f1f4f9;
+
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #64748b;
+
+      --white: #ffffff;
+      --white-soft: rgba(255, 255, 255, 0.86);
+      --white-muted: rgba(255, 255, 255, 0.64);
+
+      --blue: #1a66ff;
+      --blue-hover: #0f56e3;
+      --blue-bright: #3b82f6;
+      --blue-soft: #eaf1ff;
+      --gold: #f4b942;
+
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-light: rgba(15, 23, 42, 0.09);
+
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+
+      --container: 1220px;
+      --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --shadow-soft: 0 14px 36px rgba(5, 7, 11, 0.08);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-light);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* UI */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--blue); display: inline-block; flex-shrink: 0;
+    }
+    .eyebrow.light { color: var(--white-soft); }
+    .eyebrow.light::before { background: #79b0ff; }
+
+    .section { padding: 96px 0; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.8vw, 46px);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .section-title span { color: var(--blue); }
+    .light-title { color: var(--white); }
+    .light-title span { color: #7db1ff; }
+
+    .lead { font-size: 16.5px; line-height: 1.68; color: var(--ink-soft); }
+
+    .section-heading { max-width: 720px; margin-bottom: 44px; }
+    .section-heading.centered { margin-inline: auto; text-align: center; }
+    .section-heading.centered .eyebrow { justify-content: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 8px 10px 8px 20px; border-radius: var(--radius-pill);
+      font-size: 14px; font-weight: 600; transition: var(--transition); white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0; transition: transform 0.2s ease;
+    }
+    .btn:hover .btn-circle { transform: translate(2px, -2px); }
+
+    .btn-white { background: var(--white); color: var(--ink); }
+    .btn-white .btn-circle { background: var(--blue); color: var(--white); }
+    .btn-white:hover { background: #eef4ff; }
+
+    .btn-blue {
+      background: var(--blue); color: var(--white);
+      box-shadow: 0 8px 22px rgba(26, 102, 255, 0.35);
+    }
+    .btn-blue .btn-circle { background: var(--white); color: var(--blue); }
+    .btn-blue:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 12px 28px rgba(26, 102, 255, 0.45);
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(5, 7, 11, 0.92);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--white); flex-shrink: 0;
+    }
+    .brand-symbol {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.26);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .brand-symbol img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.06; }
+    .brand-copy strong { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-copy em { font-style: normal; color: #79b0ff; }
+    .brand-copy small {
+      margin-top: 2px; font-size: 8.5px; letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.72); font-weight: 600;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .nav-links > a:not(.nav-cta) {
+      font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.86);
+      transition: color 0.2s ease; white-space: nowrap;
+    }
+    .nav-links > a:not(.nav-cta):hover,
+    .nav-links > a:not(.nav-cta).active { color: var(--white); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 7px 6px 15px; border-radius: var(--radius-pill);
+      background: var(--blue); color: var(--white);
+      font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 8px 22px rgba(26, 102, 255, 0.38);
+      transition: var(--transition); white-space: nowrap;
+    }
+    .nav-cta span {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--white); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .nav-cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
+
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    }
+    .menu-toggle span {
+      width: 18px; height: 2px; background: var(--white);
+      border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Page hero */
+    .page-hero {
+      position: relative; padding: 168px 0 84px; color: var(--white);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(26, 102, 255, 0.34), transparent 42%),
+        linear-gradient(135deg, #05070b 0%, #091530 55%, #0d3199 100%);
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(5,7,11,0), rgba(26,102,255,0.16));
+      pointer-events: none;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 780px; }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.4vw, 68px);
+      font-weight: 700; line-height: 1.04; letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 span { color: #79b0ff; }
+    .page-hero p {
+      font-size: 16.5px; line-height: 1.7;
+      color: rgba(255, 255, 255, 0.86); max-width: 620px;
+    }
+
+    /* FAQ layout */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 52px;
+      align-items: start;
+    }
+    .faq-intro p { font-size: 15px; color: var(--ink-muted); margin-bottom: 18px; }
+
+    .faq-group { margin-bottom: 32px; }
+    .faq-group:last-child { margin-bottom: 0; }
+
+    .faq-group-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-group-title i { font-size: 12px; }
+
+    .faq-list { display: grid; gap: 12px; }
+
+    .faq-item {
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 16px;
+      background: var(--bg-light);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-item.open {
+      background: var(--white);
+      border-color: rgba(26, 102, 255, 0.45);
+      box-shadow: 0 8px 24px rgba(26, 102, 255, 0.08);
+    }
+    .faq-question {
+      width: 100%; padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      text-align: left; font-family: var(--font-display);
+      font-size: 15px; font-weight: 700; color: var(--ink);
+      line-height: 1.45;
+    }
+    .faq-question b {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.07);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 500; flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .faq-item.open .faq-question b {
+      transform: rotate(45deg); background: var(--blue); color: var(--white);
+    }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-answer p {
+      padding: 0 20px 18px;
+      font-size: 14px; color: var(--ink-soft); line-height: 1.72;
+    }
+
+    /* CTA band */
+    .final-cta { background: var(--bg-white); padding: 84px 0; }
+    .final-cta-box {
+      padding: 44px; border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #071226 0%, #0d3199 54%, #1a66ff 100%);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; flex-wrap: wrap; box-shadow: var(--shadow-card);
+    }
+    .final-cta-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 40px);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .final-cta-box p { font-size: 15px; color: rgba(255, 255, 255, 0.84); }
+
+    /* Footer */
+    .footer { background: var(--bg-dark); color: var(--white); padding: 70px 0 28px; }
+    .footer-main {
+      display: grid; grid-template-columns: 1.5fr 0.8fr 0.9fr 1.1fr;
+      gap: 40px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand p {
+      margin-top: 16px; max-width: 280px; font-size: 14px;
+      color: rgba(255, 255, 255, 0.65); line-height: 1.65;
+    }
+    .footer h4 {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55); margin-bottom: 16px;
+    }
+    .footer-main > div:not(.footer-brand):not(.footer-callout) a {
+      display: block; font-size: 14px; color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 10px; transition: color 0.2s ease;
+    }
+    .footer-main > div a:hover { color: #79b0ff; }
+
+    .footer-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex !important; align-items: center; justify-content: center;
+      margin: 0 !important; font-size: 15px !important;
+      color: var(--white) !important;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-socials a:hover {
+      background: var(--blue) !important; border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .footer-callout {
+      padding: 22px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-callout span {
+      display: block; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; color: #79b0ff; margin-bottom: 10px;
+    }
+    .footer-callout strong {
+      font-family: var(--font-display); font-size: 20px; font-weight: 700;
+      line-height: 1.25; letter-spacing: -0.02em;
+    }
+    .footer-bottom {
+      padding-top: 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+    .footer-bottom a:hover { color: var(--white); }
+
+    .back-to-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 900;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--blue); color: var(--white); font-size: 16px;
+      box-shadow: 0 10px 24px rgba(26, 102, 255, 0.4);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: var(--transition);
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1160px) {
+      .nav-links { gap: 13px; }
+      .nav-links > a:not(.nav-cta) { font-size: 12px; }
+    }
+    @media (max-width: 900px) {
+      .section { padding: 72px 0; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: fixed; top: 72px; left: 16px; right: 16px;
+        flex-direction: column; align-items: stretch; gap: 4px;
+        padding: 18px; border-radius: 20px;
+        background: rgba(8, 12, 20, 0.97);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: var(--shadow-card);
+        opacity: 0; visibility: hidden; transform: translateY(-10px);
+        transition: all 0.25s ease;
+      }
+      .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .nav-links > a:not(.nav-cta) {
+        padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+      }
+      .nav-cta { margin-top: 10px; justify-content: center; }
+      .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+      .footer-main { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(var(--container), calc(100% - 32px)); }
+      .page-hero { padding: 126px 0 64px; }
+      .final-cta-box { padding: 28px; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER — 10 nav items with Books & Blog added -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Success Mindset home">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="images/logo.png" alt="Success Mindset Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+            <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SUCCESS <em>MINDSET</em></strong>
+          <small>WYCLIFF MAKAKALA</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="books.html">Books</a>
+        <a href="resources.html">Resources</a>
+        <a href="blog.html">Blog</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+        <a class="nav-cta" href="contact.html">Get in Touch <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="eyebrow light">FREQUENTLY ASKED QUESTIONS</div>
+        <h1>
+          Answers to the <span>questions we hear most.</span>
+        </h1>
+        <p>
+          Everything you need to know about Success Mindset, our programs, events, coaching,
+          and how to get involved — all in one place.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ LIST -->
+    <section class="section" style="background: var(--bg-light);">
+      <div class="container faq-layout">
+
+        <!-- Intro column -->
+        <div class="faq-intro reveal">
+          <div class="eyebrow">GOT QUESTIONS?</div>
+          <h2 class="section-title">We're here to <span>help.</span></h2>
+          <p>
+            Can't find the answer you're looking for? Reach out through our contact page and
+            we'll get back to you as soon as possible.
+          </p>
+          <a class="btn btn-blue" href="contact.html">
+            Contact Us
+            <span class="btn-circle">→</span>
+          </a>
+        </div>
+
+        <!-- FAQ groups -->
+        <div class="reveal">
+
+          <!-- About -->
+          <div class="faq-group">
+            <div class="faq-group-title"><i class="fa-solid fa-circle-info"></i> About Success Mindset</div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>What is Success Mindset?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Success Mindset is a platform founded by Wycliff Makakala that empowers
+                    youths, entrepreneurs, and leaders to think better, lead stronger, and
+                    grow sustainably by transforming mindset into clear action and lasting impact.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Who is Success Mindset for?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Success Mindset is built for youths, entrepreneurs, and leaders who are
+                    ready to break the Productivity Trap and grow sustainably. Whether you are
+                    just starting out or leading teams, our programs meet you where you are.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>What is the Productivity Trap?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    The Productivity Trap is the belief that being busy equals making progress.
+                    Many people fill their days with activity without achieving outcomes that
+                    matter. Breaking the trap means focusing on the right things, at the right
+                    time, with intentionality and consistency.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Programs & Coaching -->
+          <div class="faq-group">
+            <div class="faq-group-title"><i class="fa-solid fa-layer-group"></i> Programs &amp; Coaching</div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>What programs does Success Mindset offer?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    We offer One-To-One Mindset Coaching, Youth &amp; Entrepreneur Workshops,
+                    Leadership &amp; Team Alignment, and Sustainable Growth Advisory. Every
+                    program is built around the 5 Practical Principles for Young Africans.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Do you offer one-on-one coaching?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Yes. Our One-To-One Mindset Coaching is built around your goals and designed
+                    to help you break free from the Productivity Trap with clear thinking, steady
+                    guidance, and accountability.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>How do I choose the right program for me?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    It depends on your goals. If you want personal guidance, start with
+                    one-on-one coaching. If you want to build skills with others, join a
+                    workshop. If you are leading a team, explore Leadership &amp; Team Alignment.
+                    Reach out through the contact page and we'll help you decide.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Events & Workshops -->
+          <div class="faq-group">
+            <div class="faq-group-title"><i class="fa-solid fa-calendar"></i> Events &amp; Workshops</div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>How can I attend an event?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Visit the Events page to see upcoming workshops, leadership resets, and
+                    youth engagements. Each event listing shows how to register or enquire
+                    directly through our contact page.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>Can I host or partner on an event?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Absolutely. We work with organisations, schools, and community groups to
+                    deliver workshops and leadership resets. Reach out through the contact
+                    page with your date, location, and audience details.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Get involved -->
+          <div class="faq-group">
+            <div class="faq-group-title"><i class="fa-solid fa-handshake"></i> Getting Involved</div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>How can I get involved?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    You can join one of our programs, attend an upcoming event, or reach out
+                    directly through our contact page. We will help you choose the best starting
+                    point based on your goals.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                  <span>How do I stay updated?</span>
+                  <b>+</b>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    Follow our WhatsApp Channel for announcements and updates, subscribe to our
+                    YouTube channel for videos, and check the Blog for new articles and reflections.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="container reveal">
+        <div class="final-cta-box">
+          <div>
+            <div class="eyebrow light">STILL HAVE QUESTIONS?</div>
+            <h2>We'd love to hear from you.</h2>
+            <p>Reach out to Wycliff Makakala and the Success Mindset team.</p>
+          </div>
+          <a class="btn btn-white" href="contact.html">
+            Get in Touch
+            <span class="btn-circle">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-symbol" aria-hidden="true">
+            <img src="images/logo.png" alt="Success Mindset Logo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+              <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>SUCCESS <em>MINDSET</em></strong>
+            <small>WYCLIFF MAKAKALA</small>
+          </span>
+        </a>
+        <p>
+          Empowering youths, entrepreneurs, and leaders to think better, lead stronger,
+          and grow sustainably.
+        </p>
+
+        <div class="footer-socials" aria-label="Social media links">
+          <a href="https://whatsapp.com/channel/0029VbBKYL0JuyAHBQv0VO0A" target="_blank" rel="noopener" aria-label="WhatsApp Channel" title="WhatsApp Channel">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="https://www.facebook.com/wyclif.makakala.5" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://x.com/YclifMakakala" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (@YclifMakakala)">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="https://vm.tiktok.com/ZS9aPUfw6qmDh-Kjh1b/" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="https://www.instagram.com/makaclif" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram (@makaclif)">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://youtube.com/@wycliffmakakala5954?si=5UPfbnE_jtmNJt1S" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube (@wycliffmakakala5954)">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/wycliff-makakala-960358135" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.threads.net/@makaclif" target="_blank" rel="noopener" aria-label="Threads" title="Threads (@makaclif)">
+            <i class="fa-brands fa-threads"></i>
+          </a>
+          <a href="mailto:wycliffmakakala@gmail.com" aria-label="Gmail" title="Gmail: wycliffmakakala@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="tel:+265000000000" aria-label="Phone" title="Phone">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="books.html">Books</a>
+        <a href="resources.html">Resources</a>
+        <a href="blog.html">Blog</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <a href="contact.html">Get in Touch</a>
+        <a href="faq.html">FAQs</a>
+        <a href="https://whatsapp.com/channel/0029VbBKYL0JuyAHBQv0VO0A" target="_blank" rel="noopener">WhatsApp Channel</a>
+        <a href="mailto:wycliffmakakala@gmail.com">wycliffmakakala@gmail.com</a>
+        <a href="https://youtube.com/@wycliffmakakala5954?si=5UPfbnE_jtmNJt1S" target="_blank" rel="noopener">YouTube Channel</a>
+      </div>
+
+      <div class="footer-callout">
+        <span>THE SUCCESS MINDSET</span>
+        <strong>
+          Think better.<br>
+          Lead stronger.<br>
+          Grow sustainably.
+        </strong>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year"></span> Success Mindset | Wycliff Makakala. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+      backToTop.classList.toggle('show', window.scrollY > 460);
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('menu-open', open);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    /* FAQ Accordion — groups aware */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+        // Close all open items in the same group only
+        const group = item.closest('.faq-group');
+        if (group) {
+          group.querySelectorAll('.faq-item.open').forEach(other => {
+            if (other !== item) {
+              other.classList.remove('open');
+              other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+              other.querySelector('.faq-answer').style.maxHeight = null;
+            }
+          });
+        }
+
+        if (isOpen) {
+          item.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          answer.style.maxHeight = null;
+        } else {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

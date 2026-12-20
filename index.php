@@ -153,9 +153,9 @@ try {
             ],
         ],
         'values' => [
-            'table' => 'values',
+            'table' => '`values`',
             'sql'   => 'SELECT slug, title, `desc`
-                        FROM values WHERE status = "published"
+                        FROM `values` WHERE status = "published"
                         ORDER BY sort_order, id',
             'fmt'   => fn(array $r) => [
                 'slug'  => $r['slug'],

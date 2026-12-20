@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources | Success Mindset — Wycliff Makakala</title>
+
+  <meta name="description" content="Explore Success Mindset resources by Wycliff Makakala: videos, motivational content, and banners on mindset, leadership, and escaping the Productivity Trap.">
+  <meta name="theme-color" content="#05070b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #05070b;
+      --bg-dark-2: #0b1018;
+      --bg-light: #f6f7f9;
+      --bg-white: #ffffff;
+      --bg-warm: #f1f4f9;
+
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #64748b;
+
+      --white: #ffffff;
+      --white-soft: rgba(255, 255, 255, 0.86);
+      --white-muted: rgba(255, 255, 255, 0.64);
+
+      --blue: #1a66ff;
+      --blue-hover: #0f56e3;
+      --blue-bright: #3b82f6;
+      --blue-soft: #eaf1ff;
+      --gold: #f4b942;
+
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-light: rgba(15, 23, 42, 0.09);
+
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+
+      --container: 1220px;
+      --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --shadow-soft: 0 14px 36px rgba(5, 7, 11, 0.08);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-light);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open, body.modal-open { overflow: hidden; }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* UI */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--blue); display: inline-block; flex-shrink: 0;
+    }
+    .eyebrow.light { color: var(--white-soft); }
+    .eyebrow.light::before { background: #79b0ff; }
+
+    .section { padding: 96px 0; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.8vw, 46px);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .section-title span { color: var(--blue); }
+    .light-title { color: var(--white); }
+    .light-title span { color: #7db1ff; }
+
+    .lead { font-size: 16.5px; line-height: 1.68; color: var(--ink-soft); }
+
+    .section-heading { max-width: 720px; margin-bottom: 44px; }
+    .section-heading.centered { margin-inline: auto; text-align: center; }
+    .section-heading.centered .eyebrow { justify-content: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 8px 10px 8px 20px; border-radius: var(--radius-pill);
+      font-size: 14px; font-weight: 600; transition: var(--transition); white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0; transition: transform 0.2s ease;
+    }
+    .btn:hover .btn-circle { transform: translate(2px, -2px); }
+
+    .btn-white { background: var(--white); color: var(--ink); }
+    .btn-white .btn-circle { background: var(--blue); color: var(--white); }
+    .btn-white:hover { background: #eef4ff; }
+
+    .btn-blue {
+      background: var(--blue); color: var(--white);
+      box-shadow: 0 8px 22px rgba(26, 102, 255, 0.35);
+    }
+    .btn-blue .btn-circle { background: var(--white); color: var(--blue); }
+    .btn-blue:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 12px 28px rgba(26, 102, 255, 0.45);
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(5, 7, 11, 0.92);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--white); flex-shrink: 0;
+    }
+    .brand-symbol {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.26);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .brand-symbol img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.06; }
+    .brand-copy strong { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-copy em { font-style: normal; color: #79b0ff; }
+    .brand-copy small {
+      margin-top: 2px; font-size: 8.5px; letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.72); font-weight: 600;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .nav-links > a:not(.nav-cta) {
+      font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.86);
+      transition: color 0.2s ease; white-space: nowrap;
+    }
+    .nav-links > a:not(.nav-cta):hover,
+    .nav-links > a:not(.nav-cta).active { color: var(--white); }
+    .nav-links > a.active { position: relative; }
+    .nav-links > a.active:not(.nav-cta)::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px;
+      height: 2px; border-radius: 2px; background: var(--blue-bright);
+    }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 7px 6px 15px; border-radius: var(--radius-pill);
+      background: var(--blue); color: var(--white);
+      font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 8px 22px rgba(26, 102, 255, 0.38);
+      transition: var(--transition); white-space: nowrap;
+    }
+    .nav-cta span {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--white); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .nav-cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
+
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    }
+    .menu-toggle span {
+      width: 18px; height: 2px; background: var(--white);
+      border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Page hero */
+    .page-hero {
+      position: relative; padding: 168px 0 84px; color: var(--white);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(26, 102, 255, 0.34), transparent 42%),
+        linear-gradient(135deg, #05070b 0%, #091530 55%, #0d3199 100%);
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(5,7,11,0), rgba(26,102,255,0.16));
+      pointer-events: none;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 780px; }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.4vw, 68px);
+      font-weight: 700; line-height: 1.04; letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 span { color: #79b0ff; }
+    .page-hero p {
+      font-size: 16.5px; line-height: 1.7;
+      color: rgba(255, 255, 255, 0.86); max-width: 620px;
+    }
+
+    /* Video showcase */
+    .video-showcase {
+      padding: 30px; border-radius: var(--radius-xl);
+      background: #070b12; color: var(--white);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px;
+      align-items: center; box-shadow: var(--shadow-card);
+    }
+    .video-player-box {
+      position: relative; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 16 / 9; background: #000; cursor: pointer;
+    }
+    .video-player-box img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.84;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+    .video-player-box:hover img { transform: scale(1.03); opacity: 0.94; }
+    .video-play-btn {
+      position: absolute; inset: 0; margin: auto;
+      width: 70px; height: 70px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; box-shadow: 0 12px 34px rgba(26, 102, 255, 0.55);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .video-player-box:hover .video-play-btn { transform: scale(1.1); background: #0f56e3; }
+
+    .video-copy h3 {
+      font-family: var(--font-display); font-size: 24px; font-weight: 700;
+      line-height: 1.2; margin-bottom: 10px;
+    }
+    .video-copy p {
+      font-size: 14px; color: rgba(255, 255, 255, 0.74);
+      line-height: 1.65; margin-bottom: 18px;
+    }
+    .video-list { display: grid; gap: 8px; margin-bottom: 18px; }
+    .video-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px; font-weight: 600; color: #fff;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      text-align: left; width: 100%;
+    }
+    .video-pill:hover, .video-pill.active {
+      background: rgba(26, 102, 255, 0.25); border-color: #79b0ff;
+    }
+
+    /* Banners */
+    .banner-strip {
+      background: #070b12; padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .banner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .banner-card {
+      position: relative; border-radius: 18px; overflow: hidden;
+      aspect-ratio: 16 / 6.5;
+      background: linear-gradient(135deg, #0b1d42, #0d1526);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: block; transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .banner-card:hover { transform: translateY(-4px); border-color: rgba(121, 176, 255, 0.55); }
+    .banner-card img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.9;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+    .banner-card:hover img { transform: scale(1.04); opacity: 1; }
+    .banner-label {
+      position: absolute; left: 14px; bottom: 12px;
+      padding: 5px 11px; border-radius: 99px;
+      background: rgba(5, 7, 11, 0.8); backdrop-filter: blur(8px);
+      color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    }
+
+    /* Resource cards */
+    .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .resource-card {
+      border-radius: var(--radius-lg); background: var(--white);
+      border: 1px solid var(--line-light); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 6px 22px rgba(5, 7, 11, 0.04);
+      transition: var(--transition);
+    }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); }
+    .resource-thumb {
+      height: 185px;
+      background: linear-gradient(135deg, #0b1d42, #0d1526);
+      position: relative; overflow: hidden;
+    }
+    .resource-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .resource-tag {
+      position: absolute; top: 14px; left: 14px;
+      padding: 5px 11px; border-radius: 99px;
+      background: rgba(5, 7, 11, 0.82); color: #fff;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.12em;
+      text-transform: uppercase; z-index: 2;
+    }
+    .resource-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .resource-body h3 {
+      font-family: var(--font-display); font-size: 18px; font-weight: 700;
+      line-height: 1.28; margin-bottom: 8px;
+    }
+    .resource-body p {
+      font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; flex: 1;
+    }
+    .resource-body a {
+      margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--blue);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Loading / error / empty */
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 70px 24px;
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--line-light);
+    }
+    .state-box i {
+      font-size: 42px; color: var(--blue); opacity: 0.5;
+      margin-bottom: 16px; display: block;
+    }
+    .state-box h3 {
+      font-family: var(--font-display); font-size: 22px;
+      font-weight: 700; margin-bottom: 8px; color: var(--ink);
+    }
+    .state-box p {
+      font-size: 14px; color: var(--ink-muted);
+      max-width: 460px; margin: 0 auto;
+    }
+    .state-box .spinner {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 3px solid var(--line-light); border-top-color: var(--blue);
+      margin: 0 auto 18px; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .state-box.error {
+      background: #fff5f5;
+      border: 1px solid #fed7d7;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 24px;
+    }
+    .state-box.error i { color: #b91c1c; opacity: 1; font-size: 22px; margin: 2px 0 0; }
+    .state-box.error .err-body { flex: 1; min-width: 0; }
+    .state-box.error strong {
+      display: block; font-family: var(--font-display);
+      font-size: 15px; font-weight: 700; color: #7f1d1d; margin-bottom: 4px;
+    }
+    .state-box.error p {
+      font-size: 13px; color: #991b1b; line-height: 1.6;
+      margin-bottom: 10px; text-align: left; max-width: none;
+    }
+    .state-box.error button {
+      padding: 7px 14px; border-radius: 99px;
+      background: #b91c1c; color: #fff;
+      font-size: 12px; font-weight: 700;
+    }
+    .state-box.error button:hover { background: #991b1b; }
+
+    /* Quote band */
+    .quote-band {
+      background: linear-gradient(125deg, #05070b 0%, #0b1f5c 55%, #1655eb 100%);
+      color: #fff; padding: 80px 0;
+    }
+    .quote-inner { max-width: 860px; margin-inline: auto; text-align: center; }
+    .quote-mark {
+      font-family: Georgia, serif; font-size: 70px; line-height: 0.8;
+      color: rgba(255, 255, 255, 0.38); margin-bottom: 16px;
+    }
+    .quote-inner blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.4vw, 38px);
+      font-weight: 700; line-height: 1.24; letter-spacing: -0.03em;
+    }
+    .quote-inner p {
+      margin-top: 22px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.8);
+    }
+    .quote-inner p span { margin: 0 6px; color: var(--gold); }
+
+    /* CTA */
+    .final-cta { background: var(--bg-white); padding: 84px 0; }
+    .final-cta-box {
+      padding: 44px; border-radius: var(--radius-xl);
+      background: linear-gradient(120deg, #071226 0%, #0d3199 54%, #1a66ff 100%);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; flex-wrap: wrap; box-shadow: var(--shadow-card);
+    }
+    .final-cta-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 40px);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .final-cta-box p { font-size: 15px; color: rgba(255, 255, 255, 0.84); }
+
+    /* Footer */
+    .footer { background: var(--bg-dark); color: var(--white); padding: 70px 0 28px; }
+    .footer-main {
+      display: grid; grid-template-columns: 1.5fr 0.8fr 0.9fr 1.1fr;
+      gap: 40px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand p {
+      margin-top: 16px; max-width: 280px; font-size: 14px;
+      color: rgba(255, 255, 255, 0.65); line-height: 1.65;
+    }
+    .footer h4 {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55); margin-bottom: 16px;
+    }
+    .footer-main > div:not(.footer-brand):not(.footer-callout) a {
+      display: block; font-size: 14px; color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 10px; transition: color 0.2s ease;
+    }
+    .footer-main > div a:hover { color: #79b0ff; }
+
+    .footer-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex !important; align-items: center; justify-content: center;
+      margin: 0 !important; font-size: 15px !important;
+      color: var(--white) !important;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-socials a:hover {
+      background: var(--blue) !important; border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .footer-callout {
+      padding: 22px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-callout span {
+      display: block; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; color: #79b0ff; margin-bottom: 10px;
+    }
+    .footer-callout strong {
+      font-family: var(--font-display); font-size: 20px; font-weight: 700;
+      line-height: 1.25; letter-spacing: -0.02em;
+    }
+    .footer-bottom {
+      padding-top: 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* Video modal + back-to-top */
+    .video-modal {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(3, 6, 12, 0.92); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .video-modal.open { opacity: 1; visibility: visible; }
+    .video-modal-box {
+      position: relative; width: min(920px, 100%);
+      border-radius: 18px; overflow: hidden; background: #000;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+      aspect-ratio: 16 / 9;
+    }
+    .video-modal-box iframe { width: 100%; height: 100%; border: 0; }
+    .video-modal-close {
+      position: absolute; top: -14px; right: -14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--white); color: var(--ink);
+      font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .back-to-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 900;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--blue); color: var(--white); font-size: 16px;
+      box-shadow: 0 10px 24px rgba(26, 102, 255, 0.4);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: var(--transition);
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1160px) {
+      .nav-links { gap: 13px; }
+      .nav-links > a:not(.nav-cta) { font-size: 12px; }
+    }
+    @media (max-width: 1024px) {
+      .banner-grid { grid-template-columns: repeat(2, 1fr); }
+      .resource-grid { grid-template-columns: repeat(2, 1fr); }
+      .video-showcase { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .section { padding: 72px 0; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: fixed; top: 72px; left: 16px; right: 16px;
+        flex-direction: column; align-items: stretch; gap: 4px;
+        padding: 18px; border-radius: 20px;
+        background: rgba(8, 12, 20, 0.97);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: var(--shadow-card);
+        opacity: 0; visibility: hidden; transform: translateY(-10px);
+        transition: all 0.25s ease;
+      }
+      .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .nav-links > a:not(.nav-cta) {
+        padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+      }
+      .nav-links > a.active:not(.nav-cta)::after { display: none; }
+      .nav-cta { margin-top: 10px; justify-content: center; }
+      .footer-main { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(var(--container), calc(100% - 32px)); }
+      .page-hero { padding: 126px 0 64px; }
+      .banner-grid, .resource-grid { grid-template-columns: 1fr; }
+      .final-cta-box { padding: 28px; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .state-box .spinner { animation: none; border-top-color: var(--line-light); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Success Mindset home">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="images/logo.png" alt="Success Mindset Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+            <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>SUCCESS <em>MINDSET</em></strong>
+          <small>WYCLIFF MAKAKALA</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="books.html">Books</a>
+        <a class="active" href="resources.html" aria-current="page">Resources</a>
+        <a href="blog.html">Blog</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+        <a class="nav-cta" href="contact.html">Get in Touch <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="eyebrow light">RESOURCES &amp; MEDIA</div>
+        <h1>
+          Videos, banners and <span>motivational content.</span>
+        </h1>
+        <p data-sm="pageIntro">
+          Practical video teachings, banners, and reflections from Wycliff Makakala
+          to help you think better, protect your time, and execute consistently.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIDEOS (dynamic) -->
+    <section class="section" style="background: var(--bg-white);">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">FEATURED VIDEOS</div>
+          <h2 class="section-title">Watch &amp; <span>grow.</span></h2>
+          <p class="lead" style="margin-top:10px;">
+            Click any video below to play it in the lightbox player, or visit the official YouTube channel for more.
+          </p>
+        </div>
+
+        <div id="videoArea">
+          <!-- Loader inserts the showcase or an empty/error state here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNERS (dynamic) -->
+    <section class="banner-strip" aria-label="Success Mindset Banners">
+      <div class="container">
+        <div class="banner-grid" id="bannerGrid">
+          <!-- Loader inserts banner cards here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES (dynamic) -->
+    <section class="section" style="background: var(--bg-warm);">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">ARTICLES &amp; MOTIVATION</div>
+          <h2 class="section-title">Read, reflect &amp; <span>take action.</span></h2>
+          <p class="lead" style="margin-top:10px;">
+            A preview of recent articles. Read the full pieces on the blog.
+          </p>
+        </div>
+
+        <div class="resource-grid reveal" id="resourceGrid" aria-live="polite">
+          <!-- Loader inserts resource cards here -->
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container quote-inner reveal">
+        <div class="quote-mark">“</div>
+        <blockquote>
+          Africa needs a generation that is intentional about creating value, solving
+          problems and building sustainable solutions.
+        </blockquote>
+        <p>SUCCESS MINDSET <span>·</span> WYCLIFF MAKAKALA</p>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container reveal">
+        <div class="final-cta-box">
+          <div>
+            <div class="eyebrow light">WANT MORE?</div>
+            <h2>Get new resources and updates directly.</h2>
+            <p>Follow the WhatsApp Channel and YouTube channel for fresh videos, articles, and workshops.</p>
+          </div>
+          <a class="btn btn-white" href="contact.html">
+            Connect With Us
+            <span class="btn-circle">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-symbol" aria-hidden="true">
+            <img src="images/logo.png" alt="Success Mindset Logo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
+              <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>SUCCESS <em>MINDSET</em></strong>
+            <small>WYCLIFF MAKAKALA</small>
+          </span>
+        </a>
+        <p data-sm="tagline">
+          Empowering youths, entrepreneurs and leaders to think better, lead stronger and grow sustainably.
+        </p>
+
+        <!-- SOCIAL LINKS — all dynamic -->
+        <div class="footer-socials" aria-label="Social media links" id="footerSocials">
+          <a data-sm-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp Channel" title="WhatsApp Channel">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a data-sm-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a data-sm-social="x" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a data-sm-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a data-sm-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a data-sm-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a data-sm-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a data-sm-social="threads" target="_blank" rel="noopener" aria-label="Threads" title="Threads">
+            <i class="fa-brands fa-threads"></i>
+          </a>
+          <a data-sm-social="email" aria-label="Gmail" title="Gmail">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a data-sm-social="phone" aria-label="Phone" title="Phone">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="books.html">Books</a>
+        <a href="resources.html">Resources</a>
+        <a href="blog.html">Blog</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <a href="contact.html">Get in Touch</a>
+        <a href="faq.html">FAQs</a>
+        <a data-sm-social="whatsapp" target="_blank" rel="noopener">WhatsApp Channel</a>
+        <a data-sm-social="email">Email</a>
+        <a data-sm-social="youtube" target="_blank" rel="noopener">YouTube Channel</a>
+      </div>
+
+      <div class="footer-callout">
+        <span>THE SUCCESS MINDSET</span>
+        <strong>
+          Think better.<br>
+          Lead stronger.<br>
+          Grow sustainably.
+        </strong>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year"></span> Success Mindset | Wycliff Makakala. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="YouTube video player">
+    <div class="video-modal-box">
+      <button class="video-modal-close" id="videoModalClose" aria-label="Close video">✕</button>
+      <div id="videoIframeContainer"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+  (function(){
+    'use strict';
+
+    /* =========================================================
+       STATE
+    ========================================================= */
+    var VIDEOS = [];
+    var BANNERS = [];
+    var RESOURCES = [];
+    var SETTINGS = {};
+    var LOAD_ERROR = null;
+
+    /* =========================================================
+       HEADER / MENU / BACK-TO-TOP / YEAR
+    ========================================================= */
+    var header = document.querySelector('.site-header');
+    var backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function(){
+      header.classList.toggle('scrolled', window.scrollY > 40);
+      backToTop.classList.toggle('show', window.scrollY > 460);
+    });
+
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+
+    function closeMenu(){
+      navLinks.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+    }
+
+    menuToggle.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('menu-open', open);
+    });
+
+    navLinks.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', closeMenu);
+    });
+
+    backToTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        closeMenu();
+        closeVideoModal();
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* =========================================================
+       HELPERS
+    ========================================================= */
+    function e(str){
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    /* =========================================================
+       DATA LOADER
+    ========================================================= */
+    async function loadData(){
+      LOAD_ERROR = null;
+      try {
+        var res = await fetch('resources.php', { credentials: 'omit' });
+        if (!res.ok) throw new Error('resources.php returned HTTP ' + res.status);
+        var payload = await res.json();
+        if (payload.error) throw new Error(payload.error);
+
+        VIDEOS    = Array.isArray(payload.videos)    ? payload.videos    : [];
+        BANNERS   = Array.isArray(payload.banners)   ? payload.banners   : [];
+        RESOURCES = Array.isArray(payload.resources) ? payload.resources : [];
+        SETTINGS  = payload.settings || {};
+
+      } catch (err) {
+        console.error('[resources] Failed to load:', err);
+        LOAD_ERROR = err.message || 'Could not load resources.';
+      }
+    }
+
+    /* =========================================================
+       FILL DATA ATTRIBUTES
+    ========================================================= */
+    function fillDataAttrs(){
+      document.querySelectorAll('[data-sm]').forEach(function(el){
+        var key = el.getAttribute('data-sm');
+        var val = SETTINGS[key];
+        if (val != null && val !== '') {
+          el.textContent = val;
+        }
+      });
+
+      // Social links
+      document.querySelectorAll('[data-sm-social]').forEach(function(el){
+        var key = el.getAttribute('data-sm-social');
+        var val = SETTINGS[key];
+        if (!val) {
+          el.style.display = 'none'; // hide if not configured
+          return;
+        }
+        if (key === 'email') {
+          el.setAttribute('href', 'mailto:' + val);
+        } else if (key === 'phone') {
+          el.setAttribute('href', 'tel:' + val.replace(/\s+/g, ''));
+        } else {
+          el.setAttribute('href', val);
+        }
+      });
+    }
+
+    /* =========================================================
+       VIDEO SHOWCASE
+    ========================================================= */
+    var videoArea = document.getElementById('videoArea');
+    var videoModal = document.getElementById('videoModal');
+    var videoIframeContainer = document.getElementById('videoIframeContainer');
+    var videoModalClose = document.getElementById('videoModalClose');
+
+    function openVideoModal(id){
+      videoIframeContainer.innerHTML = '<iframe src="https://www.youtube.com/embed/' + e(id) + '?autoplay=1&rel=0" title="Success Mindset YouTube Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      videoModal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeVideoModal(){
+      videoModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      videoIframeContainer.innerHTML = '';
+    }
+
+    videoModalClose.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', function(e){
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    function renderVideos(){
+      if (!videoArea) return;
+
+      if (LOAD_ERROR) {
+        videoArea.innerHTML = renderError(LOAD_ERROR, 'videos');
+        return;
+      }
+
+      if (!VIDEOS.length) {
+        videoArea.innerHTML =
+          '<div class="state-box">' +
+            '<i class="fa-brands fa-youtube"></i>' +
+            '<h3>No videos yet</h3>' +
+            '<p>Published videos will appear here once they are added in the admin console.</p>' +
+          '</div>';
+        return;
+      }
+
+      var first = VIDEOS[0];
+
+      videoArea.innerHTML =
+        '<div class="video-showcase">' +
+          '<div class="video-player-box" id="videoPlayerTrigger" role="button" tabindex="0" aria-label="Play featured YouTube video">' +
+            '<img id="videoThumb" src="https://img.youtube.com/vi/' + e(first.videoId) + '/hqdefault.jpg" alt="' + e(first.title) + '">' +
+            '<div class="video-play-btn" aria-hidden="true"><i class="fa-solid fa-play"></i></div>' +
+          '</div>' +
+          '<div class="video-copy">' +
+            '<div class="eyebrow light">WATCH &amp; GROW</div>' +
+            '<h3 id="videoTitle">' + e(first.title) + '</h3>' +
+            '<p id="videoDesc">' + e(first.desc || '') + '</p>' +
+            '<div class="video-list" id="videoPlaylist"></div>' +
+            '<a class="btn btn-blue" data-sm-social="youtube" target="_blank" rel="noopener">Visit YouTube Channel <span class="btn-circle">↗</span></a>' +
+          '</div>' +
+        '</div>';
+
+      var playlist = document.getElementById('videoPlaylist');
+      var titleEl = document.getElementById('videoTitle');
+      var descEl = document.getElementById('videoDesc');
+      var thumbEl = document.getElementById('videoThumb');
+      var trigger = document.getElementById('videoPlayerTrigger');
+      var activeId = first.videoId;
+
+      function paintPlaylist(activeIdx){
+        playlist.innerHTML = VIDEOS.map(function(v, i){
+          return '<button class="video-pill' + (i === activeIdx ? ' active' : '') + '" data-index="' + i + '">' +
+            '<span><i class="fa-brands fa-youtube" style="color:#ff3b3b;margin-right:8px;"></i>' + e(v.title) + '</span>' +
+            '<span>▶</span>' +
+          '</button>';
+        }).join('');
+
+        playlist.querySelectorAll('.video-pill').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var i = Number(btn.dataset.index);
+            var v = VIDEOS[i];
+            activeId = v.videoId;
+            titleEl.textContent = v.title;
+            descEl.textContent = v.desc || '';
+            thumbEl.src = 'https://img.youtube.com/vi/' + v.videoId + '/hqdefault.jpg';
+            paintPlaylist(i);
+          });
+        });
+      }
+
+      paintPlaylist(0);
+
+      trigger.addEventListener('click', function(){ openVideoModal(activeId); });
+      trigger.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openVideoModal(activeId); }
+      });
+    }
+
+    /* =========================================================
+       BANNERS
+    ========================================================= */
+    function renderBanners(){
+      var grid = document.getElementById('bannerGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) {
+        grid.innerHTML = renderError(LOAD_ERROR, 'banners');
+        return;
+      }
+
+      if (!BANNERS.length) {
+        grid.innerHTML =
+          '<div class="state-box" style="grid-column:1/-1;">' +
+            '<i class="fa-solid fa-image"></i>' +
+            '<h3>No banners yet</h3>' +
+            '<p>Published banners will appear here once they are added in the admin console.</p>' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = BANNERS.map(function(b){
+        return '<a class="banner-card" href="' + e(b.link || '#') + '">' +
+          (b.img ? '<img src="' + e(b.img) + '" alt="' + e(b.label || '') + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '') +
+          '<span class="banner-label">' + e(b.label || '') + '</span>' +
+        '</a>';
+      }).join('');
+    }
+
+    /* =========================================================
+       RESOURCES
+    ========================================================= */
+    function renderResources(){
+      var grid = document.getElementById('resourceGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) {
+        grid.innerHTML = renderError(LOAD_ERROR, 'resources');
+        return;
+      }
+
+      if (!RESOURCES.length) {
+        grid.innerHTML =
+          '<div class="state-box">' +
+            '<i class="fa-solid fa-newspaper"></i>' +
+            '<h3>No resources yet</h3>' +
+            '<p>Published articles and reflections will appear here once they are added in the admin console.</p>' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = RESOURCES.map(function(r){
+        var href = r.link || ('blog.html?slug=' + encodeURIComponent(r.slug || ''));
+        return '<article class="resource-card">' +
+          '<div class="resource-thumb">' +
+            (r.img ? '<img src="' + e(r.img) + '" alt="' + e(r.title) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '') +
+            '<span class="resource-tag">' + e(r.tag || 'Article') + '</span>' +
+          '</div>' +
+          '<div class="resource-body">' +
+            '<h3>' + e(r.title) + '</h3>' +
+            '<p>' + e(r.desc || '') + '</p>' +
+            '<a href="' + e(href) + '">Read article <span>↗</span></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       ERROR STATE (used by videos, banners, resources)
+    ========================================================= */
+    function renderError(msg, section){
+      var retryId = 'retry-' + section;
+      setTimeout(function(){
+        var btn = document.getElementById(retryId);
+        if (btn) {
+          btn.addEventListener('click', function(){
+            boot();
+          });
+        }
+      }, 0);
+
+      return '<div class="state-box error">' +
+        '<i class="fa-solid fa-triangle-exclamation"></i>' +
+        '<div class="err-body">' +
+          '<strong>Could not load ' + e(section) + '</strong>' +
+          '<p>' + e(msg) + '</p>' +
+          '<p>Check that <code>resources.php</code> is deployed and your database is reachable.</p>' +
+          '<button id="' + retryId + '"><i class="fa-solid fa-rotate-right"></i> Retry</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    /* =========================================================
+       LOADING STATE
+    ========================================================= */
+    function renderAllLoading(){
+      var loadingHTML =
+        '<div class="state-box">' +
+          '<div class="spinner"></div>' +
+          '<p>Loading…</p>' +
+        '</div>';
+
+      var videoArea = document.getElementById('videoArea');
+      if (videoArea) videoArea.innerHTML = loadingHTML;
+
+      var bannerGrid = document.getElementById('bannerGrid');
+      if (bannerGrid) bannerGrid.innerHTML = loadingHTML;
+
+      var resourceGrid = document.getElementById('resourceGrid');
+      if (resourceGrid) resourceGrid.innerHTML = loadingHTML;
+    }
+
+    /* =========================================================
+       REVEAL ON SCROLL
+    ========================================================= */
+    function initReveal(){
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function(el){ io.observe(el); });
+      } else {
+        els.forEach(function(el){ el.classList.add('visible'); });
+      }
+    }
+
+    /* =========================================================
+       BOOT
+    ========================================================= */
+    async function boot(){
+      renderAllLoading();
+      await loadData();
+      fillDataAttrs();
+      renderVideos();
+      renderBanners();
+      renderResources();
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      initReveal();
+      boot();
+    });
+
+  })();
+  </script>
+
+</body>
+</html>

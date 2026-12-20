@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success Mindset | Wycliff Makakala — Think Better. Lead Stronger. Grow Sustainably.</title>
+
+  <meta name="description" content="Success Mindset empowers youths, entrepreneurs and leaders to think better, lead stronger and grow sustainably by transforming mindset into clear action and lasting impact.">
+  <meta name="author" content="Wycliff Makakala">
+  <meta name="theme-color" content="#05070b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <link rel="canonical" href="https://yourdomain.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Success Mindset | Wycliff Makakala">
+  <meta property="og:description" content="Think better. Lead stronger. Grow sustainably.">
+  <meta property="og:image" content="https://yourdomain.com/images/hero-speaker.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+  :root {
+    --ink: #102a43;
+    --ink-deep: #071827;
+    --blue: #176b87;
+    --blue-dark: #10536b;
+    --teal: #20a39e;
+    --gold: #f4b942;
+    --paper: #f7fafc;
+    --warm: #f2f5f7;
+    --white: #ffffff;
+    --muted: #627487;
+    --line: #e3eaf0;
+    --shadow-sm: 0 8px 24px rgba(16, 42, 67, .07);
+    --shadow-lg: 0 22px 60px rgba(7, 24, 39, .15);
+    --radius: 18px;
+    --radius-lg: 28px;
+    --container: 1180px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body.menu-open { overflow: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  ::selection { color: var(--ink-deep); background: rgba(244, 185, 66, .45); }
+  .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* Header and navigation */
+  .site-header {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid rgba(227,234,240,.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+  .brand-symbol {
+    width: 43px; height: 43px; display: grid; place-items: center;
+    color: var(--white); background: linear-gradient(145deg, var(--blue), var(--teal));
+    border-radius: 13px; overflow: hidden; box-shadow: 0 7px 16px rgba(23,107,135,.2);
+  }
+  .brand-symbol img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+  .brand-symbol svg { color: white; }
+  .brand-copy { display: grid; line-height: 1.15; gap: 5px; }
+  .brand-copy strong { font: 800 15px/1 'Manrope', sans-serif; letter-spacing: .045em; }
+  .brand-copy em { color: var(--blue); font-style: normal; }
+  .brand-copy small { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+  .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.5vw, 23px); }
+  .nav-links > a { position: relative; padding: 10px 0; color: #42566a; font-size: 12px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
+  .nav-links > a:not(.nav-cta)::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 2px; content: ''; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+  .nav-links > a:hover, .nav-links > a.active { color: var(--blue); }
+  .nav-links > a:hover::after, .nav-links > a.active::after { transform: scaleX(1); }
+  .nav-links .nav-cta { padding: 11px 16px; color: var(--white); background: var(--blue); border-radius: 999px; transition: background .2s, transform .2s; }
+  .nav-links .nav-cta:hover { color: var(--white); background: var(--blue-dark); transform: translateY(-2px); }
+  .nav-cta span { margin-left: 5px; color: var(--gold); }
+  .menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); cursor: pointer; }
+  .menu-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--ink); border-radius: 3px; transition: transform .2s, opacity .2s; }
+  .menu-toggle.open span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Hero */
+  .hero {
+    position: relative; isolation: isolate; min-height: 650px; display: flex; flex-direction: column;
+    justify-content: center; overflow: hidden; color: var(--white); background: var(--ink-deep);
+  }
+  .hero::before { position: absolute; z-index: -1; inset: 0; content: ''; background: linear-gradient(90deg, rgba(5,18,31,.96) 0%, rgba(7,24,39,.88) 43%, rgba(7,24,39,.36) 100%), linear-gradient(0deg, rgba(7,24,39,.55), transparent 45%); }
+  .hero-bg { position: absolute; z-index: -2; inset: 0; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  .hero-grid { padding-top: 105px; padding-bottom: 105px; }
+  .hero-copy { max-width: 700px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }
+  .eyebrow::before { width: 25px; height: 2px; content: ''; background: var(--gold); }
+  .eyebrow.light { color: #b7dce4; }
+  .hero h1 { max-width: 680px; margin: 22px 0 20px; font: 800 clamp(42px, 6.3vw, 76px)/1.08 'Manrope', sans-serif; letter-spacing: -.055em; }
+  .hero-intro { max-width: 590px; margin: 0; color: rgba(255,255,255,.78); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.8; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+  .btn { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 19px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-blue { color: var(--white); background: var(--blue); box-shadow: 0 10px 24px rgba(23,107,135,.2); }
+  .btn-blue:hover { color: var(--white); background: var(--teal); box-shadow: 0 13px 28px rgba(32,163,158,.24); }
+  .btn-circle { width: 25px; height: 25px; display: inline-grid; place-items: center; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: 15px; }
+  .btn-outline { color: var(--white); border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.06); }
+  .btn-outline:hover { color: var(--ink); background: var(--white); }
+  .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 39px; color: rgba(255,255,255,.75); font-size: 12px; font-weight: 600; }
+  .note-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 0 5px rgba(244,185,66,.13); }
+  .hero-proof { margin-top: 15px; color: rgba(255,255,255,.56); font-size: 11px; }
+  .hero-proof strong { color: rgba(255,255,255,.9); }
+  .hero-bottom { display: flex; align-items: center; gap: 18px; padding: 17px 0; border-top: 1px solid rgba(255,255,255,.17); color: rgba(255,255,255,.68); font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+  .hero-bottom i { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+
+  /* Shared sections */
+  .section { padding: 100px 0; }
+  .section-heading { max-width: 720px; margin: 0 auto 45px; text-align: center; }
+  .section-heading .eyebrow { justify-content: center; }
+  .section-title { margin: 14px 0 13px; color: var(--ink); font: 800 clamp(30px, 4vw, 46px)/1.2 'Manrope', sans-serif; letter-spacing: -.045em; }
+  .section-title span { color: var(--blue); }
+  .section-subtitle { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .banner-strip { padding: 28px 0 10px; background: var(--paper); }
+  .banner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .banner-card { position: relative; min-height: 150px; display: flex; align-items: flex-end; overflow: hidden; padding: 20px; color: var(--white); background: linear-gradient(135deg, var(--ink), var(--blue)); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .banner-card::after { position: absolute; inset: 0; content: ''; background: linear-gradient(0deg, rgba(5,18,31,.8), transparent 75%); transition: opacity .25s; }
+  .banner-card:hover::after { opacity: .7; }
+  .banner-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .banner-card:hover img { transform: scale(1.05); }
+  .banner-label { position: relative; z-index: 1; font: 700 16px/1.35 'Manrope', sans-serif; }
+
+  /* Featured books */
+  .fbook-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 22px; }
+  .fbook-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform .25s ease, box-shadow .25s ease; }
+  .fbook-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .fbook-cover { position: relative; height: 265px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg, #e7f0f4, #d5e6e9); }
+  .fbook-cover img { width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: transform .35s; }
+  .fbook-card:hover .fbook-cover img { transform: scale(1.035); }
+  .fbook-cover-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; color: var(--white); text-align: center; background: linear-gradient(145deg, var(--ink), var(--blue)); }
+  .fbook-cover-fallback strong { font: 800 20px/1.3 'Manrope', sans-serif; }
+  .bc-icon { width: 54px; height: 54px; display: grid; place-items: center; color: var(--ink); background: var(--gold); border-radius: 16px; font-size: 22px; }
+  .fbook-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 23px; }
+  .fbook-body h3, .program-body h3, .resource-body h3, .event-item h3 { margin: 0 0 7px; color: var(--ink); font: 800 19px/1.35 'Manrope', sans-serif; }
+  .fbook-author { margin-bottom: 10px; color: var(--teal); font-size: 12px; font-weight: 700; }
+  .fbook-body p, .program-body p, .resource-body p, .event-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .fbook-lessons { display: grid; gap: 7px; margin: 17px 0 20px; padding: 0; list-style: none; }
+  .fbook-lessons li { position: relative; padding-left: 19px; color: #52677a; font-size: 12px; }
+  .fbook-lessons li::before { position: absolute; top: 9px; left: 0; width: 7px; height: 7px; content: ''; background: var(--teal); border-radius: 50%; }
+  .fbook-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 18px; }
+  .fbook-btn { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; transition: .2s; }
+  .fbook-btn-primary { color: var(--white); background: var(--blue); }
+  .fbook-btn-primary:hover { background: var(--teal); }
+  .fbook-btn-ghost { color: var(--blue); border: 1px solid #c9dce4; background: transparent; }
+  .fbook-btn-ghost:hover { color: var(--white); border-color: var(--blue); background: var(--blue); }
+
+  /* Programs */
+  .programs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .program-card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; }
+  .program-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .program-thumb { position: relative; height: 205px; overflow: hidden; background: linear-gradient(135deg, #dcebef, #b9d5dc); }
+  .program-thumb::after { position: absolute; inset: 0; content: ''; background: linear-gradient(0deg, rgba(7,24,39,.35), transparent 60%); }
+  .program-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+  .program-card:hover .program-thumb img { transform: scale(1.05); }
+  .program-badge { position: absolute; z-index: 1; top: 15px; left: 15px; padding: 7px 11px; color: var(--ink); background: var(--gold); border-radius: 999px; font-size: 9px; font-weight: 900; letter-spacing: .1em; }
+  .program-body { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; padding: 23px; }
+  .program-body .btn { min-height: 40px; margin-top: 5px; padding: 8px 14px; font-size: 11px; }
+
+  /* Resources */
+  .resources { background: var(--paper); }
+  .resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .resource-card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; }
+  .resource-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .resource-thumb { position: relative; height: 190px; overflow: hidden; background: linear-gradient(135deg, var(--ink), var(--teal)); }
+  .resource-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .resource-card:hover .resource-thumb img { transform: scale(1.05); }
+  .resource-tag { position: absolute; top: 14px; left: 14px; padding: 6px 11px; color: var(--ink); background: var(--gold); border-radius: 999px; font-size: 10px; font-weight: 800; }
+  .resource-body { padding: 22px; }
+  .resource-body h3 { font-size: 17px; }
+  .resource-body a, .event-item > a { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; color: var(--blue); font-size: 12px; font-weight: 800; }
+  .resource-body a span, .event-item > a span { color: var(--teal); transition: transform .2s; }
+  .resource-body a:hover span, .event-item > a:hover span { transform: translate(3px,-2px); }
+
+  /* Stories */
+  .stories { background: var(--white); }
+  .stories-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .story-card { position: relative; min-height: 245px; display: flex; flex-direction: column; padding: 27px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  .story-quote { height: 39px; color: var(--teal); font: 800 62px/.9 Georgia, serif; }
+  .story-card > p { flex: 1; margin: 13px 0 23px; color: #52677a; font-size: 14px; line-height: 1.85; }
+  .story-author { display: flex; align-items: center; gap: 12px; padding-top: 17px; border-top: 1px solid var(--line); }
+  .story-avatar { width: 43px; height: 43px; flex: 0 0 43px; overflow: hidden; background: #d9e8eb; border: 2px solid var(--white); border-radius: 50%; }
+  .story-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .story-author strong, .story-author span { display: block; }
+  .story-author strong { color: var(--ink); font-size: 12px; }
+  .story-author span { color: var(--muted); font-size: 11px; }
+
+  /* Events */
+  .events { background: var(--warm); }
+  .events-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .event-item { position: relative; overflow: hidden; padding: 27px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; }
+  .event-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .event-date-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 7px 11px; color: var(--blue); background: #e8f3f5; border-radius: 999px; font-size: 10px; font-weight: 800; }
+  .event-date-badge i { color: var(--teal); }
+
+  /* Loading, empty and error states */
+  .state-box { min-height: 170px; grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 28px; color: var(--muted); text-align: center; background: rgba(255,255,255,.75); border: 1px dashed #cbd9e2; border-radius: var(--radius); }
+  .state-box > i { color: var(--teal); font-size: 25px; }
+  .state-box h3 { margin: 3px 0 0; color: var(--ink); font: 700 17px 'Manrope', sans-serif; }
+  .state-box p { max-width: 520px; margin: 0; font-size: 13px; }
+  .spinner { width: 29px; height: 29px; border: 3px solid #dce8ed; border-top-color: var(--teal); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .state-box.error { flex-direction: row; align-items: flex-start; text-align: left; }
+  .state-box.error > i { margin-top: 3px; color: #c45b48; }
+  .err-body strong { color: var(--ink); }
+  .err-body button { margin-top: 8px; padding: 9px 14px; color: var(--white); background: var(--blue); border: 0; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
+
+  /* Brand wordmark image */
+  .brand { min-width: 0; }
+  .brand-logo { width: 258px; height: auto; max-height: 66px; object-fit: contain; object-position: left center; }
+  .footer .brand-logo { filter: brightness(0) invert(1); opacity: .96; }
+
+  /* Additional finish and interaction polish */
+  .section { position: relative; }
+  .section-heading { position: relative; }
+  .section-heading::after { display: block; width: 54px; height: 3px; margin: 22px auto 0; content: ''; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 99px; }
+  .fbook-card, .program-card, .resource-card, .story-card, .event-item { transform: translateZ(0); }
+  .fbook-card:hover, .program-card:hover, .resource-card:hover, .event-item:hover { border-color: rgba(32,163,158,.35); }
+  .footer-social-heading { margin: 23px 0 11px; color: rgba(255,255,255,.88); font: 700 11px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .footer-socials { gap: 9px; }
+  .footer-socials a { width: 39px; height: 39px; flex: 0 0 39px; font-size: 15px; }
+  .footer-socials a:focus-visible { outline-color: var(--gold); }
+  .footer-socials a[aria-disabled="true"] { opacity: .8; }
+  .footer-social-note { margin: 10px 0 0; color: rgba(255,255,255,.42); font-size: 10px; line-height: 1.6; }
+  .footer-main { align-items: start; }
+  .footer-callout { box-shadow: inset 0 1px rgba(255,255,255,.04); }
+  .footer-bottom { align-items: center; }
+
+  /* Footer */
+  .footer { color: rgba(255,255,255,.72); background: #071827; }
+  .footer-main { display: grid; grid-template-columns: 1.55fr .7fr .8fr 1.15fr; gap: 45px; padding-top: 72px; padding-bottom: 58px; }
+  .footer .brand-copy strong { color: var(--white); }
+  .footer .brand-copy em { color: #65c8c1; }
+  .footer .brand-copy small { color: rgba(255,255,255,.5); }
+  .footer-brand > p { max-width: 330px; margin: 20px 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.85; }
+  .footer-socials { display: flex; flex-wrap: wrap; gap: 8px; }
+  .footer-socials a { width: 34px; height: 34px; display: grid; place-items: center; color: rgba(255,255,255,.8); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.09); border-radius: 50%; font-size: 13px; transition: color .2s, background .2s, transform .2s; }
+  .footer-socials a:hover { color: var(--ink); background: var(--gold); transform: translateY(-3px); }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+  .footer-main h4 { margin: 5px 0 12px; color: var(--white); font: 700 14px 'Manrope', sans-serif; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) a { color: rgba(255,255,255,.62); font-size: 12px; transition: color .2s, transform .2s; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) a:hover { color: var(--gold); transform: translateX(3px); }
+  .footer-callout { align-self: start; padding: 23px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); }
+  .footer-callout > span { display: block; margin-bottom: 10px; color: var(--gold); font-size: 9px; font-weight: 900; letter-spacing: .16em; }
+  .footer-callout > strong { display: block; color: var(--white); font: 700 18px/1.45 'Manrope', sans-serif; }
+  .footer-callout-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 19px; color: #75d0c9; font-size: 12px; font-weight: 800; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; padding-bottom: 19px; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.45); font-size: 10px; }
+
+  /* Responsive layouts */
+  @media (max-width: 1100px) {
+    .nav-wrap { min-height: 76px; }
+    .menu-toggle { display: block; position: relative; z-index: 1002; }
+    .nav-links { position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0; width: min(360px, 88vw); display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 105px 28px 35px; overflow-y: auto; background: var(--white); box-shadow: -20px 0 50px rgba(7,24,39,.15); transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility .28s; }
+    .nav-links.open { transform: translateX(0); visibility: visible; }
+    .nav-links > a { padding: 12px 4px; font-size: 14px; }
+    .nav-links > a:not(.nav-cta)::after { display: none; }
+    .nav-links .nav-cta { margin-top: 12px; text-align: center; }
+    body.menu-open::after { position: fixed; z-index: 999; inset: 0; content: ''; background: rgba(5,18,31,.48); }
+    .footer-main { grid-template-columns: 1.3fr .7fr .8fr; }
+    .footer-callout { grid-column: 1 / -1; max-width: 480px; }
+  }
+  @media (max-width: 760px) {
+    .container { width: min(100% - 36px, var(--container)); }
+    .hero { min-height: 610px; }
+    .hero::before { background: linear-gradient(90deg, rgba(5,18,31,.94), rgba(7,24,39,.67)), linear-gradient(0deg, rgba(7,24,39,.55), transparent 55%); }
+    .hero-grid { padding-top: 85px; padding-bottom: 75px; }
+    .hero h1 { font-size: clamp(40px, 10vw, 60px); }
+    .hero-bottom { flex-wrap: wrap; gap: 10px 13px; font-size: 8px; }
+    .section { padding: 75px 0; }
+    .banner-grid { grid-template-columns: 1fr 1fr; }
+    .banner-card { min-height: 125px; }
+    .fbook-grid, .programs-grid, .resource-grid, .stories-grid, .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-main { grid-template-columns: 1fr 1fr; gap: 35px 25px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-callout { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .container { width: calc(100% - 32px); }
+    .nav-wrap { min-height: 70px; }
+    .brand-logo { width: min(230px, 62vw); max-height: 56px; }
+    .hero { min-height: 620px; }
+    .hero-grid { padding-top: 76px; padding-bottom: 65px; }
+    .hero h1 { margin-top: 18px; font-size: clamp(38px, 11vw, 52px); }
+    .hero-intro { font-size: 15px; }
+    .hero-actions { align-items: stretch; flex-direction: column; max-width: 310px; margin-top: 27px; }
+    .hero-actions .btn { justify-content: space-between; }
+    .hero-note { margin-top: 30px; }
+    .hero-bottom { gap: 8px; letter-spacing: .1em; }
+    .section { padding: 62px 0; }
+    .section-heading { margin-bottom: 32px; }
+    .section-title { font-size: 31px; }
+    .section-subtitle { font-size: 13px; }
+    .banner-grid, .fbook-grid, .programs-grid, .resource-grid, .stories-grid, .events-grid { grid-template-columns: 1fr; }
+    .banner-card { min-height: 145px; }
+    .fbook-cover { height: 250px; }
+    .program-thumb, .resource-thumb { height: 205px; }
+    .story-card { min-height: 220px; }
+    .footer-main { grid-template-columns: 1fr 1fr; padding-top: 55px; padding-bottom: 42px; }
+    .footer-brand, .footer-callout { grid-column: 1 / -1; }
+    .footer-socials { max-width: 290px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Success Mindset home">
+        <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgNjIwIDE1MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzZiODciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMGEzOWUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHJ4PSIzOCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI3NSIgY3k9Ijc1IiByPSI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii45NSIvPgo8cGF0aCBkPSJNNDMgOTUgTDY1IDczIEw4MSA4NiBMMTExIDQ5IE04OSA0OSBIMTExIFY3MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRiOTQyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDMgMTExIEgxMDgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii45Ii8+Cjx0ZXh0IHg9IjE3NCIgeT0iNzYiIGZvbnQtZmFtaWx5PSJNYW5yb3BlLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxLjQiIGZpbGw9IiMxMDJhNDMiPlNVQ0NFU1MgPHRzcGFuIGZpbGw9IiMxNzZiODciPk1JTkRTRVQ8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMTc2IiB5PSI5MyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZjRiOTQyIi8+Cjx0ZXh0IHg9IjI0MiIgeT0iMTA0IiBmb250LWZhbWlseT0iRE0gU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iNS4yIiBmaWxsPSIjNjI3NDg3Ij5XWUNMSUZGIE1BS0FLQUxBPC90ZXh0Pgo8L3N2Zz4=" alt="Success Mindset — Wycliff Makakala">
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a class="active" href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="books.html">Books</a>
+        <a href="resources.html">Resources</a>
+        <a href="blog.html">Blog</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+        <a class="nav-cta" href="contact.html">Get in Touch <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img src="images/hero-speaker.jpg" alt="Wycliff Makakala" width="1600" height="1000" fetchpriority="high" onerror="this.style.display='none'">
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow light">A MINDSET FOR MEANINGFUL IMPACT</div>
+
+          <h1>Gain Clarity.<br>Build Stronger Leadership.</h1>
+
+          <p class="hero-intro" data-sm="tagline">
+            Success Mindset empowers youths, entrepreneurs, and leaders to think better, lead stronger, and grow sustainably.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-blue" href="contact.html">
+              Get in Touch <span class="btn-circle">↗</span>
+            </a>
+            <a class="btn btn-outline" href="#productivity">
+              Explore The Productivity Trap
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="note-dot"></span>
+            <span data-sm="tagline">Think better. Lead stronger. Grow sustainably.</span>
+          </div>
+
+          <div class="hero-proof">
+            <strong>Trusted by youths, entrepreneurs &amp; leaders</strong> across Africa
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-bottom">
+        <span>PERSONAL GROWTH</span>
+        <i></i>
+        <span>INTENTIONAL LEADERSHIP</span>
+        <i></i>
+        <span>SUSTAINABLE IMPACT</span>
+      </div>
+    </section>
+
+    <!-- BANNERS -->
+    <section class="banner-strip" aria-label="Featured Success Mindset banners">
+      <div class="container">
+        <h2 class="sr-only">Featured banners</h2>
+        <div class="banner-grid" id="bannerGrid"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED BOOKS -->
+    <section class="section" style="background: var(--bg-warm);" id="books">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Books &amp; Publications</div>
+          <h2 class="section-title">Books that <span>shape the mindset.</span></h2>
+          <p class="section-subtitle">Practical guides on mindset, productivity, leadership and sustainable growth — written by Wycliff Makakala.</p>
+        </div>
+        <div class="fbook-grid" id="featuredBooksGrid" aria-live="polite"></div>
+        <div style="text-align:center; margin-top:32px;">
+          <a class="btn btn-blue" href="books.html">View all books <span class="btn-circle">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="section" style="background: var(--bg-white);" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Featured Programs</div>
+          <h2 class="section-title">Services built around <span>your growth.</span></h2>
+          <p class="section-subtitle">Personal development, entrepreneurship, and leadership programs built to help you think clearly, lead with purpose, and grow sustainably.</p>
+        </div>
+        <div class="programs-grid" id="programsGrid" aria-live="polite"></div>
+        <div style="text-align:center; margin-top:32px;">
+          <a class="btn btn-blue" href="programs.html">View all programs <span class="btn-circle">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="resources section" id="resources">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Featured Resources</div>
+          <h2 class="section-title">Articles, videos and <span>motivational content.</span></h2>
+          <p class="section-subtitle">Practical ideas, videos, and reflections to help you think better, protect your time, and execute consistently.</p>
+        </div>
+        <div class="resource-grid" id="resourceGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="stories section" id="stories">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Success Stories</div>
+          <h2 class="section-title">Experiences, testimonials and <span>achievements.</span></h2>
+        </div>
+        <div class="stories-grid" id="storiesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events section" id="events">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Events &amp; Activities</div>
+          <h2 class="section-title">Upcoming <span>events and workshops.</span></h2>
+        </div>
+        <div class="events-grid" id="eventsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgNjIwIDE1MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzZiODciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMGEzOWUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHJ4PSIzOCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI3NSIgY3k9Ijc1IiByPSI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii45NSIvPgo8cGF0aCBkPSJNNDMgOTUgTDY1IDczIEw4MSA4NiBMMTExIDQ5IE04OSA0OSBIMTExIFY3MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRiOTQyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDMgMTExIEgxMDgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii45Ii8+Cjx0ZXh0IHg9IjE3NCIgeT0iNzYiIGZvbnQtZmFtaWx5PSJNYW5yb3BlLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxLjQiIGZpbGw9IiMxMDJhNDMiPlNVQ0NFU1MgPHRzcGFuIGZpbGw9IiMxNzZiODciPk1JTkRTRVQ8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMTc2IiB5PSI5MyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZjRiOTQyIi8+Cjx0ZXh0IHg9IjI0MiIgeT0iMTA0IiBmb250LWZhbWlseT0iRE0gU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iNS4yIiBmaWxsPSIjNjI3NDg3Ij5XWUNMSUZGIE1BS0FLQUxBPC90ZXh0Pgo8L3N2Zz4=" alt="Success Mindset — Wycliff Makakala">
+        </a>
+        <p data-sm="tagline">Empowering youths, entrepreneurs and leaders to think better, lead stronger and grow sustainably.</p>
+
+        <h4 class="footer-social-heading">Follow Success Mindset</h4>
+        <div class="footer-socials" aria-label="Social media links">
+          <a data-sm-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp Channel" title="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+          <a data-sm-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a data-sm-social="x" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a data-sm-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a data-sm-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a data-sm-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a data-sm-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a data-sm-social="threads" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
+          <a data-sm-social="email" aria-label="Gmail" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
+          <a data-sm-social="phone" aria-label="Phone" title="Phone"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <p class="footer-social-note">Connect with Success Mindset across our social platforms.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="books.html">Books</a>
+        <a href="resources.html">Resources</a>
+        <a href="blog.html">Blog</a>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-callout">
+        <span>READY TO GROW?</span>
+        <strong>Let's build your success mindset together.</strong>
+        <a class="footer-callout-link" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year"></span> Success Mindset. All rights reserved.</span>
+      <span>Founded by Wycliff Makakala</span>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    'use strict';
+
+    /* =========================================================
+       STATE
+    ========================================================= */
+    var DATA = { collections: {}, settings: {} };
+    var LOAD_ERROR = null;
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+    function initHeader(){
+      var menuToggle = document.getElementById('menuToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks){
+        menuToggle.addEventListener('click', function(){
+          var open = navLinks.classList.toggle('open');
+          menuToggle.classList.toggle('open', open);
+          menuToggle.setAttribute('aria-expanded', open);
+          document.body.classList.toggle('menu-open', open);
+        });
+        Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function(a){
+          a.addEventListener('click', function(){
+            navLinks.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded','false');
+            document.body.classList.remove('menu-open');
+          });
+        });
+      }
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    /* =========================================================
+       HELPERS
+    ========================================================= */
+    function e(str){
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    function loadingBox(){
+      return '<div class="state-box"><div class="spinner"></div><p>Loading…</p></div>';
+    }
+
+    function emptyBox(icon, title, msg){
+      return '<div class="state-box"><i class="' + icon + '"></i><h3>' + e(title) + '</h3><p>' + e(msg) + '</p></div>';
+    }
+
+    function errorBox(msg, retryId){
+      setTimeout(function(){
+        var btn = document.getElementById(retryId);
+        if (btn) btn.addEventListener('click', boot);
+      }, 0);
+      return '<div class="state-box error">' +
+        '<i class="fa-solid fa-triangle-exclamation"></i>' +
+        '<div class="err-body">' +
+          '<strong>Could not load content</strong>' +
+          '<p>' + e(msg) + '</p>' +
+          '<p>Check that <code>index.php</code> is deployed and your database is reachable.</p>' +
+          '<button id="' + retryId + '"><i class="fa-solid fa-rotate-right"></i> Retry</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    /* =========================================================
+       DATA LOADER
+    ========================================================= */
+    async function loadData(){
+      LOAD_ERROR = null;
+      try {
+        var res = await fetch('index.php', { credentials: 'omit' });
+        if (!res.ok) throw new Error('index.php returned HTTP ' + res.status);
+        var payload = await res.json();
+        if (payload.error) throw new Error(payload.error);
+        DATA.collections = payload.collections || {};
+        DATA.settings = payload.settings || {};
+      } catch (err) {
+        console.error('[index] Failed to load:', err);
+        LOAD_ERROR = err.message || 'Could not load content.';
+      }
+    }
+
+    /* =========================================================
+       FILL DATA ATTRS + SOCIALS
+    ========================================================= */
+    function fillDataAttrs(){
+      var s = DATA.settings || {};
+
+      document.querySelectorAll('[data-sm]').forEach(function(el){
+        var key = el.getAttribute('data-sm');
+        var val = s[key];
+        if (val != null && val !== '') el.textContent = val;
+      });
+
+      var socialFallbacks = {
+        whatsapp: 'https://www.whatsapp.com/',
+        facebook: 'https://www.facebook.com/',
+        x: 'https://x.com/',
+        tiktok: 'https://www.tiktok.com/',
+        instagram: 'https://www.instagram.com/',
+        youtube: 'https://www.youtube.com/',
+        linkedin: 'https://www.linkedin.com/',
+        threads: 'https://www.threads.net/'
+      };
+      document.querySelectorAll('[data-sm-social]').forEach(function(el){
+        var key = el.getAttribute('data-sm-social');
+        var val = s[key];
+        if (val) {
+          if (key === 'email') el.setAttribute('href', 'mailto:' + val);
+          else if (key === 'phone') el.setAttribute('href', 'tel:' + val.replace(/\s+/g, ''));
+          else el.setAttribute('href', val);
+          el.style.display = 'grid';
+          el.removeAttribute('aria-disabled');
+          el.removeAttribute('title');
+        } else if (socialFallbacks[key]) {
+          el.setAttribute('href', socialFallbacks[key]);
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+          el.setAttribute('title', 'Open ' + key + ' (add the official profile URL in site settings)');
+          el.setAttribute('aria-label', key + ' — platform link; configure the official profile URL in site settings');
+          el.style.display = 'grid';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    }
+
+    /* =========================================================
+       BANNERS
+    ========================================================= */
+    function renderBanners(){
+      var grid = document.getElementById('bannerGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryBanners'); return; }
+      var list = (DATA.collections.banners || []);
+      if (!list.length) { grid.innerHTML = emptyBox('fa-solid fa-image', 'No banners yet', 'Published banners will appear here.'); return; }
+
+      grid.innerHTML = list.map(function(b){
+        return '<a class="banner-card" href="' + e(b.link || '#') + '">' +
+          (b.img ? '<img src="' + e(b.img) + '" alt="' + e(b.label || '') + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+          '<span class="banner-label">' + e(b.label || b.title || '') + '</span>' +
+        '</a>';
+      }).join('');
+    }
+
+    /* =========================================================
+       FEATURED BOOKS
+    ========================================================= */
+    function renderFeaturedBooks(){
+      var grid = document.getElementById('featuredBooksGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryBooks'); return; }
+      var all = (DATA.collections.books || []);
+      var list = all.filter(function(b){ return b.featured; });
+      if (!list.length) list = all.slice(0, 3); /* fall back to newest 3 */
+
+      if (!list.length) { grid.innerHTML = emptyBox('fa-solid fa-book-open', 'No books yet', 'Published books will appear here.'); return; }
+
+      grid.innerHTML = list.map(function(b){
+        var href = 'books.html?slug=' + encodeURIComponent(b.slug || '');
+        var lessons = (b.keyLessons || []).slice(0, 3);
+        var actions = '';
+        if (b.buyUrl && b.availability === 'available'){
+          actions += '<a class="fbook-btn fbook-btn-primary" href="' + e(b.buyUrl) + '" target="_blank" rel="noopener"><i class="fa-solid fa-cart-shopping"></i> Buy</a>';
+        }
+        actions += '<a class="fbook-btn fbook-btn-ghost" href="' + href + '">Discover Book <i class="fa-solid fa-arrow-right"></i></a>';
+
+        return '<article class="fbook-card">' +
+          '<a class="fbook-cover" href="' + href + '" aria-label="' + e(b.title) + '">' +
+            (b.cover ? '<img src="' + e(b.cover) + '" alt="' + e(b.title) + '" loading="lazy" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' : '') +
+            '<div class="fbook-cover-fallback" style="' + (b.cover ? 'display:none;' : '') + '">' +
+              '<div class="bc-icon"><i class="fa-solid fa-book-open"></i></div>' +
+              '<strong>' + e(b.title) + '</strong>' +
+            '</div>' +
+          '</a>' +
+          '<div class="fbook-body">' +
+            '<h3>' + e(b.title) + '</h3>' +
+            (b.author ? '<div class="fbook-author">by ' + e(b.author) + '</div>' : '') +
+            '<p>' + e(b.description || '') + '</p>' +
+            (lessons.length ? '<ul class="fbook-lessons">' + lessons.map(function(l){ return '<li>' + e(l) + '</li>'; }).join('') + '</ul>' : '') +
+            '<div class="fbook-actions">' + actions + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       PROGRAMS
+    ========================================================= */
+    function renderPrograms(){
+      var grid = document.getElementById('programsGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryPrograms'); return; }
+      var list = DATA.collections.programs || [];
+      if (!list.length) { grid.innerHTML = emptyBox('fa-solid fa-layer-group', 'No programs yet', 'Published programs will appear here.'); return; }
+
+      grid.innerHTML = list.map(function(p, i){
+        var badge = String(i + 1).padStart(2, '0') + ' / PROGRAM';
+        return '<article class="program-card">' +
+          '<div class="program-thumb">' +
+            (p.img ? '<img src="' + e(p.img) + '" alt="' + e(p.title) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+            '<span class="program-badge">' + e(badge) + '</span>' +
+          '</div>' +
+          '<div class="program-body">' +
+            '<h3>' + e(p.title) + '</h3>' +
+            '<p>' + e(p.desc || '') + '</p>' +
+            '<a class="btn btn-blue" href="programs.html" style="align-self:flex-start;">Explore Program <span class="btn-circle">→</span></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       RESOURCES
+    ========================================================= */
+    function renderResources(){
+      var grid = document.getElementById('resourceGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryResources'); return; }
+      var list = (DATA.collections.resources || []).slice(0, 6);
+      if (!list.length) { grid.innerHTML = emptyBox('fa-solid fa-newspaper', 'No resources yet', 'Published resources will appear here.'); return; }
+
+      grid.innerHTML = list.map(function(r){
+        var href = r.link || ('blog.html?slug=' + encodeURIComponent(r.slug || ''));
+        return '<article class="resource-card">' +
+          '<div class="resource-thumb">' +
+            (r.img ? '<img src="' + e(r.img) + '" alt="' + e(r.title) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+            '<span class="resource-tag">' + e(r.tag || 'Article') + '</span>' +
+          '</div>' +
+          '<div class="resource-body">' +
+            '<h3>' + e(r.title) + '</h3>' +
+            '<p>' + e(r.desc || '') + '</p>' +
+            '<a href="' + e(href) + '">Read article <span>↗</span></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       STORIES
+    ========================================================= */
+    function renderStories(){
+      var grid = document.getElementById('storiesGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryStories'); return; }
+      var list = (DATA.collections.stories || []).slice(0, 3);
+      if (!list.length) { grid.innerHTML = emptyBox('fa-solid fa-quote-left', 'No stories yet', 'Published stories will appear here.'); return; }
+
+      grid.innerHTML = list.map(function(s){
+        return '<article class="story-card">' +
+          '<div class="story-quote">“</div>' +
+          '<p>' + e(s.quote || '') + '</p>' +
+          '<div class="story-author">' +
+            '<div class="story-avatar">' +
+              (s.img ? '<img src="' + e(s.img) + '" alt="' + e(s.name || '') + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+            '</div>' +
+            '<div>' +
+              '<strong>' + e(s.name || '') + '</strong>' +
+              '<span>' + e(s.role || '') + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       EVENTS
+    ========================================================= */
+    function renderEvents(){
+      var grid = document.getElementById('eventsGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryEvents'); return; }
+      var list = (DATA.collections.events || []).slice(0, 3);
+      if (!list.length) { grid.innerHTML = emptyBox('fa-solid fa-calendar', 'No events yet', 'Published events will appear here.'); return; }
+
+      grid.innerHTML = list.map(function(ev){
+        var badge = ev.type || ev.date || 'Upcoming';
+        return '<article class="event-item">' +
+          '<span class="event-date-badge"><i class="fa-solid fa-calendar"></i> ' + e(badge) + '</span>' +
+          '<h3>' + e(ev.title) + '</h3>' +
+          '<p>' + e(ev.desc || '') + '</p>' +
+          '<a href="events.html">Learn more <span>↗</span></a>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* =========================================================
+       LOADING + BOOT
+    ========================================================= */
+    function renderAllLoading(){
+      ['bannerGrid','featuredBooksGrid','programsGrid','resourceGrid','storiesGrid','eventsGrid'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = loadingBox();
+      });
+    }
+
+    async function boot(){
+      renderAllLoading();
+      await loadData();
+      fillDataAttrs();
+      renderBanners();
+      renderFeaturedBooks();
+      renderPrograms();
+      renderResources();
+      renderStories();
+      renderEvents();
+    }
+
+    function init(){
+      initHeader();
+      boot();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+
+</body>
+</html>
