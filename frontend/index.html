@@ -986,7 +986,7 @@
 
       // Fetch fresh
       try {
-        var res = await fetch('https://successmindset-production.up.railway.app/index.php', { credentials: 'omit', cache: 'no-store' });
+        var res = await fetch('../backend/index.php', { credentials: 'omit', cache: 'no-store' });
         if (!res.ok) throw new Error('../backend/index.php returned HTTP ' + res.status);
         var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
