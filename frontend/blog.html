@@ -677,9 +677,9 @@
 
     var REACTION_TYPES = [
       { key: 'like',       emoji: '👍', label: 'Like' },
-      { key: 'love',       emoji: '❤️', label: 'Love' },
+      
       { key: 'insightful', emoji: '💡', label: 'Insightful' },
-      { key: 'fire',       emoji: '🔥', label: 'Fire' },
+     
       { key: 'clap',       emoji: '👏', label: 'Clap' },
       { key: 'pray',       emoji: '🙏', label: 'Pray' }
     ];
@@ -788,8 +788,8 @@
     async function loadPosts(){
       LOAD_ERROR = null;
       try {
-        var res = await fetch('blog.php', { credentials: 'omit', cache: 'no-store' });
-        if (!res.ok) throw new Error('blog.php returned HTTP ' + res.status);
+        var res = await fetch('../backend/blog.php', { credentials: 'omit', cache: 'no-store' });
+        if (!res.ok) throw new Error('returned HTTP ' + res.status);
         var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
         POSTS = Array.isArray(payload.posts) ? payload.posts : [];
@@ -804,7 +804,7 @@
     async function loadSinglePost(slug){
       LOAD_ERROR = null;
       try {
-        var res = await fetch('blog.php?slug=' + encodeURIComponent(slug), { credentials: 'omit', cache: 'no-store' });
+        var res = await fetch('../backend/blog.php?slug=' + encodeURIComponent(slug), { credentials: 'omit', cache: 'no-store' });
         if (res.status === 404) { POSTS = []; return null; }
         if (!res.ok) throw new Error('blog.php returned HTTP ' + res.status);
         var payload = await res.json();

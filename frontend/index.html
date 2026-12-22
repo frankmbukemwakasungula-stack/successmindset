@@ -986,8 +986,8 @@
 
       // Fetch fresh
       try {
-        var res = await fetch('index.php', { credentials: 'omit', cache: 'no-store' });
-        if (!res.ok) throw new Error('index.php returned HTTP ' + res.status);
+        var res = await fetch('../backend/index.php', { credentials: 'omit', cache: 'no-store' });
+        if (!res.ok) throw new Error('../backend/index.php returned HTTP ' + res.status);
         var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
         DATA.collections = payload.collections || {};

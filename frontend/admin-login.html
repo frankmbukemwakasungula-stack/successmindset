@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Login | Success Mindset — Wycliff Makakala</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#071b49">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,13 +19,14 @@
       --bg-elev: #10161f;
       --bg-input: #10161f;
       --border: #1c2634;
-      --border-focus: #2f6fed;
+      --border-focus: #176b87;
       --text: #e8edf4;
       --text-muted: #7c8a9e;
       --text-dim: #4a586c;
-      --accent: #2f6fed;
-      --accent-hover: #4a82f5;
-      --accent-soft: rgba(47, 111, 237, 0.12);
+      --accent: #176b87;
+      --accent-hover: #20a39e;
+      --accent-soft: rgba(23, 107, 135, 0.14);
+      --gold: #f4b942;
       --danger: #ef4444;
       --radius: 14px;
     }
@@ -44,40 +45,82 @@
       padding: 24px;
       -webkit-font-smoothing: antialiased;
       background-image:
-        radial-gradient(900px 500px at 15% -10%, rgba(47, 111, 237, 0.14), transparent 60%),
-        radial-gradient(700px 400px at 110% 110%, rgba(47, 111, 237, 0.08), transparent 60%);
+        radial-gradient(900px 500px at 15% -10%, rgba(32, 163, 158, 0.14), transparent 60%),
+        radial-gradient(700px 400px at 110% 110%, rgba(23, 107, 135, 0.10), transparent 60%);
     }
 
     .login-wrap { width: 100%; max-width: 420px; }
 
-    /* ---------- brand ---------- */
-    .brand { text-align: center; margin-bottom: 30px; }
+    /* ---------- brand (matches site header/footer treatment) ---------- */
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 26px;
+    }
 
     .brand-mark {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent), #1a4bb8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: #071b49;
+      border: 2px solid rgba(107, 181, 226, 0.35);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(7, 24, 39, 0.55);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .brand-mark-fallback {
+      display: none;
       color: #fff;
-      box-shadow: 0 8px 30px rgba(47, 111, 237, 0.35);
+      font-size: 22px;
     }
 
-    .brand h1 {
-      font-family: 'Manrope', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.02;
     }
 
-    .brand p {
-      font-size: 13px;
+    .brand-name {
+      font: 800 20px/1.02 'Manrope', sans-serif;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-founder {
+      font: 700 11px/1.25 'DM Sans', sans-serif;
+      color: #6bb5e2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .brand-tagline {
+      font: 400 11px/1.4 'DM Sans', sans-serif;
       color: var(--text-muted);
-      margin-top: 5px;
+      letter-spacing: 0.01em;
+      margin-top: 8px;
+    }
+
+    .brand-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
     }
 
     /* ---------- card ---------- */
@@ -131,11 +174,11 @@
 
     .input-group input:focus {
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.18);
+      box-shadow: 0 0 0 3px rgba(23, 107, 135, 0.22);
     }
 
     .input-group input:focus ~ i,
-    .input-group input:focus + i { color: var(--accent); }
+    .input-group input:focus + i { color: var(--accent-hover); }
 
     .toggle-pass {
       position: absolute;
@@ -237,10 +280,17 @@
       justify-content: center;
       gap: 6px;
     }
-    .security-note i { font-size: 10px; }
+    .security-note i { font-size: 10px; color: var(--gold); }
 
     @media (max-width: 480px) {
       .card { padding: 26px 20px; }
+      .brand-mark { width: 54px; height: 54px; }
+      .brand-name { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .error-box { animation: none; }
+      .spinner { animation: none; }
     }
   </style>
 </head>
@@ -248,9 +298,19 @@
 
   <div class="login-wrap">
     <div class="brand">
-      <div class="brand-mark"><i class="fa-solid fa-bolt"></i></div>
-      <h1>Success Mindset</h1>
-      <p>Admin Console — Wycliff Makakala</p>
+      <div class="brand-mark" role="img" aria-label="Success Mindset logo">
+        <img id="brandLogo" src="images/logo.png" alt="" width="62" height="62"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+        <span class="brand-mark-fallback" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+      </div>
+
+      <div class="brand-text">
+        <span class="brand-name">SUCCESS MINDSET</span>
+        <span class="brand-founder">WYCLIFF MAKAKALA</span>
+      </div>
+
+      <span class="brand-tagline">Think better. Lead stronger. Grow Sustainably.</span>
+      <span class="brand-role">Admin Console</span>
     </div>
 
     <div class="card">
@@ -298,7 +358,7 @@
   </div>
 
   <script>
-    const API = 'admin-api.php';
+    const API = '../backend/admin-api.php';
     const DASHBOARD = 'admin.html';
 
     const form = document.getElementById('loginForm');

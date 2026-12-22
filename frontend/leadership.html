@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leadership | Success Mindset — Wycliff Makakala</title>
+  <title>Programs | Success Mindset — Wycliff Makakala</title>
 
-  <meta name="description" content="Explore the Success Mindset leadership philosophy by Wycliff Makakala. Equipping youths, entrepreneurs, and leaders to lead with clarity, authenticity, and sustainable impact.">
+  <meta name="description" content="Explore Success Mindset programs by Wycliff Makakala: One-to-One Mindset Coaching, Youth & Entrepreneur Workshops, Leadership Alignment, and Sustainable Growth Advisory.">
   <meta name="author" content="Wycliff Makakala">
   <meta name="theme-color" content="#071b49" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 
-  <link rel="canonical" href="https://yourdomain.com/leadership.html">
+  <link rel="canonical" href="https://yourdomain.com/programs.html">
   <link rel="icon" href="images/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Leadership | Success Mindset — Wycliff Makakala">
-  <meta property="og:description" content="Leadership begins with clear thinking. Equipping youths, entrepreneurs and leaders to lead with authenticity.">
+  <meta property="og:title" content="Programs | Success Mindset — Wycliff Makakala">
+  <meta property="og:description" content="Personal development, entrepreneurship, and leadership programs.">
   <meta property="og:image" content="https://yourdomain.com/images/hero-speaker.jpg">
-  <meta property="og:url" content="https://yourdomain.com/leadership.html">
+  <meta property="og:url" content="https://yourdomain.com/programs.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Leadership | Success Mindset — Wycliff Makakala">
-  <meta name="twitter:description" content="Leadership begins with clear thinking. Equipping youths, entrepreneurs and leaders to lead with authenticity.">
+  <meta name="twitter:title" content="Programs | Success Mindset — Wycliff Makakala">
+  <meta name="twitter:description" content="Personal development, entrepreneurship, and leadership programs.">
   <meta name="twitter:image" content="https://yourdomain.com/images/hero-speaker.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
+  /* ============ TOKENS — identical to index.html ============ */
   :root {
     --ink: #102a43;
     --ink-deep: #071827;
@@ -49,13 +50,21 @@
     --radius: 18px;
     --radius-lg: 28px;
     --container: 1180px;
+    --fs-base: 17px;
+    --fs-xs: 12px;
+    --fs-sm: 13.5px;
+    --fs-md: 15px;
+    --fs-lg: 17px;
+    --fs-xl: 19px;
+    --fs-2xl: 22px;
+    --fs-3xl: 26px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; color: var(--ink); background: var(--white);
-    font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7;
+    font-family: 'DM Sans', sans-serif; font-size: var(--fs-base); line-height: 1.65;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   body.menu-open { overflow: hidden; }
@@ -67,35 +76,52 @@
   ::selection { color: var(--ink-deep); background: rgba(244, 185, 66, .45); }
   .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .no-js #programsGrid::before,
   .no-js #principlesGrid::before,
-  .no-js #valuesGrid::before {
+  .no-js #audienceGrid::before {
     content: 'Enable JavaScript to see this content.';
     display: block; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius);
-    color: var(--muted); font-size: 13px;
+    color: var(--muted); font-size: var(--fs-sm);
   }
 
-  /* Header — identical to index.html */
+  /* ============ HEADER & NAV — identical to index.html ============ */
   .site-header {
     position: sticky; z-index: 1000; top: 0;
-    background: rgba(255,255,255,.94);
-    border-bottom: 1px solid rgba(227,234,240,.85);
+    background: rgba(7, 27, 73, .96);
+    border-bottom: 1px solid rgba(255,255,255,.10);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 5px 24px rgba(7,24,39,.035);
+    box-shadow: 0 5px 24px rgba(7,24,39,.18);
   }
-  .nav-wrap { min-height: 138px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; min-width: 0; }
-  .brand-logo { display: block; width: clamp(170px, 18vw, 205px); height: 128px; max-height: none; object-fit: contain; object-position: center; filter: none; opacity: 1; background: #071b49; border-radius: 7px; flex: 0 0 auto; }
-  .footer .brand-logo { width: 215px; height: 143px; filter: none; opacity: 1; background: #071b49; border-radius: 7px; }
+  .nav-wrap { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+  /* Brand / logo — circular logo + text stack */
+  .brand { display: inline-flex; align-items: center; gap: 12px; flex: 0 0 auto; min-width: 0; }
+  .brand-logo {
+    display: block; width: 62px; height: 62px; border-radius: 50%;
+    object-fit: cover; object-position: center; background: #071b49;
+    flex: 0 0 auto; border: 2px solid rgba(107, 181, 226, .35);
+  }
+  .brand-content { display: flex; flex-direction: column; line-height: 1; }
+  .brand-titles { display: flex; flex-direction: column; line-height: 1.02; }
+  .brand-name { font: 800 19px/1.02 'Manrope', sans-serif; letter-spacing: .04em; color: #ffffff; text-transform: uppercase; }
+  .brand-founder { font: 700 11px/1.25 'DM Sans', sans-serif; color: #6bb5e2; letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+  .brand-tagline { font: 400 10.5px/1.3 'DM Sans', sans-serif; color: rgba(255,255,255,.78); letter-spacing: .01em; margin-top: 5px; white-space: nowrap; }
+
+  .footer .brand-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; background: #071b49; border: 2px solid rgba(107, 181, 226, .35); }
+  .footer .brand-name { color: #fff; font-size: 17px; }
+  .footer .brand-founder { color: #6bb5e2; font-size: 10px; }
+  .footer .brand-tagline { color: rgba(255,255,255,.65); font-size: 9.5px; }
+
   .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.5vw, 23px); }
-  .nav-links > a { position: relative; padding: 10px 0; color: #42566a; font-size: 12px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
+  .nav-links > a { position: relative; padding: 10px 0; color: rgba(255,255,255,.82); font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; transition: color .2s ease; }
   .nav-links > a:not(.nav-cta)::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 2px; content: ''; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
-  .nav-links > a:hover, .nav-links > a.active { color: var(--blue); }
+  .nav-links > a:hover, .nav-links > a.active { color: #fff; }
   .nav-links > a:hover::after, .nav-links > a.active::after { transform: scaleX(1); }
-  .nav-links .nav-cta { padding: 11px 16px; color: var(--white); background: var(--blue); border-radius: 999px; transition: background .2s, transform .2s; }
-  .nav-links .nav-cta:hover { color: var(--white); background: var(--blue-dark); transform: translateY(-2px); }
+  .nav-links .nav-cta { padding: 11px 18px; color: var(--white); background: var(--blue); border-radius: 999px; transition: background .2s, transform .2s; font-size: var(--fs-sm); }
+  .nav-links .nav-cta:hover { color: var(--white); background: var(--teal); transform: translateY(-2px); }
   .nav-cta span { margin-left: 5px; color: var(--gold); }
-  .menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); cursor: pointer; }
-  .menu-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--ink); border-radius: 3px; transition: transform .2s, opacity .2s; }
+  .menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 12px; background: rgba(255,255,255,.08); cursor: pointer; }
+  .menu-toggle span { display: block; height: 2px; margin: 5px 0; background: #fff; border-radius: 3px; transition: transform .2s, opacity .2s; }
   .menu-toggle.open span:first-child { transform: translateY(7px) rotate(45deg); }
   .menu-toggle.open span:nth-child(2) { opacity: 0; }
   .menu-toggle.open span:last-child { transform: translateY(-7px) rotate(-45deg); }
@@ -103,7 +129,7 @@
   .skip-link { position: fixed; z-index: 2000; top: 12px; left: 12px; padding: 10px 15px; color: #fff; background: var(--ink); border-radius: 9px; transform: translateY(-150%); transition: transform .2s; }
   .skip-link:focus { transform: translateY(0); }
 
-  /* Page hero */
+  /* ============ PAGE HERO (programs) ============ */
   .page-hero {
     position: relative; isolation: isolate; color: var(--white);
     padding: 90px 0 76px;
@@ -114,193 +140,93 @@
   }
   .page-hero::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100px;
-    background: linear-gradient(180deg, rgba(5,18,31,0), rgba(32,163,158,.16));
-    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5,18,31,0), rgba(32,163,158,.16)); pointer-events: none;
   }
   .page-hero-inner { position: relative; z-index: 2; max-width: 780px; }
   .page-hero h1 { font-family: 'Manrope', sans-serif; font-size: clamp(38px, 5.4vw, 68px); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; margin: 18px 0 18px; }
   .page-hero h1 span { color: #82d2ca; }
   .page-hero p { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; color: rgba(255,255,255,.82); max-width: 620px; }
 
-  /* Shared */
-  .section { padding: 96px 0; }
-  .section-heading { max-width: 720px; margin-bottom: 44px; }
+  /* ============ SHARED ============ */
+  .section { padding: 64px 0; }
+  .section-heading { max-width: 720px; margin-bottom: 40px; }
   .section-heading.centered { margin-inline: auto; text-align: center; }
   .section-heading.centered .eyebrow { justify-content: center; }
-  .section-heading::after { display: block; width: 54px; height: 3px; margin: 22px 0 0; content: ''; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 99px; }
+  .section-heading::after { display: block; width: 54px; height: 3px; margin: 20px 0 0; content: ''; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 99px; }
   .section-heading.centered::after { margin-inline: auto; }
-  .section-title { margin: 14px 0 13px; color: var(--ink); font: 800 clamp(30px, 4vw, 46px)/1.2 'Manrope', sans-serif; letter-spacing: -.045em; }
+  .section-title { margin: 14px 0 12px; color: var(--ink); font: 800 clamp(30px, 4vw, 46px)/1.2 'Manrope', sans-serif; letter-spacing: -.045em; }
   .section-title span { color: var(--blue); }
   .light-title { color: var(--white); }
   .light-title span { color: #82d2ca; }
 
-  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: var(--fs-xs); font-weight: 800; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }
   .eyebrow::before { width: 25px; height: 2px; content: ''; background: var(--gold); }
   .eyebrow.light { color: #b7dce4; }
 
-  /* Buttons */
-  .btn { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 19px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; white-space: nowrap; }
+  /* ============ BUTTONS — identical to index.html ============ */
+  .btn { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 22px; border: 1px solid transparent; border-radius: 999px; font-size: var(--fs-sm); font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; white-space: nowrap; }
   .btn:hover { transform: translateY(-3px); }
   .btn-blue { color: var(--white); background: var(--blue); box-shadow: 0 10px 24px rgba(23,107,135,.2); }
   .btn-blue:hover { color: var(--white); background: var(--teal); box-shadow: 0 13px 28px rgba(32,163,158,.24); }
-  .btn-circle { width: 25px; height: 25px; display: inline-grid; place-items: center; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: 15px; transition: transform .2s ease; }
+  .btn-circle { width: 26px; height: 26px; display: inline-grid; place-items: center; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: var(--fs-md); transition: transform .2s ease; }
   .btn:hover .btn-circle { transform: translate(2px, -2px); }
   .btn-light { color: var(--ink); background: #fff; }
   .btn-light:hover { color: var(--ink); background: #e8f5f3; }
 
-  /* Reset section */
-  .reset-section { background: #071827; color: var(--white); padding: 76px 0; }
-  .reset-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
-  .reset-copy p { color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.75; }
-  .reset-copy p + p { margin-top: 14px; }
-  .reset-copy .btn { margin-top: 24px; }
+  /* ============ PROGRAMS GRID ============ */
+  .programs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .program-card {
+    border-radius: var(--radius-lg); background: var(--white);
+    border: 1px solid var(--line); overflow: hidden;
+    box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .program-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(32,163,158,.35); }
+  .program-thumb { height: 220px; position: relative; overflow: hidden; background: linear-gradient(135deg, #0b2639, #071827); }
+  .program-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+  .program-card:hover .program-thumb img { transform: scale(1.05); }
+  .program-badge {
+    position: absolute; top: 16px; left: 16px;
+    padding: 6px 12px; border-radius: 99px;
+    background: var(--gold); color: var(--ink);
+    font-size: 10.5px; font-weight: 800;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .program-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+  .program-body h3 { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .program-body p { font-size: 14px; color: var(--muted); line-height: 1.68; margin-bottom: 18px; flex: 1; }
 
-  .reset-card {
-    position: relative; border-radius: var(--radius-lg); overflow: hidden;
-    min-height: 360px; padding: 36px;
-    background:
-      radial-gradient(circle at 78% 45%, rgba(32,163,158,.85), transparent 56%),
-      linear-gradient(135deg, #05121f 0%, #0a3b47 58%, #176b87 100%);
-    border: 1px solid rgba(255,255,255,.18);
-    box-shadow: var(--shadow-lg);
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .reset-card::before {
-    content: ""; position: absolute; right: -40px; top: -35px;
-    width: 220px; height: 220px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.24);
-    box-shadow: 0 0 0 32px rgba(255,255,255,.06), 0 0 0 64px rgba(255,255,255,.035);
-    pointer-events: none;
-  }
-  .reset-card-top {
-    position: relative; z-index: 2;
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(255,255,255,.82);
-  }
-  .reset-card h3 {
-    position: relative; z-index: 2;
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 800; line-height: 1.04; letter-spacing: -0.035em;
-    color: var(--white); margin: 24px 0;
-  }
-  .reset-card-foot {
-    position: relative; z-index: 2;
-    padding-top: 16px; border-top: 1px solid rgba(255,255,255,.22);
-    font-size: 13px; font-weight: 600; color: rgba(255,255,255,.88);
-  }
-
-  /* Principles dark section */
+  /* ============ PRINCIPLES (dark) ============ */
   .principles-dark { background: #071827; color: var(--white); }
   .principles-dark .section-heading::after { background: linear-gradient(90deg, #82d2ca, var(--gold)); }
   .principle-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
   .principle-card {
     padding: 24px 20px; border-radius: var(--radius);
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.14);
     transition: transform .25s ease, background .25s ease, border-color .25s ease;
   }
-  .principle-card:hover {
-    transform: translateY(-5px);
-    background: rgba(255,255,255,.085);
-    border-color: rgba(130,210,202,.5);
-  }
-  .principle-card > span {
-    font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 800;
-    color: #82d2ca; letter-spacing: 0.1em;
-  }
-  .principle-icon {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: rgba(32,163,158,.2); color: #82d2ca;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; margin: 14px 0 16px;
-  }
-  .principle-card h3 {
-    font-family: 'Manrope', sans-serif; font-size: 15.5px; font-weight: 700;
-    line-height: 1.25; margin-bottom: 7px; color: var(--white);
-  }
-  .principle-card p {
-    font-size: 12.5px; color: rgba(255,255,255,.7); line-height: 1.6;
-  }
+  .principle-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.085); border-color: rgba(130,210,202,.5); }
+  .principle-card > span { font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 800; color: #82d2ca; letter-spacing: .1em; }
+  .principle-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(32,163,158,.2); color: #82d2ca; display: flex; align-items: center; justify-content: center; font-size: 16px; margin: 14px 0 16px; }
+  .principle-card h3 { font-family: 'Manrope', sans-serif; font-size: 15.5px; font-weight: 700; line-height: 1.25; margin-bottom: 7px; color: var(--white); }
+  .principle-card p { font-size: 12.5px; color: rgba(255,255,255,.7); line-height: 1.6; }
 
-  /* Pillars */
-  .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .pillar-card {
-    padding: 34px 30px; border-radius: var(--radius-lg);
+  /* ============ AUDIENCE ============ */
+  .audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .audience-card {
+    padding: 32px 28px; border-radius: var(--radius-lg);
     background: var(--white); border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
-  .pillar-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(32,163,158,.35); }
-  .pillar-icon {
-    width: 50px; height: 50px; border-radius: 14px;
-    background: rgba(32,163,158,.14); color: var(--teal);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 21px; margin-bottom: 20px;
-  }
-  .pillar-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 8px; display: block;
-  }
-  .pillar-card h3 {
-    font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800;
-    letter-spacing: -0.02em; margin-bottom: 10px;
-  }
-  .pillar-card p {
-    font-size: 14px; color: var(--muted); line-height: 1.68;
-  }
+  .audience-card:hover { transform: translateY(-4px); border-color: rgba(32,163,158,.35); }
+  .audience-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(32,163,158,.14); color: var(--teal); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 18px; }
+  .audience-label { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+  .audience-card h3 { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .audience-card p { font-size: 14px; color: var(--muted); line-height: 1.68; }
 
-  /* Values */
-  .values-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-  .value-card {
-    position: relative; padding: 26px 20px;
-    border-radius: var(--radius); background: var(--white);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-  }
-  .value-index {
-    position: absolute; top: 18px; right: 18px;
-    font-size: 11px; font-weight: 700; color: var(--muted);
-  }
-  .value-icon {
-    width: 40px; height: 40px; border-radius: 11px;
-    background: rgba(23,107,135,.1); color: var(--blue);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 17px; margin-bottom: 18px;
-  }
-  .value-card h3 {
-    font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 800;
-    margin-bottom: 7px;
-  }
-  .value-card p {
-    font-size: 13px; line-height: 1.62; color: var(--muted);
-  }
-
-  /* Quote band */
-  .quote-band {
-    background: linear-gradient(125deg, #05121f 0%, #0a3b47 55%, #176b87 100%);
-    color: #fff; padding: 80px 0;
-  }
-  .quote-inner { max-width: 860px; margin-inline: auto; text-align: center; }
-  .quote-mark {
-    font-family: Georgia, serif; font-size: 70px; line-height: 0.8;
-    color: rgba(255,255,255,.38); margin-bottom: 16px;
-  }
-  .quote-inner blockquote {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(22px, 3.4vw, 38px);
-    font-weight: 800; line-height: 1.24; letter-spacing: -0.03em;
-  }
-  .quote-inner p {
-    margin-top: 22px; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.18em; color: rgba(255,255,255,.8);
-  }
-  .quote-inner p span { margin: 0 6px; color: var(--gold); }
-
-  /* CTA */
-  .final-cta { background: var(--white); padding: 84px 0; }
+  /* ============ CTA ============ */
+  .final-cta { background: var(--white); padding: 70px 0; }
   .final-cta-box {
     padding: 44px; border-radius: var(--radius-lg);
     background: linear-gradient(120deg, #071827 0%, #0a3b47 54%, #176b87 100%);
@@ -311,11 +237,11 @@
   .final-cta-box h2 { font-family: 'Manrope', sans-serif; font-size: clamp(26px, 3.4vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; margin-bottom: 8px; }
   .final-cta-box p { font-size: 15px; color: rgba(255,255,255,.84); }
 
-  /* State boxes */
+  /* ============ STATE BOXES ============ */
   .state-box { grid-column: 1 / -1; text-align: center; padding: 60px 24px; background: var(--white); border-radius: var(--radius); border: 1px dashed var(--line); }
   .state-box i { font-size: 36px; color: var(--teal); opacity: .55; margin-bottom: 14px; display: block; }
   .state-box h3 { font-family: 'Manrope', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
-  .state-box p { font-size: 13.5px; color: var(--muted); max-width: 460px; margin: 0 auto; }
+  .state-box p { font-size: var(--fs-sm); color: var(--muted); max-width: 460px; margin: 0 auto; }
   .state-box .spinner { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--teal); margin: 0 auto 16px; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -331,29 +257,30 @@
   .state-box.error strong { display: block; font-family: 'Manrope', sans-serif; font-size: 14.5px; font-weight: 700; color: #7f1d1d; margin-bottom: 4px; }
   .state-box.error p { font-size: 13px; color: #991b1b; line-height: 1.6; margin-bottom: 8px; text-align: left; max-width: none; }
   .state-box.error code { font-family: monospace; font-size: 11.5px; background: rgba(127,29,29,.08); padding: 2px 6px; border-radius: 5px; color: #7f1d1d; }
-  .state-box.error button { padding: 6px 14px; border-radius: 99px; background: #b91c1c; color: #fff; font-size: 12px; font-weight: 700; }
+  .state-box.error button { padding: 6px 14px; border-radius: 99px; background: #b91c1c; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
   .state-box.error button:hover { background: #991b1b; }
 
-  /* Footer — identical to index.html */
+  /* ============ FOOTER — identical to index.html ============ */
   .footer { color: rgba(255,255,255,.72); background: #071827; }
-  .footer-main { display: grid; grid-template-columns: 1.55fr .7fr .8fr 1.15fr; gap: 45px; padding-top: 72px; padding-bottom: 58px; align-items: start; }
-  .footer-brand > p { max-width: 330px; margin: 20px 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.85; }
-  .footer-social-heading { margin: 23px 0 11px; color: rgba(255,255,255,.88); font: 700 11px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-  .footer-socials { display: flex; flex-wrap: wrap; gap: 9px; }
-  .footer-socials a { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; color: rgba(255,255,255,.8); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.09); border-radius: 50%; font-size: 15px; transition: color .2s, background .2s, transform .2s; }
+  .footer-main { display: grid; grid-template-columns: 1.45fr .65fr .75fr 1fr; gap: 26px; padding-top: 26px; padding-bottom: 14px; align-items: start; }
+  .footer-brand > p { max-width: 250px; margin: 14px 0 12px; color: rgba(255,255,255,.62); font-size: var(--fs-sm); line-height: 1.65; }
+  .footer-social-heading { margin: 14px 0 8px; color: rgba(255,255,255,.88); font: 700 var(--fs-xs) 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .footer-socials { display: flex; flex-wrap: wrap; gap: 7px; }
+  .footer-socials a { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; color: rgba(255,255,255,.8); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.09); border-radius: 50%; font-size: var(--fs-sm); transition: color .2s, background .2s, transform .2s; }
   .footer-socials a:hover { color: var(--ink); background: var(--gold); transform: translateY(-3px); }
   .footer-socials a:focus-visible { outline-color: var(--gold); }
-  .footer-social-note { margin: 10px 0 0; color: rgba(255,255,255,.42); font-size: 10px; line-height: 1.6; }
-  .footer-main > div:not(.footer-brand):not(.footer-callout) { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
-  .footer-main h4 { margin: 5px 0 12px; color: var(--white); font: 700 14px 'Manrope', sans-serif; }
-  .footer-main > div:not(.footer-brand):not(.footer-callout) a { color: rgba(255,255,255,.62); font-size: 12px; transition: color .2s, transform .2s; }
+  .footer-socials a[aria-disabled="true"] { opacity: .8; }
+  .footer-social-note { margin: 8px 0 0; color: rgba(255,255,255,.42); font-size: var(--fs-xs); line-height: 1.5; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+  .footer-main h4 { margin: 2px 0 8px; color: var(--white); font: 700 var(--fs-sm) 'Manrope', sans-serif; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) a { color: rgba(255,255,255,.62); font-size: var(--fs-sm); transition: color .2s, transform .2s; }
   .footer-main > div:not(.footer-brand):not(.footer-callout) a:hover { color: var(--gold); transform: translateX(3px); }
-  .footer-callout { align-self: start; padding: 23px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); box-shadow: inset 0 1px rgba(255,255,255,.04); }
-  .footer-callout > span { display: block; margin-bottom: 10px; color: var(--gold); font-size: 9px; font-weight: 900; letter-spacing: .16em; }
-  .footer-callout > strong { display: block; color: var(--white); font: 700 18px/1.45 'Manrope', sans-serif; }
-  .footer-callout-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 19px; color: #75d0c9; font-size: 12px; font-weight: 800; }
+  .footer-callout { align-self: start; padding: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); box-shadow: inset 0 1px rgba(255,255,255,.04); }
+  .footer-callout > span { display: block; margin-bottom: 8px; color: var(--gold); font-size: var(--fs-sm); font-weight: 900; letter-spacing: .16em; }
+  .footer-callout > strong { display: block; color: var(--white); font: 700 var(--fs-lg)/1.4 'Manrope', sans-serif; }
+  .footer-callout-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; color: #75d0c9; font-size: var(--fs-sm); font-weight: 800; }
   .footer-callout-link:hover { color: #82d2ca; }
-  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; padding-bottom: 19px; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.45); font-size: 10px; align-items: center; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 14px; padding-bottom: 14px; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.45); font-size: var(--fs-xs); align-items: center; }
 
   .scroll-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: var(--blue); border-radius: 50%; box-shadow: 0 8px 20px rgba(23,107,135,.35); z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s, background .2s; }
   .scroll-top.show { opacity: 1; pointer-events: auto; }
@@ -362,51 +289,59 @@
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  /* Responsive */
+  /* ============ RESPONSIVE ============ */
   @media (max-width: 1100px) {
-    .nav-wrap { min-height: 132px; }
+    .nav-wrap { min-height: 104px; }
     .menu-toggle { display: block; position: relative; z-index: 1002; }
-    .nav-links { position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0; width: min(360px, 88vw); display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 105px 28px 35px; overflow-y: auto; background: var(--white); box-shadow: -20px 0 50px rgba(7,24,39,.15); transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility .28s; }
+    .nav-links { position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0; width: min(360px, 88vw); display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 105px 28px 35px; overflow-y: auto; background: #071b49; box-shadow: -20px 0 50px rgba(7,24,39,.35); transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility .28s; }
     .nav-links.open { transform: translateX(0); visibility: visible; }
-    .nav-links > a { padding: 12px 4px; font-size: 14px; }
+    .nav-links > a { padding: 12px 4px; font-size: var(--fs-lg); }
     .nav-links > a:not(.nav-cta)::after { display: none; }
     .nav-links .nav-cta { margin-top: 12px; text-align: center; }
     body.menu-open::after { position: fixed; z-index: 999; inset: 0; content: ''; background: rgba(5,18,31,.48); }
-    .principle-grid, .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .footer-main { grid-template-columns: 1.3fr .7fr .8fr; }
+    .principle-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-main { grid-template-columns: 1.3fr .7fr .8fr; gap: 22px; }
     .footer-callout { grid-column: 1 / -1; max-width: 480px; }
   }
   @media (max-width: 900px) {
-    .section { padding: 72px 0; }
-    .reset-section { padding: 60px 0; }
-    .reset-grid, .pillars-grid { grid-template-columns: 1fr; gap: 28px; }
-    .principle-grid, .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .footer-main { grid-template-columns: 1fr 1fr; gap: 35px 25px; }
+    .section { padding: 60px 0; }
+    .programs-grid, .audience-grid { grid-template-columns: 1fr; }
+    .principle-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-main { grid-template-columns: 1fr 1fr; gap: 22px 20px; padding-top: 22px; padding-bottom: 12px; }
     .footer-brand { grid-column: 1 / -1; }
     .footer-callout { grid-column: 1 / -1; }
   }
   @media (max-width: 760px) {
     .container { width: min(100% - 36px, var(--container)); }
     .page-hero { padding: 72px 0 62px; }
+    .brand-logo { width: 50px; height: 50px; }
+    .brand-name { font-size: 16px; }
+    .brand-founder { font-size: 9.5px; }
+    .brand-tagline { font-size: 8.5px; }
   }
   @media (max-width: 520px) {
     .container { width: calc(100% - 32px); }
-    .nav-wrap { min-height: 105px; gap: 12px; }
-    .brand-logo { width: min(145px, 42vw); height: 97px; }
-    .footer .brand-logo { width: min(190px, 65vw); height: 127px; }
+    .nav-wrap { min-height: 88px; gap: 12px; }
+    .brand-logo { width: 44px; height: 44px; }
+    .brand-name { font-size: 14px; }
+    .brand-founder { font-size: 8.5px; letter-spacing: .08em; }
+    .brand-tagline { font-size: 7.5px; white-space: normal; }
+    .footer .brand-logo { width: 42px; height: 42px; }
     .page-hero { padding: 62px 0 52px; }
     .page-hero h1 { font-size: clamp(34px, 10vw, 48px); }
-    .section { padding: 62px 0; }
-    .principle-grid, .values-grid { grid-template-columns: 1fr; }
+    .section { padding: 56px 0; }
+    .principle-grid { grid-template-columns: 1fr; }
     .final-cta-box { padding: 28px; }
-    .footer-main { grid-template-columns: 1fr 1fr; padding-top: 55px; padding-bottom: 42px; }
+    .footer-main { grid-template-columns: 1fr 1fr; padding-top: 20px; padding-bottom: 10px; gap: 18px 16px; }
     .footer-brand, .footer-callout { grid-column: 1 / -1; }
     .footer-callout { width: 100%; }
-    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .footer-socials { max-width: 260px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; padding-top: 12px; padding-bottom: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .state-box .spinner { animation: none; border-top-color: var(--line); }
+    .reveal { opacity: 1; transform: none; }
   }
   </style>
 </head>
@@ -416,8 +351,15 @@
 
   <header class="site-header" id="top">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Success Mindset home">
-        <img class="brand-logo" data-sm-logo src="images/logo.png" alt="" aria-hidden="true">
+      <a class="brand" href="index.html" aria-label="Success Mindset — Wycliff Makakala">
+        <img class="brand-logo" data-sm-logo src="images/logo.png" alt="Success Mindset logo" aria-hidden="true" width="62" height="62">
+        <span class="brand-content">
+          <span class="brand-titles">
+            <span class="brand-name">SUCCESS<br>MINDSET</span>
+            <span class="brand-founder">WYCLIFF MAKAKALA</span>
+          </span>
+          <span class="brand-tagline">Think better. Lead stronger. Grow Sustainably.</span>
+        </span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
@@ -427,11 +369,12 @@
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
-        <a href="programs.html">Programs</a>
+        <a class="active" href="programs.html" aria-current="page">Programs</a>
         <a href="books.html">Books</a>
         <a href="resources.html">Resources</a>
         <a href="blog.html">Blog</a>
-        <a class="active" href="leadership.html" aria-current="page">Leadership</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="index.html#faq">FAQ</a>
         <a href="stories.html">Success Stories</a>
         <a href="events.html">Events</a>
         <a class="nav-cta" href="contact.html">Get in Touch <span aria-hidden="true">↗</span></a>
@@ -441,46 +384,31 @@
 
   <main id="main">
 
-    <!-- PAGE HERO -->
     <section class="page-hero">
       <div class="container page-hero-inner">
-        <div class="eyebrow light">LEADERSHIP &amp; CLARITY</div>
-        <h1>Lead stronger. <span>Grow sustainably.</span></h1>
-        <p>Leadership begins with clear thinking. Success Mindset equips youths, entrepreneurs, and leaders to lead with authenticity, protect their time, and build solutions that last.</p>
+        <div class="eyebrow light">PROGRAMS &amp; TRANSFORMATIONS</div>
+        <h1>Services built around <span>your growth.</span></h1>
+        <p>Personal development, entrepreneurship, and leadership programs designed to help youths, entrepreneurs, and leaders think better, lead stronger, and grow sustainably.</p>
       </div>
     </section>
 
-    <!-- LEADERSHIP RESET -->
-    <section class="reset-section">
-      <div class="container reset-grid reveal">
-        <div class="reset-copy">
-          <div class="eyebrow light">THE LEADERSHIP RESET</div>
-          <h2 class="section-title light-title" style="margin: 14px 0 13px;">Clarity before <span>action.</span></h2>
-          <p>Many leaders are trapped in constant motion—busy schedules, endless meetings, and surface-level activity—without real progress.</p>
-          <p>The Leadership Reset helps you step back, clarify what matters most, align your habits with your purpose, and lead with genuine authenticity.</p>
-          <a class="btn btn-light" href="contact.html">
-            Enquire About Leadership Reset <span class="btn-circle" aria-hidden="true">→</span>
-          </a>
+    <!-- ALL PROGRAMS -->
+    <section class="section" style="background: var(--warm);">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div class="eyebrow">ALL PROGRAMS</div>
+          <h2 class="section-title">Ways to <span>move forward.</span></h2>
         </div>
 
-        <div class="reset-card">
-          <div class="reset-card-top">
-            <span>Next Mindset Reset</span>
-            <span>01 / 05</span>
-          </div>
-          <h3>Leadership<br>Reset</h3>
-          <div class="reset-card-foot">
-            5 Practical Principles for Young Africa • Wycliff Makakala
-          </div>
-        </div>
+        <div class="programs-grid reveal" id="programsGrid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 5 PRINCIPLES (dynamic) -->
+    <!-- 5 PRINCIPLES -->
     <section class="principles-dark section">
       <div class="container">
         <div class="section-heading centered reveal">
-          <div class="eyebrow light">THE LEADERSHIP FRAMEWORK</div>
+          <div class="eyebrow light">THE FRAMEWORK BEHIND EVERY PROGRAM</div>
           <h2 class="section-title light-title">5 Practical Principles for <span>Young Africans.</span></h2>
         </div>
 
@@ -488,57 +416,15 @@
       </div>
     </section>
 
-    <!-- PILLARS -->
-    <section class="section" style="background: var(--warm);">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <div class="eyebrow">LEADERSHIP PILLARS</div>
-          <h2 class="section-title">Built for <span>real-world impact.</span></h2>
-        </div>
-
-        <div class="pillars-grid reveal">
-          <article class="pillar-card">
-            <div class="pillar-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></div>
-            <span class="pillar-label">01 / CLEAR THINKING</span>
-            <h3>Decision Clarity</h3>
-            <p>Learn to separate urgent noise from what truly matters, making confident decisions without constant pressure.</p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-icon" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></div>
-            <span class="pillar-label">02 / AUTHENTICITY</span>
-            <h3>Purpose-Driven Leadership</h3>
-            <p>Lead with genuine purpose. Inspire trust and meaningful change by aligning your actions with your values.</p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
-            <span class="pillar-label">03 / TEAM ALIGNMENT</span>
-            <h3>Sustainable Team Growth</h3>
-            <p>Equip your team to focus on outcomes, execute consistently, and build solutions that last beyond the moment.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- VALUES (dynamic) -->
+    <!-- WHO IT'S FOR -->
     <section class="section" style="background: var(--white);">
       <div class="container">
         <div class="section-heading reveal">
-          <div class="eyebrow">LEADERSHIP VALUES</div>
-          <h2 class="section-title">The values behind <span>strong leadership.</span></h2>
+          <div class="eyebrow">WHO THESE PROGRAMS SERVE</div>
+          <h2 class="section-title">Built for <span>youths, entrepreneurs &amp; leaders.</span></h2>
         </div>
 
-        <div class="values-grid reveal" id="valuesGrid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- QUOTE -->
-    <section class="quote-band">
-      <div class="container quote-inner reveal">
-        <div class="quote-mark" aria-hidden="true">“</div>
-        <blockquote>The greatest tragedy in life is not death, but a life without a purpose.</blockquote>
-        <p>DR. MYLES MUNROE <span>·</span> FEATURED ON SUCCESS MINDSET</p>
+        <div class="audience-grid reveal" id="audienceGrid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -547,9 +433,9 @@
       <div class="container reveal">
         <div class="final-cta-box">
           <div>
-            <div class="eyebrow light">LEAD WITH CLARITY</div>
-            <h2>Ready to strengthen your leadership?</h2>
-            <p>Connect with Wycliff Makakala to explore leadership alignment and coaching.</p>
+            <div class="eyebrow light">START YOUR GROWTH</div>
+            <h2>Ready to transform your mindset into action?</h2>
+            <p>Connect with Wycliff Makakala and choose the program that fits your goals.</p>
           </div>
           <a class="btn btn-light" href="contact.html">
             Get in Touch <span class="btn-circle" aria-hidden="true">↗</span>
@@ -563,8 +449,15 @@
   <footer class="footer">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Success Mindset home">
-          <img class="brand-logo" data-sm-logo src="images/logo.png" alt="" aria-hidden="true">
+        <a class="brand" href="index.html" aria-label="Success Mindset — Wycliff Makakala">
+          <img class="brand-logo" data-sm-logo src="images/logo.png" alt="Success Mindset logo" aria-hidden="true" width="54" height="54">
+          <span class="brand-content">
+            <span class="brand-titles">
+              <span class="brand-name">SUCCESS<br>MINDSET</span>
+              <span class="brand-founder">WYCLIFF MAKAKALA</span>
+            </span>
+            <span class="brand-tagline">Think better. Lead stronger. Grow Sustainably.</span>
+          </span>
         </a>
         <p data-sm="tagline">Empowering youths, entrepreneurs and leaders to think better, lead stronger and grow sustainably.</p>
 
@@ -622,7 +515,7 @@
 
     var DATA = { collections: {}, settings: {} };
     var LOAD_ERROR = null;
-    var CACHE_KEY = 'sm_leadership_v1';
+    var CACHE_KEY = 'sm_programs_v1';
     var CACHE_TTL_MS = 60 * 1000;
 
     document.documentElement.classList.remove('no-js');
@@ -676,6 +569,8 @@
     /* ---------- Data ---------- */
     async function loadData(){
       LOAD_ERROR = null;
+
+      // Try cache
       try {
         var cached = sessionStorage.getItem(CACHE_KEY);
         if (cached) {
@@ -686,19 +581,32 @@
             return;
           }
         }
-      } catch (_) {}
+      } catch (_) { /* ignore cache errors */ }
 
+      // Fresh fetch: programs.php, then static fallback
       try {
-        var res = await fetch('leadership.php', { credentials: 'omit', cache: 'no-store' });
-        if (!res.ok) throw new Error('leadership.php returned HTTP ' + res.status);
+        var res = await fetch('../backend/leadership.php', { credentials: 'omit', cache: 'no-store' });
+        if (!res.ok) throw new Error(' returned HTTP ' + res.status);
         var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
         DATA.collections = payload.collections || {};
         DATA.settings = payload.settings || {};
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: payload })); } catch (_) {}
+        return;
       } catch (err) {
-        console.error('[leadership] Failed:', err);
-        LOAD_ERROR = err.message || 'Could not load content.';
+        console.warn('[programs] programs.php failed, trying static fallback:', err);
+      }
+
+      try {
+        var res2 = await fetch('data/programs.json', { credentials: 'omit', cache: 'no-store' });
+        if (!res2.ok) throw new Error('data/programs.json returned HTTP ' + res2.status);
+        var payload2 = await res2.json();
+        DATA.collections = payload2.collections || {};
+        DATA.settings = payload2.settings || {};
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: payload2 })); } catch (_) {}
+      } catch (err2) {
+        console.error('[programs] Failed:', err2);
+        LOAD_ERROR = err2.message || 'Could not load content.';
       }
     }
 
@@ -735,10 +643,13 @@
           else el.setAttribute('href', val);
           el.style.display = 'grid';
           el.removeAttribute('aria-disabled');
+          el.removeAttribute('title');
         } else if (socialFallbacks[key]) {
           el.setAttribute('href', socialFallbacks[key]);
           el.setAttribute('target', '_blank');
           el.setAttribute('rel', 'noopener noreferrer');
+          el.setAttribute('title', 'Open ' + key + ' (add the official profile URL in site settings)');
+          el.setAttribute('aria-label', key + ' — platform link; configure the official profile URL in site settings');
           el.style.display = 'grid';
         } else {
           el.style.display = 'none';
@@ -762,7 +673,7 @@
       '</div>';
     }
 
-    function errorBox(msg, section, retryId){
+    function errorBox(msg, retryId){
       setTimeout(function(){
         var r = document.getElementById(retryId);
         if (r) r.addEventListener('click', boot);
@@ -770,33 +681,62 @@
       return '<div class="state-box error" role="alert">' +
         '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>' +
         '<div class="err-body">' +
-          '<strong>Could not load ' + e(section) + '</strong>' +
+          '<strong>Could not load content</strong>' +
           '<p>' + e(msg) + '</p>' +
-          '<p>Check that <code>leadership.php</code> is deployed and your database is reachable.</p>' +
+          '<p>Check that <code>programs.php</code> is deployed, or add a static <code>data/programs.json</code> file.</p>' +
           '<button id="' + retryId + '"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retry</button>' +
         '</div>' +
       '</div>';
     }
 
-    /* ---------- Principles ---------- */
-    var principlesGrid = document.getElementById('principlesGrid');
-    var PRINCIPLE_ICONS = ['fa-bullseye', 'fa-clock', 'fa-book-open', 'fa-chart-line', 'fa-circle-check'];
+    /* ---------- Programs ---------- */
+    function renderPrograms(){
+      var grid = document.getElementById('programsGrid');
+      if (!grid) return;
 
-    function renderPrinciples(){
-      if (!principlesGrid) return;
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryPrograms'); return; }
 
-      if (LOAD_ERROR) {
-        principlesGrid.innerHTML = errorBox(LOAD_ERROR, 'principles', 'retryPrinciples');
+      var list = DATA.collections.programs || [];
+      if (!list.length) {
+        grid.innerHTML = emptyBox('fa-solid fa-layer-group', 'No programs yet', 'Published programs will appear here.');
         return;
       }
+
+      var LABELS = ['Coaching', 'Workshops', 'Leadership', 'Advisory', 'Program'];
+
+      grid.innerHTML = list.map(function(p, i){
+        var badge = String(i + 1).padStart(2, '0') + ' • ' + LABELS[i % LABELS.length];
+        return '<article class="program-card">' +
+          '<div class="program-thumb">' +
+            (p.img ? '<img src="' + e(p.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+            '<span class="program-badge">' + e(badge) + '</span>' +
+          '</div>' +
+          '<div class="program-body">' +
+            '<h3>' + e(p.title) + '</h3>' +
+            '<p>' + e(p.desc || '') + '</p>' +
+            '<a class="btn btn-blue" href="contact.html" style="align-self:flex-start;">Enquire About This Program <span class="btn-circle" aria-hidden="true">→</span></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    /* ---------- Principles ---------- */
+    function renderPrinciples(){
+      var grid = document.getElementById('principlesGrid');
+      if (!grid) return;
+
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryPrinciples'); return; }
+
       var list = DATA.collections.principles || [];
       if (!list.length) {
-        principlesGrid.innerHTML = emptyBox('fa-solid fa-list-ol', 'No principles yet', 'Published principles will appear here.', true);
+        grid.innerHTML = emptyBox('fa-solid fa-list-ol', 'No principles yet', 'Published principles will appear here.', true);
         return;
       }
 
-      principlesGrid.innerHTML = list.map(function(p, i){
-        var icon = PRINCIPLE_ICONS[i % PRINCIPLE_ICONS.length];
+      var ICONS = ['fa-bullseye', 'fa-clock', 'fa-book-open', 'fa-chart-line', 'fa-circle-check'];
+
+      grid.innerHTML = list.map(function(p, i){
+        var icon = ICONS[i % ICONS.length];
         return '<article class="principle-card">' +
           '<span>' + String(i + 1).padStart(2, '0') + '</span>' +
           '<div class="principle-icon" aria-hidden="true"><i class="fa-solid ' + icon + '"></i></div>' +
@@ -806,30 +746,28 @@
       }).join('');
     }
 
-    /* ---------- Values ---------- */
-    var valuesGrid = document.getElementById('valuesGrid');
-    var VALUE_ICONS = ['fa-shield-heart', 'fa-list-check', 'fa-fingerprint', 'fa-hands-holding-circle', 'fa-award'];
+    /* ---------- Audience ---------- */
+    function renderAudience(){
+      var grid = document.getElementById('audienceGrid');
+      if (!grid) return;
 
-    function renderValues(){
-      if (!valuesGrid) return;
+      if (LOAD_ERROR) { grid.innerHTML = errorBox(LOAD_ERROR, 'retryAudience'); return; }
 
-      if (LOAD_ERROR) {
-        valuesGrid.innerHTML = errorBox(LOAD_ERROR, 'values', 'retryValues');
-        return;
-      }
-      var list = DATA.collections.values || [];
+      var list = DATA.collections.audience || [];
       if (!list.length) {
-        valuesGrid.innerHTML = emptyBox('fa-solid fa-gem', 'No values yet', 'Published values will appear here.');
+        grid.innerHTML = emptyBox('fa-solid fa-users', 'No audience groups yet', 'Published audience groups will appear here.');
         return;
       }
 
-      valuesGrid.innerHTML = list.map(function(v, i){
-        var icon = VALUE_ICONS[i % VALUE_ICONS.length];
-        return '<article class="value-card">' +
-          '<span class="value-index" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
-          '<div class="value-icon" aria-hidden="true"><i class="fa-solid ' + icon + '"></i></div>' +
-          '<h3>' + e(v.title) + '</h3>' +
-          '<p>' + e(v.desc || '') + '</p>' +
+      var ICONS = ['fa-graduation-cap', 'fa-rocket', 'fa-user-tie', 'fa-users', 'fa-lightbulb'];
+
+      grid.innerHTML = list.map(function(a, i){
+        var icon = ICONS[i % ICONS.length];
+        return '<article class="audience-card">' +
+          '<div class="audience-icon" aria-hidden="true"><i class="fa-solid ' + icon + '"></i></div>' +
+          (a.label ? '<div class="audience-label">' + e(a.label) + '</div>' : '') +
+          '<h3>' + e(a.title) + '</h3>' +
+          '<p>' + e(a.desc || '') + '</p>' +
         '</article>';
       }).join('');
     }
@@ -837,6 +775,7 @@
     /* ---------- Reveal ---------- */
     function initReveal(){
       var els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function(entries){
           entries.forEach(function(entry){
@@ -854,16 +793,24 @@
 
     /* ---------- Boot ---------- */
     function renderAllLoading(){
-      if (principlesGrid) principlesGrid.innerHTML = loadingBox(true);
-      if (valuesGrid) valuesGrid.innerHTML = loadingBox(false);
+      var grids = [
+        { id: 'programsGrid', dark: false },
+        { id: 'principlesGrid', dark: true },
+        { id: 'audienceGrid', dark: false }
+      ];
+      grids.forEach(function(g){
+        var el = document.getElementById(g.id);
+        if (el) el.innerHTML = loadingBox(g.dark);
+      });
     }
 
     async function boot(){
       renderAllLoading();
       await loadData();
       fillDataAttrs();
+      renderPrograms();
       renderPrinciples();
-      renderValues();
+      renderAudience();
       initReveal();
     }
 
