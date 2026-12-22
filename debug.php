@@ -1,20 +1,20 @@
 <?php
+declare(strict_types=1);
 require_once __DIR__ . '/config.php';
-header('Content-Type: text/plain');
 
-echo "Loaded config: " . __DIR__ . "/config.php\n";
-echo "DB_HOST = " . DB_HOST . "\n";
-echo "DB_NAME = " . DB_NAME . "\n";
-echo "DB_USER = " . DB_USER . "\n";
-echo "DB_PASS = " . (DB_PASS === '' ? '(empty)' : '(set)' ) . "\n\n";
+/**
+ * GET contact.php  → { settings: {...} }
+ * (For filling data-sm and data-sm-social attributes)
+ */
 
-foreach (['127.0.0.1', 'localhost', '::1'] as $host) {
-    try {
-        $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', $host, DB_NAME, DB_CHARSET);
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        $v = $pdo->query('SELECT VERSION()')->fetchColumn();
-        echo "✔ $host → MySQL $v\n";
-    } catch (Throwable $e) {
-        echo "✘ $host → " . $e->getMessage() . "\n";
-    }
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+
+try {
+    $settings = settings_all();
+    json_out([
+        'settings' => $settings,
+    ]);
+} catch (Throwable $e) {
+    json_out(['error' => 'Server error', 'detail' => $e->getMessage()], 500);
 }

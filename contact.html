@@ -1,12 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Get in Touch | Success Mindset — Wycliff Makakala</title>
 
   <meta name="description" content="Get in touch with Wycliff Makakala and Success Mindset. Reach out via WhatsApp Channel, Gmail, Phone, or social media.">
-  <meta name="theme-color" content="#05070b">
+  <meta name="author" content="Wycliff Makakala">
+  <meta name="theme-color" content="#071b49" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <link rel="canonical" href="https://yourdomain.com/contact.html">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get in Touch | Success Mindset — Wycliff Makakala">
+  <meta property="og:description" content="Reach out via WhatsApp Channel, Gmail, Phone, or social media.">
+  <meta property="og:image" content="https://yourdomain.com/images/hero-speaker.jpg">
+  <meta property="og:url" content="https://yourdomain.com/contact.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get in Touch | Success Mindset — Wycliff Makakala">
+  <meta name="twitter:description" content="Reach out via WhatsApp Channel, Gmail, Phone, or social media.">
+  <meta name="twitter:image" content="https://yourdomain.com/images/hero-speaker.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,548 +30,363 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
-    :root {
-      --bg-dark: #05070b;
-      --bg-dark-2: #0b1018;
-      --bg-light: #f6f7f9;
-      --bg-white: #ffffff;
-      --bg-warm: #f1f4f9;
+  :root {
+    --ink: #102a43;
+    --ink-deep: #071827;
+    --blue: #176b87;
+    --blue-dark: #10536b;
+    --teal: #20a39e;
+    --gold: #f4b942;
+    --paper: #f7fafc;
+    --warm: #f2f5f7;
+    --bg-warm: #f2f5f7;
+    --bg-white: #ffffff;
+    --white: #ffffff;
+    --muted: #627487;
+    --line: #e3eaf0;
+    --shadow-sm: 0 8px 24px rgba(16, 42, 67, .07);
+    --shadow-lg: 0 22px 60px rgba(7, 24, 39, .15);
+    --radius: 18px;
+    --radius-lg: 28px;
+    --container: 1180px;
+  }
 
-      --ink: #0f172a;
-      --ink-soft: #475569;
-      --ink-muted: #64748b;
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); background: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  body.menu-open { overflow: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  input, textarea, select { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+  ::selection { color: var(--ink-deep); background: rgba(244, 185, 66, .45); }
+  .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-      --white: #ffffff;
-      --white-soft: rgba(255, 255, 255, 0.86);
-      --white-muted: rgba(255, 255, 255, 0.64);
+  /* Header — identical to index.html */
+  .site-header {
+    position: sticky; z-index: 1000; top: 0;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid rgba(227,234,240,.85);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 5px 24px rgba(7,24,39,.035);
+  }
+  .nav-wrap { min-height: 138px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; min-width: 0; }
+  .brand-logo { display: block; width: clamp(170px, 18vw, 205px); height: 128px; max-height: none; object-fit: contain; object-position: center; filter: none; opacity: 1; background: #071b49; border-radius: 7px; flex: 0 0 auto; }
+  .footer .brand-logo { width: 215px; height: 143px; filter: none; opacity: 1; background: #071b49; border-radius: 7px; }
+  .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.5vw, 23px); }
+  .nav-links > a { position: relative; padding: 10px 0; color: #42566a; font-size: 12px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
+  .nav-links > a:not(.nav-cta)::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 2px; content: ''; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+  .nav-links > a:hover, .nav-links > a.active { color: var(--blue); }
+  .nav-links > a:hover::after, .nav-links > a.active::after { transform: scaleX(1); }
+  .nav-links .nav-cta { padding: 11px 16px; color: var(--white); background: var(--blue); border-radius: 999px; transition: background .2s, transform .2s; }
+  .nav-links .nav-cta:hover { color: var(--white); background: var(--blue-dark); transform: translateY(-2px); }
+  .nav-cta span { margin-left: 5px; color: var(--gold); }
+  .menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); cursor: pointer; }
+  .menu-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--ink); border-radius: 3px; transition: transform .2s, opacity .2s; }
+  .menu-toggle.open span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:last-child { transform: translateY(-7px) rotate(-45deg); }
 
-      --blue: #1a66ff;
-      --blue-hover: #0f56e3;
-      --blue-bright: #3b82f6;
-      --blue-soft: #eaf1ff;
-      --gold: #f4b942;
+  .skip-link { position: fixed; z-index: 2000; top: 12px; left: 12px; padding: 10px 15px; color: #fff; background: var(--ink); border-radius: 9px; transform: translateY(-150%); transition: transform .2s; }
+  .skip-link:focus { transform: translateY(0); }
 
-      --line-dark: rgba(255, 255, 255, 0.14);
-      --line-light: rgba(15, 23, 42, 0.09);
+  /* Page hero */
+  .page-hero {
+    position: relative; isolation: isolate; color: var(--white);
+    padding: 90px 0 76px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(32,163,158,.32), transparent 42%),
+      linear-gradient(135deg, #05121f 0%, #071827 50%, #0a3b47 100%);
+    overflow: hidden;
+  }
+  .page-hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100px;
+    background: linear-gradient(180deg, rgba(5,18,31,0), rgba(32,163,158,.16));
+    pointer-events: none;
+  }
+  .page-hero-inner { position: relative; z-index: 2; max-width: 780px; }
+  .page-hero h1 { font-family: 'Manrope', sans-serif; font-size: clamp(38px, 5.4vw, 68px); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; margin: 18px 0 18px; }
+  .page-hero h1 span { color: #82d2ca; }
+  .page-hero p { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; color: rgba(255,255,255,.82); max-width: 620px; }
 
-      --radius-xl: 26px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
+  /* Shared */
+  .section { padding: 96px 0; }
+  .section-heading { max-width: 720px; margin-bottom: 44px; }
+  .section-heading.centered { margin-inline: auto; text-align: center; }
+  .section-heading.centered .eyebrow { justify-content: center; }
+  .section-heading::after { display: block; width: 54px; height: 3px; margin: 22px 0 0; content: ''; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 99px; }
+  .section-heading.centered::after { margin-inline: auto; }
+  .section-title { margin: 14px 0 13px; color: var(--ink); font: 800 clamp(30px, 4vw, 46px)/1.2 'Manrope', sans-serif; letter-spacing: -.045em; }
+  .section-title span { color: var(--blue); }
+  .light-title { color: var(--white); }
+  .light-title span { color: #82d2ca; }
 
-      --container: 1220px;
-      --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
-      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }
+  .eyebrow::before { width: 25px; height: 2px; content: ''; background: var(--gold); }
+  .eyebrow.light { color: #b7dce4; }
 
-      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.35);
-      --shadow-soft: 0 14px 36px rgba(5, 7, 11, 0.08);
-      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+  /* Buttons */
+  .btn { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 11px 19px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; white-space: nowrap; }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-blue { color: var(--white); background: var(--blue); box-shadow: 0 10px 24px rgba(23,107,135,.2); }
+  .btn-blue:hover { color: var(--white); background: var(--teal); box-shadow: 0 13px 28px rgba(32,163,158,.24); }
+  .btn-circle { width: 25px; height: 25px; display: inline-grid; place-items: center; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: 15px; transition: transform .2s ease; }
+  .btn:hover .btn-circle { transform: translate(2px, -2px); }
+  .btn-wa { color: var(--white); background: #25d366; box-shadow: 0 10px 24px rgba(37,211,102,.25); }
+  .btn-wa:hover { background: #1fb857; }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  /* Contact layout */
+  .contact-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: start; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+  .form-card {
+    padding: 38px; border-radius: var(--radius-lg);
+    background: var(--white); border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .form-card h2 { font-family: 'Manrope', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .form-card > p { font-size: 14.5px; color: var(--muted); margin-bottom: 26px; }
 
-    body {
-      font-family: var(--font-body);
-      background: var(--bg-light);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 13px 15px; border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper); color: var(--ink);
+    font-family: inherit; font-size: 14px;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none; background: #fff; border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(23,107,135,0.14);
+  }
+  .form-group input:disabled,
+  .form-group select:disabled,
+  .form-group textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-group textarea { min-height: 125px; resize: vertical; }
 
-    body.menu-open { overflow: hidden; }
+  .form-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .form-note { margin-top: 14px; font-size: 12px; color: var(--muted); }
 
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; border: 0; background: none; }
+  .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+  .submit-btn .spinner {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-    .container {
-      width: min(var(--container), calc(100% - 48px));
-      margin-inline: auto;
-    }
+  .form-alert {
+    display: none; align-items: flex-start; gap: 12px;
+    padding: 14px 16px; border-radius: 12px; margin-bottom: 18px;
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .form-alert.show { display: flex; }
+  .form-alert i { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+  .form-alert.success {
+    background: rgba(32,163,158,0.12);
+    border: 1px solid rgba(32,163,158,0.35);
+    color: #0f7c76;
+  }
+  .form-alert.error {
+    background: rgba(239,68,68,.08);
+    border: 1px solid rgba(239,68,68,.35);
+    color: #991b1b;
+  }
+  .form-alert strong { display: block; font-weight: 700; margin-bottom: 2px; }
+  .form-alert p { font-size: 12.5px; margin: 0; }
 
-    /* UI */
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px;
-    }
-    .eyebrow::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--blue); display: inline-block; flex-shrink: 0;
-    }
-    .eyebrow.light { color: var(--white-soft); }
-    .eyebrow.light::before { background: #79b0ff; }
+  /* Direct stack */
+  .direct-stack { display: grid; gap: 18px; }
+  .direct-card {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 24px; border-radius: var(--radius);
+    background: var(--white); border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .direct-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(32,163,158,.35); }
+  .direct-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(32,163,158,.14); color: var(--teal);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 19px; flex-shrink: 0;
+  }
+  .direct-card strong {
+    display: block; font-family: 'Manrope', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 3px;
+  }
+  .direct-card span {
+    display: block; font-size: 13.5px; color: var(--muted); word-break: break-word;
+  }
+  .direct-card small {
+    display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted);
+  }
 
-    .section { padding: 96px 0; }
+  /* Social section */
+  .social-section {
+    background: linear-gradient(120deg, #071827 0%, #0a3b47 52%, #176b87 100%);
+    color: var(--white); padding: 86px 0;
+  }
+  .social-head { max-width: 720px; margin-bottom: 38px; }
+  .social-head h2 { font-family: 'Manrope', sans-serif; font-size: clamp(28px, 3.8vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; margin-bottom: 10px; }
+  .social-head p { font-size: 15.5px; color: rgba(255,255,255,.85); }
 
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.8vw, 46px);
-      font-weight: 700; line-height: 1.08; letter-spacing: -0.035em;
-      color: var(--ink);
-    }
-    .section-title span { color: var(--blue); }
-    .light-title { color: var(--white); }
-    .light-title span { color: #7db1ff; }
+  .social-hub { display: flex; flex-wrap: wrap; gap: 12px; }
+  .social-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 18px; border-radius: 999px;
+    background: rgba(5,18,31,.36);
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--white); font-size: 13.5px; font-weight: 600;
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .social-pill:hover { transform: translateY(-2px); background: var(--white); color: var(--ink); }
+  .social-pill i { font-size: 15px; }
 
-    .lead { font-size: 16.5px; line-height: 1.68; color: var(--ink-soft); }
+  /* FAQ */
+  .faq-mini { background: var(--white); padding: 84px 0; }
+  .faq-mini-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: 16px; background: var(--paper);
+    overflow: hidden; transition: border-color .2s ease, background .2s ease;
+  }
+  .faq-item.open {
+    background: var(--white);
+    border-color: rgba(32,163,158,.45);
+    box-shadow: 0 8px 24px rgba(32,163,158,.08);
+  }
+  .faq-question {
+    width: 100%; padding: 18px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    text-align: left; font-family: 'Manrope', sans-serif;
+    font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer;
+  }
+  .faq-question b {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(16,42,67,.07);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 500; flex-shrink: 0;
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .faq-item.open .faq-question b { transform: rotate(45deg); background: var(--teal); color: #fff; }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .faq-answer p { padding: 0 20px 18px; font-size: 13.5px; color: var(--muted); line-height: 1.68; }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 48px; padding: 8px 10px 8px 20px; border-radius: var(--radius-pill);
-      font-size: 14px; font-weight: 600; transition: var(--transition); white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-circle {
-      width: 28px; height: 28px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12px; flex-shrink: 0; transition: transform 0.2s ease;
-    }
-    .btn:hover .btn-circle { transform: translate(2px, -2px); }
+  /* Footer — identical to index.html */
+  .footer { color: rgba(255,255,255,.72); background: #071827; }
+  .footer-main { display: grid; grid-template-columns: 1.55fr .7fr .8fr 1.15fr; gap: 45px; padding-top: 72px; padding-bottom: 58px; align-items: start; }
+  .footer-brand > p { max-width: 330px; margin: 20px 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.85; }
+  .footer-social-heading { margin: 23px 0 11px; color: rgba(255,255,255,.88); font: 700 11px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .footer-socials { display: flex; flex-wrap: wrap; gap: 9px; }
+  .footer-socials a { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; color: rgba(255,255,255,.8); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.09); border-radius: 50%; font-size: 15px; transition: color .2s, background .2s, transform .2s; }
+  .footer-socials a:hover { color: var(--ink); background: var(--gold); transform: translateY(-3px); }
+  .footer-socials a:focus-visible { outline-color: var(--gold); }
+  .footer-social-note { margin: 10px 0 0; color: rgba(255,255,255,.42); font-size: 10px; line-height: 1.6; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+  .footer-main h4 { margin: 5px 0 12px; color: var(--white); font: 700 14px 'Manrope', sans-serif; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) a { color: rgba(255,255,255,.62); font-size: 12px; transition: color .2s, transform .2s; }
+  .footer-main > div:not(.footer-brand):not(.footer-callout) a:hover { color: var(--gold); transform: translateX(3px); }
+  .footer-callout { align-self: start; padding: 23px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); box-shadow: inset 0 1px rgba(255,255,255,.04); }
+  .footer-callout > span { display: block; margin-bottom: 10px; color: var(--gold); font-size: 9px; font-weight: 900; letter-spacing: .16em; }
+  .footer-callout > strong { display: block; color: var(--white); font: 700 18px/1.45 'Manrope', sans-serif; }
+  .footer-callout-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 19px; color: #75d0c9; font-size: 12px; font-weight: 800; }
+  .footer-callout-link:hover { color: #82d2ca; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; padding-bottom: 19px; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.45); font-size: 10px; align-items: center; }
 
-    .btn-white { background: var(--white); color: var(--ink); }
-    .btn-white .btn-circle { background: var(--blue); color: var(--white); }
-    .btn-white:hover { background: #eef4ff; }
+  .scroll-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: var(--blue); border-radius: 50%; box-shadow: 0 8px 20px rgba(23,107,135,.35); z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s, background .2s; }
+  .scroll-top.show { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { background: var(--teal); transform: translateY(-3px); }
 
-    .btn-blue {
-      background: var(--blue); color: var(--white);
-      box-shadow: 0 8px 22px rgba(26, 102, 255, 0.35);
-    }
-    .btn-blue .btn-circle { background: var(--white); color: var(--blue); }
-    .btn-blue:hover {
-      background: var(--blue-hover);
-      box-shadow: 0 12px 28px rgba(26, 102, 255, 0.45);
-    }
+  /* Loading skeleton for social hub */
+  .social-skeleton {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 18px; border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.65);
+    font-size: 13.5px; font-weight: 600;
+  }
+  .social-skeleton .spinner {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+    animation: spin 0.7s linear infinite;
+  }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Header */
-    .site-header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      padding: 16px 0;
-      transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
-    }
-    .site-header.scrolled {
-      background: rgba(5, 7, 11, 0.92);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: var(--white); flex-shrink: 0;
-    }
-    .brand-symbol {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.26);
-      display: inline-flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .brand-symbol img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-copy { display: flex; flex-direction: column; line-height: 1.06; }
-    .brand-copy strong { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.02em; }
-    .brand-copy em { font-style: normal; color: #79b0ff; }
-    .brand-copy small {
-      margin-top: 2px; font-size: 8.5px; letter-spacing: 0.16em;
-      color: rgba(255, 255, 255, 0.72); font-weight: 600;
-    }
-
-    .nav-links { display: flex; align-items: center; gap: 16px; }
-    .nav-links > a:not(.nav-cta) {
-      font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.86);
-      transition: color 0.2s ease; white-space: nowrap;
-    }
-    .nav-links > a:not(.nav-cta):hover,
-    .nav-links > a:not(.nav-cta).active { color: var(--white); }
-    .nav-links > a.active { position: relative; }
-    .nav-links > a.active:not(.nav-cta)::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -6px;
-      height: 2px; border-radius: 2px; background: var(--blue-bright);
-    }
-    .nav-cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 7px 6px 15px; border-radius: var(--radius-pill);
-      background: var(--blue); color: var(--white);
-      font-size: 12.5px; font-weight: 600;
-      box-shadow: 0 8px 22px rgba(26, 102, 255, 0.38);
-      transition: var(--transition); white-space: nowrap;
-    }
-    .nav-cta span {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: var(--white); color: var(--ink);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700;
-    }
-    .nav-cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
-
-    .menu-toggle {
-      display: none; width: 42px; height: 42px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-    }
-    .menu-toggle span {
-      width: 18px; height: 2px; background: var(--white);
-      border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .menu-toggle.open span:nth-child(2) { opacity: 0; }
-    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Page hero */
-    .page-hero {
-      position: relative; padding: 168px 0 84px; color: var(--white);
-      background:
-        radial-gradient(circle at 85% 20%, rgba(26, 102, 255, 0.34), transparent 42%),
-        linear-gradient(135deg, #05070b 0%, #091530 55%, #0d3199 100%);
-      overflow: hidden;
-    }
-    .page-hero::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 120px;
-      background: linear-gradient(180deg, rgba(5,7,11,0), rgba(26,102,255,0.16));
-      pointer-events: none;
-    }
-    .page-hero-inner { position: relative; z-index: 2; max-width: 780px; }
-    .page-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(38px, 5.4vw, 68px);
-      font-weight: 700; line-height: 1.04; letter-spacing: -0.04em;
-      margin-bottom: 18px;
-    }
-    .page-hero h1 span { color: #79b0ff; }
-    .page-hero p {
-      font-size: 16.5px; line-height: 1.7;
-      color: rgba(255, 255, 255, 0.86); max-width: 620px;
-    }
-
-    /* Contact layout */
-    .contact-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: start; }
-
-    .form-card {
-      padding: 38px; border-radius: var(--radius-xl);
-      background: var(--white); border: 1px solid var(--line-light);
-      box-shadow: var(--shadow-soft);
-    }
-    .form-card h2 {
-      font-family: var(--font-display); font-size: 26px; font-weight: 700;
-      letter-spacing: -0.025em; margin-bottom: 8px;
-    }
-    .form-card > p { font-size: 14.5px; color: var(--ink-muted); margin-bottom: 26px; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 7px; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-group label {
-      font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%; padding: 13px 15px; border-radius: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: var(--bg-light); color: var(--ink);
-      font-family: var(--font-body); font-size: 14px;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none; background: #fff; border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(26, 102, 255, 0.14);
-    }
-    .form-group input:disabled,
-    .form-group select:disabled,
-    .form-group textarea:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .form-group textarea { min-height: 125px; resize: vertical; }
-
-    .form-actions {
-      margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    }
-    .form-note { margin-top: 14px; font-size: 12px; color: var(--ink-muted); }
-
-    .submit-btn { transition: var(--transition); }
-    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-    .submit-btn .spinner {
-      width: 14px; height: 14px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,.35);
-      border-top-color: #fff;
-      animation: spin 0.7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .form-alert {
-      display: none; align-items: flex-start; gap: 12px;
-      padding: 14px 16px; border-radius: 12px; margin-bottom: 18px;
-      font-size: 13.5px; line-height: 1.55;
-    }
-    .form-alert.show { display: flex; }
-    .form-alert i { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
-    .form-alert.success {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #047857;
-    }
-    .form-alert.error {
-      background: #fff5f5;
-      border: 1px solid #fed7d7;
-      color: #991b1b;
-    }
-    .form-alert strong { display: block; font-weight: 700; margin-bottom: 2px; }
-    .form-alert p { font-size: 12.5px; margin: 0; }
-
-    /* Direct stack */
-    .direct-stack { display: grid; gap: 18px; }
-    .direct-card {
-      display: flex; align-items: flex-start; gap: 16px;
-      padding: 24px; border-radius: var(--radius-lg);
-      background: var(--white); border: 1px solid var(--line-light);
-      box-shadow: 0 8px 24px rgba(5, 7, 11, 0.04);
-      transition: var(--transition);
-    }
-    .direct-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-    .direct-icon {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: var(--blue-soft); color: var(--blue);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 19px; flex-shrink: 0;
-    }
-    .direct-card strong {
-      display: block; font-family: var(--font-display);
-      font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 3px;
-    }
-    .direct-card span {
-      display: block; font-size: 13.5px; color: var(--ink-soft); word-break: break-word;
-    }
-    .direct-card small {
-      display: block; margin-top: 5px; font-size: 11.5px; color: var(--ink-muted);
-    }
-
-    /* Social section */
-    .social-section {
-      background: linear-gradient(120deg, #071226 0%, #0d3199 52%, #1a66ff 100%);
-      color: var(--white); padding: 86px 0;
-    }
-    .social-head { max-width: 720px; margin-bottom: 38px; }
-    .social-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.8vw, 44px);
-      font-weight: 700; line-height: 1.1; letter-spacing: -0.035em;
-      margin-bottom: 10px;
-    }
-    .social-head p { font-size: 15.5px; color: rgba(255, 255, 255, 0.85); }
-
-    .social-hub { display: flex; flex-wrap: wrap; gap: 12px; }
-    .social-pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 11px 18px; border-radius: var(--radius-pill);
-      background: rgba(5, 7, 11, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--white); font-size: 13.5px; font-weight: 600;
-      transition: var(--transition);
-    }
-    .social-pill:hover {
-      transform: translateY(-2px);
-      background: var(--white); color: var(--ink);
-    }
-    .social-pill i { font-size: 15px; }
-
-    /* FAQ */
-    .faq-mini { background: var(--bg-white); padding: 84px 0; }
-    .faq-mini-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
-    .faq-list { display: grid; gap: 12px; }
-    .faq-item {
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      border-radius: 16px; background: var(--bg-light);
-      overflow: hidden; transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .faq-item.open {
-      background: var(--white);
-      border-color: rgba(26, 102, 255, 0.45);
-      box-shadow: 0 8px 24px rgba(26, 102, 255, 0.08);
-    }
-    .faq-question {
-      width: 100%; padding: 18px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      text-align: left; font-family: var(--font-display);
-      font-size: 15px; font-weight: 700; color: var(--ink);
-    }
-    .faq-question b {
-      width: 26px; height: 26px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.07);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 15px; font-weight: 500; flex-shrink: 0;
-      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
-    }
-    .faq-item.open .faq-question b {
-      transform: rotate(45deg); background: var(--blue); color: var(--white);
-    }
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-    .faq-answer p {
-      padding: 0 20px 18px; font-size: 13.5px;
-      color: var(--ink-soft); line-height: 1.68;
-    }
-
-    /* Footer */
-    .footer { background: var(--bg-dark); color: var(--white); padding: 70px 0 28px; }
-    .footer-main {
-      display: grid; grid-template-columns: 1.5fr 0.8fr 0.9fr 1.1fr;
-      gap: 40px; padding-bottom: 48px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .footer-brand p {
-      margin-top: 16px; max-width: 280px; font-size: 14px;
-      color: rgba(255, 255, 255, 0.65); line-height: 1.65;
-    }
-    .footer h4 {
-      font-family: var(--font-display); font-size: 13px; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.55); margin-bottom: 16px;
-    }
-    .footer-main > div:not(.footer-brand):not(.footer-callout) a {
-      display: block; font-size: 14px; color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 10px; transition: color 0.2s ease;
-    }
-    .footer-main > div a:hover { color: #79b0ff; }
-
-    .footer-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .footer-socials a {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: inline-flex !important; align-items: center; justify-content: center;
-      margin: 0 !important; font-size: 15px !important;
-      color: var(--white) !important;
-      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-    }
-    .footer-socials a:hover {
-      background: var(--blue) !important; border-color: var(--blue);
-      transform: translateY(-2px);
-    }
-    .footer-callout {
-      padding: 22px; border-radius: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .footer-callout span {
-      display: block; font-size: 10px; font-weight: 700;
-      letter-spacing: 0.18em; color: #79b0ff; margin-bottom: 10px;
-    }
-    .footer-callout strong {
-      font-family: var(--font-display); font-size: 20px; font-weight: 700;
-      line-height: 1.25; letter-spacing: -0.02em;
-    }
-    .footer-bottom {
-      padding-top: 24px; display: flex; align-items: center;
-      justify-content: space-between; gap: 16px; font-size: 12px;
-      color: rgba(255, 255, 255, 0.56);
-    }
-    .footer-bottom a:hover { color: var(--white); }
-
-    .back-to-top {
-      position: fixed; right: 22px; bottom: 22px; z-index: 900;
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--blue); color: var(--white); font-size: 16px;
-      box-shadow: 0 10px 24px rgba(26, 102, 255, 0.4);
-      opacity: 0; visibility: hidden; transform: translateY(10px);
-      transition: var(--transition);
-    }
-    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
-
-    /* Loading skeleton for social hub */
-    .social-skeleton {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 11px 18px; border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-    .social-skeleton .spinner {
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,.3);
-      border-top-color: #fff;
-      animation: spin 0.7s linear infinite;
-    }
-
-    /* Responsive */
-    @media (max-width: 1160px) {
-      .nav-links { gap: 13px; }
-      .nav-links > a:not(.nav-cta) { font-size: 12px; }
-    }
-    @media (max-width: 900px) {
-      .section { padding: 72px 0; }
-      .menu-toggle { display: inline-flex; }
-      .nav-links {
-        position: fixed; top: 72px; left: 16px; right: 16px;
-        flex-direction: column; align-items: stretch; gap: 4px;
-        padding: 18px; border-radius: 20px;
-        background: rgba(8, 12, 20, 0.97);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: var(--shadow-card);
-        opacity: 0; visibility: hidden; transform: translateY(-10px);
-        transition: all 0.25s ease;
-      }
-      .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0); }
-      .nav-links > a:not(.nav-cta) {
-        padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 14px;
-      }
-      .nav-links > a.active:not(.nav-cta)::after { display: none; }
-      .nav-cta { margin-top: 10px; justify-content: center; }
-      .contact-layout, .faq-mini-grid { grid-template-columns: 1fr; gap: 32px; }
-      .footer-main { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 620px) {
-      .container { width: min(var(--container), calc(100% - 32px)); }
-      .page-hero { padding: 126px 0 64px; }
-      .form-card { padding: 24px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .footer-main { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-      .submit-btn .spinner,
-      .social-skeleton .spinner { animation: none; }
-    }
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .nav-wrap { min-height: 132px; }
+    .menu-toggle { display: block; position: relative; z-index: 1002; }
+    .nav-links { position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0; width: min(360px, 88vw); display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 105px 28px 35px; overflow-y: auto; background: var(--white); box-shadow: -20px 0 50px rgba(7,24,39,.15); transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility .28s; }
+    .nav-links.open { transform: translateX(0); visibility: visible; }
+    .nav-links > a { padding: 12px 4px; font-size: 14px; }
+    .nav-links > a:not(.nav-cta)::after { display: none; }
+    .nav-links .nav-cta { margin-top: 12px; text-align: center; }
+    body.menu-open::after { position: fixed; z-index: 999; inset: 0; content: ''; background: rgba(5,18,31,.48); }
+    .contact-layout, .faq-mini-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-main { grid-template-columns: 1.3fr .7fr .8fr; }
+    .footer-callout { grid-column: 1 / -1; max-width: 480px; }
+  }
+  @media (max-width: 900px) {
+    .section { padding: 72px 0; }
+    .footer-main { grid-template-columns: 1fr 1fr; gap: 35px 25px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-callout { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .container { width: min(100% - 36px, var(--container)); }
+    .page-hero { padding: 72px 0 62px; }
+  }
+  @media (max-width: 520px) {
+    .container { width: calc(100% - 32px); }
+    .nav-wrap { min-height: 105px; gap: 12px; }
+    .brand-logo { width: min(145px, 42vw); height: 97px; }
+    .footer .brand-logo { width: min(190px, 65vw); height: 127px; }
+    .page-hero { padding: 62px 0 52px; }
+    .page-hero h1 { font-size: clamp(34px, 10vw, 48px); }
+    .section { padding: 62px 0; }
+    .form-card { padding: 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr; padding-top: 55px; padding-bottom: 42px; }
+    .footer-brand, .footer-callout { grid-column: 1 / -1; }
+    .footer-callout { width: 100%; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .submit-btn .spinner, .social-skeleton .spinner { animation: none; }
+  }
   </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="Success Mindset home">
-        <span class="brand-symbol" aria-hidden="true">
-          <img src="images/logo.png" alt="Success Mindset Logo"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
-            <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
-            <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-copy">
-          <strong>SUCCESS <em>MINDSET</em></strong>
-          <small>WYCLIFF MAKAKALA</small>
-        </span>
+        <img class="brand-logo" data-sm-logo src="images/logo.png" alt="" aria-hidden="true">
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
 
@@ -569,27 +400,22 @@
         <a href="leadership.html">Leadership</a>
         <a href="stories.html">Success Stories</a>
         <a href="events.html">Events</a>
-        <a class="nav-cta" href="contact.html" aria-current="page">Get in Touch <span>↗</span></a>
+        <a class="nav-cta" href="contact.html" aria-current="page">Get in Touch <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <section class="page-hero">
       <div class="container page-hero-inner">
         <div class="eyebrow light">GET IN TOUCH</div>
-        <h1>
-          Let's connect and <span>build lasting progress.</span>
-        </h1>
-        <p>
-          Whether you are a youth, entrepreneur, or leader—or want to partner on a workshop,
-          coaching, or speaking engagement—reach out directly below.
-        </p>
+        <h1>Let's connect and <span>build lasting progress.</span></h1>
+        <p>Whether you are a youth, entrepreneur, or leader—or want to partner on a workshop, coaching, or speaking engagement—reach out directly below.</p>
       </div>
     </section>
 
-    <section class="section" style="background: var(--bg-light);">
+    <section class="section" style="background: var(--warm);">
       <div class="container contact-layout reveal">
 
         <div class="form-card">
@@ -597,14 +423,14 @@
           <p>Fill in the details below and we'll respond within 24–48 hours on business days.</p>
 
           <div class="form-alert success" id="formSuccess" role="status" aria-live="polite">
-            <i class="fa-solid fa-circle-check"></i>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
             <div>
               <strong>Message sent</strong>
               <p id="formSuccessText">Thank you — we'll get back to you soon.</p>
             </div>
           </div>
           <div class="form-alert error" id="formError" role="alert">
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
             <div>
               <strong>Could not send message</strong>
               <p id="formErrorText">Something went wrong. Please try again.</p>
@@ -654,11 +480,11 @@
             <div class="form-actions">
               <button type="submit" class="btn btn-blue submit-btn" id="submitBtn">
                 <span id="submitLabel">Send message</span>
-                <span class="btn-circle" id="submitCircle"><i class="fa-solid fa-paper-plane"></i></span>
+                <span class="btn-circle" id="submitCircle" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
               </button>
 
-              <a class="btn" style="background: #25D366; color: #fff; padding: 12px 20px;" id="whatsappSend" data-sm-social="whatsapp" target="_blank" rel="noopener">
-                <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel
+              <a class="btn btn-wa" id="whatsappSend" data-sm-social="whatsapp" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Join WhatsApp Channel
               </a>
             </div>
 
@@ -671,7 +497,7 @@
         <!-- Direct contact stack -->
         <div class="direct-stack">
           <a class="direct-card" data-sm-social="email">
-            <span class="direct-icon"><i class="fa-solid fa-envelope"></i></span>
+            <span class="direct-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
             <div>
               <strong>Gmail / Email</strong>
               <span data-sm="email">Loading…</span>
@@ -680,7 +506,7 @@
           </a>
 
           <a class="direct-card" data-sm-social="whatsapp" target="_blank" rel="noopener">
-            <span class="direct-icon"><i class="fa-brands fa-whatsapp"></i></span>
+            <span class="direct-icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
             <div>
               <strong>WhatsApp Channel</strong>
               <span data-sm="whatsappLabel">Follow the Wycliff Makakala channel</span>
@@ -689,7 +515,7 @@
           </a>
 
           <a class="direct-card" data-sm-social="youtube" target="_blank" rel="noopener">
-            <span class="direct-icon"><i class="fa-brands fa-youtube"></i></span>
+            <span class="direct-icon" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
             <div>
               <strong>YouTube Channel</strong>
               <span data-sm="youtubeLabel">@wycliffmakakala5954</span>
@@ -698,7 +524,7 @@
           </a>
 
           <a class="direct-card" data-sm-social="phone">
-            <span class="direct-icon"><i class="fa-solid fa-phone"></i></span>
+            <span class="direct-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
             <div>
               <strong>Phone / Call</strong>
               <span data-sm="phone">Loading…</span>
@@ -731,7 +557,7 @@
         <div>
           <div class="eyebrow">QUICK ANSWERS</div>
           <h2 class="section-title">Before you send <span>a message.</span></h2>
-          <p class="lead" style="margin-top:10px;">
+          <p style="margin-top:10px;color:var(--muted);font-size:15px;line-height:1.8;">
             Common questions about reaching out and working with Success Mindset.
           </p>
         </div>
@@ -740,7 +566,7 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span>How soon should I expect a response?</span>
-              <b>+</b>
+              <b aria-hidden="true">+</b>
             </button>
             <div class="faq-answer">
               <p>We aim to respond within 24–48 hours on business days via Gmail or WhatsApp Channel updates.</p>
@@ -750,7 +576,7 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span>Can I invite Wycliff Makakala for a workshop or speaking event?</span>
-              <b>+</b>
+              <b aria-hidden="true">+</b>
             </button>
             <div class="faq-answer">
               <p>Yes. Select "Speaking / Event Partnership" in the form or email us with your date, location, and audience details.</p>
@@ -760,10 +586,10 @@
           <article class="faq-item">
             <button class="faq-question" aria-expanded="false">
               <span>Do you work with organisations and teams?</span>
-              <b>+</b>
+              <b aria-hidden="true">+</b>
             </button>
             <div class="faq-answer">
-              <p>Yes. We offer Leadership & Team Alignment and Sustainable Growth Advisory sessions for teams and organisations.</p>
+              <p>Yes. We offer Leadership &amp; Team Alignment and Sustainable Growth Advisory sessions for teams and organisations.</p>
             </div>
           </article>
         </div>
@@ -775,34 +601,25 @@
   <footer class="footer">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <span class="brand-symbol" aria-hidden="true">
-            <img src="images/logo.png" alt="Success Mindset Logo"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <svg viewBox="0 0 64 64" style="display:none; width:22px; height:22px;">
-              <path d="M32 5C17 5 7 16 7 31c0 11 6 19 15 23v5h20v-5c9-5 15-13 15-24C57 16 47 5 32 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
-              <path d="M14 40c11-1 20-8 30-22M33 18h13v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="brand-copy">
-            <strong>SUCCESS <em>MINDSET</em></strong>
-            <small>WYCLIFF MAKAKALA</small>
-          </span>
+        <a class="brand" href="index.html" aria-label="Success Mindset home">
+          <img class="brand-logo" data-sm-logo src="images/logo.png" alt="" aria-hidden="true">
         </a>
-        <p data-sm="tagline">Empowering youths, entrepreneurs, and leaders to think better, lead stronger, and grow sustainably.</p>
+        <p data-sm="tagline">Empowering youths, entrepreneurs and leaders to think better, lead stronger and grow sustainably.</p>
 
+        <h4 class="footer-social-heading">Follow Success Mindset</h4>
         <div class="footer-socials" aria-label="Social media links">
-          <a data-sm-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp Channel" title="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
-          <a data-sm-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a data-sm-social="x" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-          <a data-sm-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-          <a data-sm-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a data-sm-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a data-sm-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a data-sm-social="threads" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
-          <a data-sm-social="email" aria-label="Gmail" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
-          <a data-sm-social="phone" aria-label="Phone" title="Phone"><i class="fa-solid fa-phone"></i></a>
+          <a data-sm-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          <a data-sm-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a data-sm-social="x" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a data-sm-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+          <a data-sm-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a data-sm-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          <a data-sm-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a data-sm-social="threads" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+          <a data-sm-social="email" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+          <a data-sm-social="phone" aria-label="Phone" title="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
         </div>
+        <p class="footer-social-note">Connect with Success Mindset across our social platforms.</p>
       </div>
 
       <div>
@@ -812,149 +629,160 @@
         <a href="books.html">Books</a>
         <a href="resources.html">Resources</a>
         <a href="blog.html">Blog</a>
-        <a href="leadership.html">Leadership</a>
-        <a href="stories.html">Success Stories</a>
-        <a href="events.html">Events</a>
       </div>
 
       <div>
-        <h4>Connect</h4>
-        <a href="contact.html">Get in Touch</a>
-        <a href="faq.html">FAQs</a>
-        <a data-sm-social="whatsapp" target="_blank" rel="noopener">WhatsApp Channel</a>
-        <a data-sm-social="email">Email</a>
-        <a data-sm-social="youtube" target="_blank" rel="noopener">YouTube Channel</a>
+        <h4>Engage</h4>
+        <a href="leadership.html">Leadership</a>
+        <a href="stories.html">Success Stories</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
       </div>
 
       <div class="footer-callout">
-        <span>THE SUCCESS MINDSET</span>
-        <strong>
-          Think better.<br>
-          Lead stronger.<br>
-          Grow sustainably.
-        </strong>
+        <span>READY TO GROW?</span>
+        <strong>Let's build your success mindset together.</strong>
+        <a class="footer-callout-link" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>&copy; <span id="year"></span> Success Mindset | Wycliff Makakala. All rights reserved.</span>
-      <a href="#top">Back to top ↑</a>
+      <span>&copy; <span id="year"></span> Success Mindset. All rights reserved.</span>
+      <span>Founded by Wycliff Makakala</span>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <a href="#top" class="scroll-top" id="scrollTop" aria-label="Back to top"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></a>
 
   <script>
+  (function(){
     'use strict';
 
-    /* =========================================================
-       STATE
-    ========================================================= */
     var SETTINGS = {};
     var LOAD_ERROR = null;
+    var CACHE_KEY = 'sm_contact_v1';
+    var CACHE_TTL_MS = 60 * 1000;
 
-    /* =========================================================
-       HEADER / MENU / BACK-TO-TOP / YEAR
-    ========================================================= */
-    const header = document.querySelector('.site-header');
-    const backToTop = document.getElementById('backToTop');
+    document.documentElement.classList.remove('no-js');
 
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 40);
-      backToTop.classList.toggle('show', window.scrollY > 460);
-    });
-
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    function closeMenu() {
-      navLinks.classList.remove('open');
-      menuToggle.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
+    /* ---------- Header / Menu ---------- */
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', function(){
+        var open = navLinks.classList.toggle('open');
+        menuToggle.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', open);
+        document.body.classList.toggle('menu-open', open);
+      });
+      navLinks.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          navLinks.classList.remove('open');
+          menuToggle.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+        });
+      });
     }
 
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.classList.toggle('open', open);
-      menuToggle.setAttribute('aria-expanded', String(open));
-      document.body.classList.toggle('menu-open', open);
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    var st = document.getElementById('scrollTop');
+    if (st) {
+      window.addEventListener('scroll', function(){
+        st.classList.toggle('show', window.scrollY > 600);
+      }, { passive: true });
+    }
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
+      }
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    /* =========================================================
-       HELPERS
-    ========================================================= */
+    /* ---------- Helpers ---------- */
     function esc(str){
       return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
       });
     }
 
-    /* =========================================================
-       DATA LOADER
-    ========================================================= */
+    /* ---------- Data ---------- */
     async function loadSettings(){
       LOAD_ERROR = null;
       try {
-        const res = await fetch('contact.php', { credentials: 'omit' });
+        var cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) {
+          var parsed = JSON.parse(cached);
+          if (parsed && parsed.t && (Date.now() - parsed.t) < CACHE_TTL_MS && parsed.d) {
+            SETTINGS = parsed.d.settings || {};
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        var res = await fetch('contact.php', { credentials: 'omit', cache: 'no-store' });
         if (!res.ok) throw new Error('contact.php returned HTTP ' + res.status);
-        const payload = await res.json();
+        var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
         SETTINGS = payload.settings || {};
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: payload })); } catch (_) {}
       } catch (err) {
-        console.error('[contact] Failed to load settings:', err);
-        LOAD_ERROR = err.message || 'Could not load contact settings.';
+        console.error('[contact] Failed:', err);
+        LOAD_ERROR = err.message || 'Could not load settings.';
         SETTINGS = {};
       }
     }
 
-    /* =========================================================
-       FILL DATA ATTRIBUTES
-    ========================================================= */
+    /* ---------- Fill attrs ---------- */
     function fillDataAttrs(){
-      document.querySelectorAll('[data-sm]').forEach(el => {
-        const key = el.getAttribute('data-sm');
-        const val = SETTINGS[key];
-        if (val != null && val !== '') {
-          el.textContent = val;
-        }
+      document.querySelectorAll('[data-sm]').forEach(function(el){
+        var key = el.getAttribute('data-sm');
+        var val = SETTINGS[key];
+        if (val != null && val !== '') el.textContent = val;
       });
 
-      document.querySelectorAll('[data-sm-social]').forEach(el => {
-        const key = el.getAttribute('data-sm-social');
-        const val = SETTINGS[key];
-        if (!val) {
-          el.style.display = 'none';
-          return;
-        }
-        if (key === 'email') {
-          el.setAttribute('href', 'mailto:' + val);
-        } else if (key === 'phone') {
-          el.setAttribute('href', 'tel:' + val.replace(/\s+/g, ''));
+      document.querySelectorAll('[data-sm-logo]').forEach(function(el){
+        if (SETTINGS.logo) el.src = SETTINGS.logo;
+      });
+
+      var socialFallbacks = {
+        whatsapp: 'https://www.whatsapp.com/',
+        facebook: 'https://www.facebook.com/',
+        x: 'https://x.com/',
+        tiktok: 'https://www.tiktok.com/',
+        instagram: 'https://www.instagram.com/',
+        youtube: 'https://www.youtube.com/',
+        linkedin: 'https://www.linkedin.com/',
+        threads: 'https://www.threads.net/'
+      };
+      document.querySelectorAll('[data-sm-social]').forEach(function(el){
+        var key = el.getAttribute('data-sm-social');
+        var val = SETTINGS[key];
+        if (val) {
+          if (key === 'email') el.setAttribute('href', 'mailto:' + val);
+          else if (key === 'phone') el.setAttribute('href', 'tel:' + val.replace(/\s+/g, ''));
+          else el.setAttribute('href', val);
+          el.style.display = 'grid';
+          el.removeAttribute('aria-disabled');
+        } else if (socialFallbacks[key]) {
+          el.setAttribute('href', socialFallbacks[key]);
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+          el.style.display = 'grid';
         } else {
-          el.setAttribute('href', val);
+          el.style.display = 'none';
         }
       });
     }
 
-    /* =========================================================
-       SOCIAL HUB — dynamic pills
-    ========================================================= */
-    const SOCIALS = [
+    /* ---------- Social hub ---------- */
+    var SOCIALS = [
       { key: 'whatsapp',  label: 'WhatsApp Channel',  icon: 'fa-brands fa-whatsapp',  color: '#25D366' },
       { key: 'facebook',  label: 'Facebook',          icon: 'fa-brands fa-facebook-f', color: '#1877F2' },
       { key: 'x',         label: 'X',                 icon: 'fa-brands fa-x-twitter',  color: '' },
@@ -968,27 +796,25 @@
     ];
 
     function renderSocialHub(){
-      const hub = document.getElementById('socialHub');
+      var hub = document.getElementById('socialHub');
       if (!hub) return;
 
       if (LOAD_ERROR) {
-        hub.innerHTML = '<div class="social-skeleton"><i class="fa-solid fa-triangle-exclamation"></i> Could not load channels. Refresh to retry.</div>';
+        hub.innerHTML = '<div class="social-skeleton"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Could not load channels. Refresh to retry.</div>';
         return;
       }
 
-      const items = [];
-      SOCIALS.forEach(s => {
-        const val = SETTINGS[s.key];
+      var items = [];
+      SOCIALS.forEach(function(s){
+        var val = SETTINGS[s.key];
         if (!val || val === '') return;
-
-        let href = val;
+        var href = val;
         if (s.key === 'email') href = 'mailto:' + val;
         else if (s.key === 'phone') href = 'tel:' + val.replace(/\s+/g, '');
-
-        const colorStyle = s.color ? 'style="color:' + s.color + ';"' : '';
+        var colorStyle = s.color ? 'style="color:' + s.color + ';"' : '';
         items.push(
           '<a class="social-pill" href="' + esc(href) + '" target="_blank" rel="noopener">' +
-            '<i class="' + s.icon + '" ' + colorStyle + '></i> ' + esc(s.label) +
+            '<i class="' + s.icon + '" ' + colorStyle + ' aria-hidden="true"></i> ' + esc(s.label) +
           '</a>'
         );
       });
@@ -997,20 +823,17 @@
         hub.innerHTML = '<div class="social-skeleton">No official channels configured yet.</div>';
         return;
       }
-
       hub.innerHTML = items.join('');
     }
 
-    /* =========================================================
-       FAQ ACCORDION
-    ========================================================= */
-    document.querySelectorAll('.faq-question').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const answer = item.querySelector('.faq-answer');
-        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    /* ---------- FAQ accordion ---------- */
+    document.querySelectorAll('.faq-question').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var answer = item.querySelector('.faq-answer');
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
 
-        document.querySelectorAll('.faq-item.open').forEach(other => {
+        document.querySelectorAll('.faq-item.open').forEach(function(other){
           if (other !== item) {
             other.classList.remove('open');
             other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
@@ -1030,41 +853,39 @@
       });
     });
 
-    /* =========================================================
-       REVEAL ON SCROLL
-    ========================================================= */
-    const revealEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      revealEls.forEach(el => io.observe(el));
-    } else {
-      revealEls.forEach(el => el.classList.add('visible'));
+    /* ---------- Reveal ---------- */
+    function initReveal(){
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function(el){ io.observe(el); });
+      } else {
+        els.forEach(function(el){ el.classList.add('visible'); });
+      }
     }
 
-    /* =========================================================
-       CONTACT FORM — POST to messages.php
-    ========================================================= */
-    const contactForm  = document.getElementById('contactForm');
-    const submitBtn    = document.getElementById('submitBtn');
-    const submitLabel  = document.getElementById('submitLabel');
-    const submitCircle = document.getElementById('submitCircle');
-    const successBox   = document.getElementById('formSuccess');
-    const errorBox     = document.getElementById('formError');
-    const successText  = document.getElementById('formSuccessText');
-    const errorText    = document.getElementById('formErrorText');
+    /* ---------- Contact form ---------- */
+    var contactForm  = document.getElementById('contactForm');
+    var submitBtn    = document.getElementById('submitBtn');
+    var submitLabel  = document.getElementById('submitLabel');
+    var submitCircle = document.getElementById('submitCircle');
+    var successBox   = document.getElementById('formSuccess');
+    var errorBox     = document.getElementById('formError');
+    var successText  = document.getElementById('formSuccessText');
+    var errorText    = document.getElementById('formErrorText');
 
     function showSuccess(msg) {
       successText.textContent = msg || 'Thank you — we will get back to you soon.';
       successBox.classList.add('show');
       errorBox.classList.remove('show');
-      setTimeout(() => successBox.classList.remove('show'), 6000);
+      setTimeout(function(){ successBox.classList.remove('show'); }, 6000);
     }
 
     function showError(msg) {
@@ -1075,8 +896,8 @@
 
     function setLoading(isLoading) {
       submitBtn.disabled = isLoading;
-      const inputs = contactForm.querySelectorAll('input, select, textarea');
-      inputs.forEach(i => { i.disabled = isLoading; });
+      var inputs = contactForm.querySelectorAll('input, select, textarea');
+      inputs.forEach(function(i){ i.disabled = isLoading; });
 
       if (isLoading) {
         submitLabel.textContent = 'Sending…';
@@ -1088,9 +909,9 @@
     }
 
     function validateForm() {
-      const name    = document.getElementById('name').value.trim();
-      const email   = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
+      var name    = document.getElementById('name').value.trim();
+      var email   = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
 
       if (!name) { showError('Please enter your name.'); return false; }
       if (!email) { showError('Please enter your email address.'); return false; }
@@ -1106,12 +927,11 @@
       return true;
     }
 
-    contactForm.addEventListener('submit', async (e) => {
+    contactForm.addEventListener('submit', async function(e){
       e.preventDefault();
-
       if (!validateForm()) return;
 
-      const payload = {
+      var payload = {
         name:     document.getElementById('name').value.trim(),
         email:    document.getElementById('email').value.trim(),
         phone:    document.getElementById('phone').value.trim(),
@@ -1123,10 +943,10 @@
       setLoading(true);
 
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function(){ controller.abort(); }, 15000);
 
-        const res = await fetch('messages.php', {
+        var res = await fetch('messages.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -1135,11 +955,11 @@
 
         clearTimeout(timeoutId);
 
-        let out = null;
+        var out = null;
         try { out = await res.json(); } catch (err) { /* non-JSON */ }
 
         if (!res.ok) {
-          const errMsg = (out && out.error) ? out.error : ('Server returned HTTP ' + res.status + '.');
+          var errMsg = (out && out.error) ? out.error : ('Server returned HTTP ' + res.status + '.');
           showError(errMsg);
           setLoading(false);
           return;
@@ -1160,17 +980,17 @@
       }
     });
 
-    /* =========================================================
-       BOOT
-    ========================================================= */
+    /* ---------- Boot ---------- */
     async function boot(){
       await loadSettings();
       fillDataAttrs();
       renderSocialHub();
+      initReveal();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
+  })();
   </script>
 
 </body>

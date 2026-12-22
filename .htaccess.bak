@@ -1,0 +1,25 @@
+# Force HTTPS (uncomment on live host with SSL)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Protect sensitive files
+<FilesMatch "^(config\.php|migration\.sql|composer\.(json|lock)|\.env)$">
+  Require all denied
+</FilesMatch>
+
+# Block access to logs and backups
+RewriteRule ^(logs|backups)/ - [F,L]
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block access to admin pages from search engines
+<FilesMatch "^(admin-login|admin)\.html$">
+  Header set X-Robots-Tag "noindex, nofollow"
+</FilesMatch>

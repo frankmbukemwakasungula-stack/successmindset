@@ -3,16 +3,24 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 
 /**
+ * books.php — public endpoint for the Books page
+ *
  * GET books.php              → { books: [...], settings: {...} }
  * GET books.php?slug=<slug>  → { book: {...},  settings: {...} } or 404
+ *
+ * Each book object now includes:
+ *   slug, title, subtitle, author, description, sample,
+ *   keyLessons, cover, availability, buyUrl, sampleUrl, whatsappMessage
  */
 
 header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: public, max-age=60');
 
 try {
     $slug = isset($_GET['slug']) ? trim((string)$_GET['slug']) : '';
 
-    $cols = 'slug, title, subtitle, author, description, key_lessons,
+    $cols = 'slug, title, subtitle, author, description, sample, key_lessons,
              cover, availability, buy_url, sample_url, whatsapp_message';
 
     if ($slug !== '') {
@@ -35,7 +43,8 @@ try {
 
     $rows = db()->query(
         "SELECT $cols FROM books
-         WHERE status = 'published' ORDER BY sort_order, id"
+         WHERE status = 'published'
+         ORDER BY sort_order, id"
     )->fetchAll();
 
     $books = array_map('books_normalise', $rows);
@@ -60,6 +69,7 @@ function books_normalise(array $r): array
         'subtitle'        => (string)$r['subtitle'],
         'author'          => (string)$r['author'],
         'description'     => (string)$r['description'],
+        'sample'          => (string)($r['sample'] ?? ''),
         'keyLessons'      => $lessons,
         'cover'           => (string)$r['cover'],
         'availability'    => (string)$r['availability'],

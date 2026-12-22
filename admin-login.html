@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Success Mindset — Wycliff Makakala</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #05070b;
+      --bg-panel: #0b1017;
+      --bg-elev: #10161f;
+      --bg-input: #10161f;
+      --border: #1c2634;
+      --border-focus: #2f6fed;
+      --text: #e8edf4;
+      --text-muted: #7c8a9e;
+      --text-dim: #4a586c;
+      --accent: #2f6fed;
+      --accent-hover: #4a82f5;
+      --accent-soft: rgba(47, 111, 237, 0.12);
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(900px 500px at 15% -10%, rgba(47, 111, 237, 0.14), transparent 60%),
+        radial-gradient(700px 400px at 110% 110%, rgba(47, 111, 237, 0.08), transparent 60%);
+    }
+
+    .login-wrap { width: 100%; max-width: 420px; }
+
+    /* ---------- brand ---------- */
+    .brand { text-align: center; margin-bottom: 30px; }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), #1a4bb8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(47, 111, 237, 0.35);
+    }
+
+    .brand h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* ---------- card ---------- */
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .input-group { position: relative; }
+
+    .input-group > i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 14px;
+      pointer-events: none;
+      transition: color 0.15s;
+    }
+
+    .input-group input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 42px 13px 40px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .input-group input::placeholder { color: var(--text-dim); }
+
+    .input-group input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.18);
+    }
+
+    .input-group input:focus ~ i,
+    .input-group input:focus + i { color: var(--accent); }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 6px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .toggle-pass:hover { color: var(--text); background: var(--bg-elev); }
+
+    /* ---------- error ---------- */
+    .error-box {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 13px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+      animation: shake 0.3s ease;
+    }
+    .error-box.show { display: flex; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* ---------- button ---------- */
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.08s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-submit:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-submit:active:not(:disabled) { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- footer ---------- */
+    .card-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .card-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s;
+    }
+    .card-footer a:hover { color: var(--text); }
+
+    .security-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .security-note i { font-size: 10px; }
+
+    @media (max-width: 480px) {
+      .card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrap">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-bolt"></i></div>
+      <h1>Success Mindset</h1>
+      <p>Admin Console — Wycliff Makakala</p>
+    </div>
+
+    <div class="card">
+      <div class="error-box" id="errorBox" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="errorText">Login failed</span>
+      </div>
+
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="email" name="email" placeholder="admin@example.com"
+                   autocomplete="username" autocapitalize="off" spellcheck="false" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" name="password" placeholder="••••••••"
+                   autocomplete="current-password" required>
+            <button type="button" class="toggle-pass" id="togglePass" aria-label="Show password" tabindex="-1">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span id="btnLabel">Sign In</span>
+        </button>
+      </form>
+
+      <div class="card-footer">
+        <a href="/"><i class="fa-solid fa-arrow-left"></i> Back to website</a>
+      </div>
+    </div>
+
+    <div class="security-note">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Protected area — authorized personnel only</span>
+    </div>
+  </div>
+
+  <script>
+    const API = 'admin-api.php';
+    const DASHBOARD = 'admin.html';
+
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passInput = document.getElementById('password');
+    const errorBox = document.getElementById('errorBox');
+    const errorText = document.getElementById('errorText');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnLabel = document.getElementById('btnLabel');
+    const togglePass = document.getElementById('togglePass');
+
+    /* ---------- helpers ---------- */
+    function showError(msg) {
+      errorText.textContent = msg;
+      errorBox.classList.remove('show');
+      // force reflow so the shake animation replays
+      void errorBox.offsetWidth;
+      errorBox.classList.add('show');
+    }
+    function clearError() {
+      errorBox.classList.remove('show');
+    }
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      if (loading) {
+        btnLabel.innerHTML = '<span class="spinner"></span> Signing in…';
+      } else {
+        btnLabel.textContent = 'Sign In';
+      }
+    }
+
+    async function api(action, options = {}) {
+      const url = `${API}?action=${encodeURIComponent(action)}`;
+      const res = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        ...options,
+      });
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        throw new Error('Invalid server response');
+      }
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    /* ---------- redirect if already authenticated ---------- */
+    (async function checkSession() {
+      try {
+        const data = await api('me');
+        if (data.ok && data.admin) {
+          window.location.replace(DASHBOARD);
+        }
+      } catch {
+        /* not logged in — stay put */
+      }
+    })();
+
+    /* ---------- password visibility ---------- */
+    togglePass.addEventListener('click', () => {
+      const isPass = passInput.type === 'password';
+      passInput.type = isPass ? 'text' : 'password';
+      togglePass.innerHTML = `<i class="fa-solid ${isPass ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+      togglePass.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+      passInput.focus();
+    });
+
+    /* ---------- submit ---------- */
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passInput.value;
+
+      if (!email || !password) {
+        showError('Please enter both email and password.');
+        (!email ? emailInput : passInput).focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('Please enter a valid email address.');
+        emailInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const data = await api('login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+        if (data.ok) {
+          window.location.replace(DASHBOARD);
+        } else {
+          showError(data.error || 'Login failed');
+          setLoading(false);
+          passInput.select();
+        }
+      } catch (err) {
+        showError(err.message || 'Unable to connect. Please try again.');
+        setLoading(false);
+      }
+    });
+
+    /* ---------- clear error on input ---------- */
+    [emailInput, passInput].forEach(el => {
+      el.addEventListener('input', clearError);
+    });
+
+    /* ---------- focus email on load ---------- */
+    emailInput.focus();
+  </script>
+</body>
+</html>
