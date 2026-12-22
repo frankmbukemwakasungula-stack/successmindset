@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 define('APP_ENV', getenv('APP_ENV') ?: 'production');
 define('APP_NAME', 'Success Mindset');
-define('APP_URL', getenv('SITE_URL') ?: 'http://localhost/success_mindset');
+define('APP_URL', getenv('SITE_URL') ?: 'http://successmindset-production.up.railway.appt');
 
 // ---- DB ----
 define('DB_HOST', getenv('DB_HOST') ?: 'hayabusa.proxy.rlwy.net');
