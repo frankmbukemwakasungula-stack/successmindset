@@ -31,7 +31,7 @@
 
   <style>
   /* ==========================================================
-   SUCCESS MINDSET — FULL CSS (full-screen mobile menu)
+   SUCCESS MINDSET — FULL CSS (modern bottom-sheet menu)
    ========================================================== */
 
 :root {
@@ -1483,10 +1483,9 @@ a:focus-visible {
 .scroll-top:hover { background: var(--teal); transform: translateY(-3px); }
 
 /* ==========================================================
-   FULL-SCREEN MOBILE MENU (≤1100px)
-   Replaces the old fixed drawer. No transforms, no overlay
-   backdrop, no stacking-order fights. The menu simply takes
-   over the viewport when open.
+   BOTTOM-SHEET MOBILE MENU (≤1100px)
+   Slides up from the bottom. No fade, no visibility swap,
+   no stacking-order fights. The sheet is the top layer.
    ========================================================== */
 @media (max-width: 1100px) {
   .nav-wrap { min-height: 82px; }
@@ -1497,75 +1496,120 @@ a:focus-visible {
     z-index: 6000;
   }
 
-  /* Menu is a full-screen panel that appears via display toggle. */
+  /* Sheet sits at the bottom of the viewport */
   .nav-links {
-    display: none;
     position: fixed;
-    inset: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
     z-index: 5900;
+
     width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
+    max-width: 100%;
+    height: auto;
+    max-height: 82dvh;
     padding:
-      max(90px, calc(env(safe-area-inset-top) + 76px))
-      24px
-      max(30px, env(safe-area-inset-bottom));
+      14px
+      20px
+      max(28px, env(safe-area-inset-bottom));
+
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
+
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    background: #071b49;
-    box-shadow: none;
-    transform: none;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: none;
+
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -18px 48px rgba(7, 24, 39, .28);
+
+    transform: translateY(105%);
+    transition: transform .28s cubic-bezier(.22,.61,.36,1);
+    pointer-events: none;
+    will-change: transform;
   }
 
   .nav-links.open {
-    display: flex;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* Drag handle */
+  .nav-links::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 0 auto 14px;
+    background: #cbd5e1;
+    border-radius: 99px;
+    flex: 0 0 auto;
   }
 
   .nav-links > a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    padding: 16px 4px;
-    font-size: 18px;
+    padding: 14px 4px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 1.4;
-    color: #ffffff;
-    border-bottom: 1px solid rgba(255,255,255,.10);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
     white-space: normal;
   }
 
-  .nav-links > a:active,
-  .nav-links > a:hover {
-    color: var(--gold);
+  .nav-links > a::after {
+    content: '›';
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1;
   }
 
-  .nav-links > a:not(.nav-cta)::after { display: none; }
+  .nav-links > a:active {
+    background: rgba(16, 42, 67, .04);
+    border-radius: 8px;
+  }
+
+  .nav-links > a:not(.nav-cta)::after { display: block; }
+  .nav-links > a.nav-cta::after { display: none; }
 
   .nav-links .nav-cta {
-    margin-top: 18px;
-    padding: 15px 20px;
+    margin-top: 14px;
+    padding: 14px 18px;
+    justify-content: center;
     text-align: center;
-    border-radius: 999px;
+    color: #fff;
     background: var(--blue);
-    border-bottom: 0;
+    border: 0;
+    border-radius: 999px;
+  }
+
+  .nav-links .nav-cta:hover {
+    background: var(--teal);
     color: #fff;
   }
 
-  .nav-links .nav-cta:hover { background: var(--teal); color: #fff; }
+  .nav-links .nav-cta span { margin-left: 6px; color: var(--gold); }
 
   body.menu-open { overflow: hidden; touch-action: none; }
 
-  /* No ::after backdrop — the menu covers the entire screen itself. */
-  body.menu-open::after { content: none; }
-  body.menu-open::before { content: none; }
+  /* Dimmed backdrop — solid, no blur, sits below the sheet */
+  body.menu-open::after {
+    position: fixed;
+    inset: 0;
+    z-index: 5800;
+    content: '';
+    background: rgba(7, 24, 39, .55);
+    pointer-events: auto;
+  }
 }
 
 /* ==========================================================
@@ -1635,14 +1679,7 @@ a:focus-visible {
   }
   .menu-toggle span { width: 20px; }
 
-  .nav-links {
-    padding:
-      max(84px, calc(env(safe-area-inset-top) + 72px))
-      20px
-      max(28px, env(safe-area-inset-bottom));
-  }
-
-  .nav-links > a { font-size: 17px; padding: 15px 4px; }
+  .nav-links { padding-left: 18px; padding-right: 18px; }
 
   .hero {
     min-height: 0;
@@ -1820,6 +1857,8 @@ a:focus-visible {
 @media (max-width: 900px) and (orientation: landscape) {
   .hero { min-height: 560px; }
   .hero-grid { padding-top: 150px; padding-bottom: 35px; }
+
+  .nav-links { max-height: 90dvh; }
 }
 
 /* ==========================================================
