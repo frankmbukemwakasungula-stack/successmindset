@@ -31,8 +31,7 @@
 
   <style>
   /* ==========================================================
-   SUCCESS MINDSET — RESPONSIVE REBUILD (replace entire <style>)
-   Fixes: blurry header, menu button sizing, mobile/tablet fit
+   SUCCESS MINDSET — FULL RESPONSIVE CSS
    ========================================================== */
 
 :root {
@@ -133,13 +132,13 @@ a:focus-visible {
 }
 
 /* ==========================================================
-   HEADER — opaque (no blur), crisp menu button
+   HEADER
    ========================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 3000;
-  background: #071b49;                 /* solid, no blur */
+  background: #071b49;
   border-bottom: 1px solid rgba(255,255,255,.10);
   box-shadow: 0 5px 24px rgba(7,24,39,.18);
 }
@@ -152,7 +151,6 @@ a:focus-visible {
   gap: 18px;
 }
 
-/* Prevent any flex/grid child from forcing overflow */
 .nav-wrap > *,
 .hero-grid > *,
 .founder-layout > *,
@@ -161,7 +159,7 @@ a:focus-visible {
 .closing-cta-inner > *,
 .footer-main > * { min-width: 0; }
 
-/* ---------- Brand ---------- */
+/* Brand */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -236,11 +234,11 @@ a:focus-visible {
   text-overflow: ellipsis;
 }
 
-/* ---------- Menu button (fixed square, centered bars) ---------- */
+/* Menu toggle */
 .menu-toggle {
   display: none;
   position: relative;
-  z-index: 3003;
+  z-index: 4003;
   flex: 0 0 46px;
   width: 46px;
   height: 46px;
@@ -249,9 +247,9 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  border: 1px solid rgba(255,255,255,.28);
+  border: 1px solid rgba(255,255,255,.35);
   border-radius: 12px;
-  background: rgba(255,255,255,.08);
+  background: #0b2a5e;
   cursor: pointer;
 }
 
@@ -265,11 +263,11 @@ a:focus-visible {
   transition: transform .2s, opacity .2s;
 }
 
-.menu-toggle.open span:first-child { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.open span:first-child { transform: translateY(5px) rotate(45deg); }
 .menu-toggle.open span:nth-child(2) { opacity: 0; }
-.menu-toggle.open span:last-child { transform: translateY(-8px) rotate(-45deg); }
+.menu-toggle.open span:last-child  { transform: translateY(-5px) rotate(-45deg); }
 
-/* ---------- Desktop nav ---------- */
+/* Desktop nav */
 .nav-links {
   display: flex;
   align-items: center;
@@ -322,17 +320,15 @@ a:focus-visible {
 
 .nav-cta span { margin-left: 5px; color: var(--gold); }
 
-/* Footer brand variant */
 .footer .brand-logo { width: 54px; height: 54px; }
 .footer .brand-emblem { width: 48px; height: 48px; font-size: 21px; }
 .footer .brand-name { color: #fff; font-size: 17px; }
 .footer .brand-founder { color: #6bb5e2; font-size: 10px; }
 .footer .brand-tagline { color: rgba(255,255,255,.65); font-size: 9.5px; }
 
-/* Skip link */
 .skip-link {
   position: fixed;
-  z-index: 4000;
+  z-index: 5000;
   top: 12px; left: 12px;
   padding: 10px 15px;
   color: #fff;
@@ -413,7 +409,6 @@ a:focus-visible {
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
 
-/* Buttons */
 .btn {
   min-height: 50px;
   display: inline-flex;
@@ -1305,7 +1300,7 @@ a:focus-visible {
 .closing-secondary-link span { margin-left: 7px; color: var(--gold); }
 
 /* ==========================================================
-   STATES (loading / empty / error)
+   STATES
    ========================================================== */
 .state-box {
   min-height: 170px;
@@ -1494,33 +1489,44 @@ a:focus-visible {
 @media (max-width: 1100px) {
   .nav-wrap { min-height: 82px; }
 
-  .menu-toggle { display: flex; }
+  .menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 4003;
+    background: #0b2a5e;
+    border: 1px solid rgba(255,255,255,.35);
+  }
 
   .nav-links {
     position: fixed;
-    z-index: 3002;
-    top: 0; right: 0; bottom: 0; left: auto;
-    width: min(390px, 88vw);
+    z-index: 4002;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(340px, 84vw);
     height: 100dvh;
     max-height: 100dvh;
     padding:
-      max(104px, calc(env(safe-area-inset-top) + 92px))
-      26px
-      max(30px, env(safe-area-inset-bottom));
+      max(96px, calc(env(safe-area-inset-top) + 88px))
+      24px
+      max(28px, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 5px;
+    gap: 4px;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: #071b49;             /* solid — no blur, crisp text */
-    box-shadow: -18px 0 48px rgba(0,0,0,.28);
+    background: #071b49 !important;
+    background-color: #071b49 !important;
+    box-shadow: -18px 0 48px rgba(0,0,0,.35);
     transform: translate3d(105%, 0, 0);
     visibility: hidden;
     pointer-events: none;
     transition: transform .28s ease, visibility .28s ease;
+    isolation: isolate;
   }
 
   .nav-links.open {
@@ -1534,6 +1540,7 @@ a:focus-visible {
     width: 100%;
     padding: 13px 5px;
     font-size: var(--fs-lg);
+    color: rgba(255,255,255,.88);
     white-space: normal;
     line-height: 1.4;
   }
@@ -1548,13 +1555,12 @@ a:focus-visible {
 
   body.menu-open { overflow: hidden; touch-action: none; }
 
-  /* Solid dark backdrop — no backdrop-filter blur */
   body.menu-open::after {
     position: fixed;
-    z-index: 3001;
+    z-index: 4001;
     inset: 0;
     content: '';
-    background: rgba(3, 13, 28, .68);
+    background: rgba(2, 9, 20, .82);
   }
 }
 
@@ -1625,9 +1631,8 @@ a:focus-visible {
   }
   .menu-toggle span { width: 20px; }
 
-  .nav-links { width: min(350px, 86vw); padding-right: 22px; padding-left: 22px; }
+  .nav-links { width: min(330px, 84vw); padding-right: 22px; padding-left: 22px; }
 
-  /* Hero: keep the photo visible; copy sits in the lower dark band */
   .hero {
     min-height: 0;
     min-height: min(760px, calc(100svh - 76px));
@@ -1819,7 +1824,7 @@ a:focus-visible {
 }
 
 /* ==========================================================
-   TOUCH DEVICES — kill hover-only movement, better tap targets
+   TOUCH DEVICES
    ========================================================== */
 @media (hover: none) and (pointer: coarse) {
   .fbook-card:hover,
