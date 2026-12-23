@@ -1512,16 +1512,12 @@ a:focus-visible {
         <a href="contact.html">Contact</a>
       </div>
 
-      <div class="footer-callout">
-        <span>READY TO GROW?</span>
-        <strong>Let's build your success mindset together.</strong>
-        <a class="footer-callout-link" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
+      
     </div>
 
     <div class="container footer-bottom">
       <span>&copy; <span id="year"></span> Success Mindset. All rights reserved.</span>
-      <span>Founded by Wycliff Makakala</span>
+    
     </div>
   </footer>
 
@@ -1699,7 +1695,7 @@ a:focus-visible {
       LOAD_ERROR = null;
       try {
         var res = await fetch('../backend/books.php', { credentials: 'omit', cache: 'no-store' });
-        if (!res.ok) throw new Error('../backend/books.php returned HTTP ' + res.status);
+        if (!res.ok) throw new Error('returned HTTP ' + res.status);
         var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
         BOOKS = Array.isArray(payload.books) ? payload.books : [];
@@ -1725,19 +1721,19 @@ a:focus-visible {
     async function loadSingleBook(slug){
       LOAD_ERROR = null;
       try {
-        var res = await fetch('books.php?slug=' + encodeURIComponent(slug), { credentials: 'omit', cache: 'no-store' });
+        var res = await fetch('../backend/books.php?slug=' + encodeURIComponent(slug), { credentials: 'omit', cache: 'no-store' });
         if (res.status === 404) { BOOKS = []; return null; }
-        if (!res.ok) throw new Error('books.php returned HTTP ' + res.status);
+        if (!res.ok) throw new Error('returned HTTP ' + res.status);
         var payload = await res.json();
         if (payload.error) throw new Error(payload.error);
         SETTINGS = payload.settings || {};
         return payload.book || null;
       } catch (err) {
-        console.warn('[books] books.php single failed, trying static fallback:', err);
+        console.warn('[books] returned HTTP  single failed, trying static fallback:', err);
       }
       try {
         var res2 = await fetch('data/books.json', { credentials: 'omit', cache: 'no-store' });
-        if (!res2.ok) throw new Error('data/books.json returned HTTP ' + res2.status);
+        if (!res2.ok) throw new Error('returned HTTP ' + res2.status);
         var payload2 = await res2.json();
         var all = Array.isArray(payload2.books) ? payload2.books : (Array.isArray(payload2) ? payload2 : []);
         SETTINGS = payload2.settings || {};

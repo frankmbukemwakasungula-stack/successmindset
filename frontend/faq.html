@@ -562,16 +562,12 @@
         <a href="contact.html">Contact</a>
       </div>
 
-      <div class="footer-callout">
-        <span>READY TO GROW?</span>
-        <strong>Let's build your success mindset together.</strong>
-        <a class="footer-callout-link" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
+      
     </div>
 
     <div class="container footer-bottom">
       <span>&copy; <span id="year"></span> Success Mindset. All rights reserved.</span>
-      <span>Founded by Wycliff Makakala</span>
+      
     </div>
   </footer>
 
@@ -654,7 +650,7 @@
 
       try {
         var res2 = await fetch('data/contact.json', { credentials: 'omit', cache: 'no-store' });
-        if (!res2.ok) throw new Error('data/contact.json returned HTTP ' + res2.status);
+        if (!res2.ok) throw new Error('returned HTTP ' + res2.status);
         var payload2 = await res2.json();
         SETTINGS = payload2.settings || {};
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: payload2 })); } catch (_) {}
