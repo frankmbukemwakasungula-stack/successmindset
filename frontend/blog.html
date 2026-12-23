@@ -739,9 +739,7 @@
 
     var REACTION_TYPES = [
       { key: 'like',       emoji: '👍', label: 'Like' },
-      
       { key: 'insightful', emoji: '💡', label: 'Insightful' },
-     
       { key: 'clap',       emoji: '👏', label: 'Clap' },
       { key: 'pray',       emoji: '🙏', label: 'Pray' }
     ];
@@ -759,7 +757,8 @@
       }
     })();
 
-    var SOCIAL_API = 'blog-social.php';
+    /* FIXED: path now matches ../backend/blog.php used by loadPosts() */
+    var SOCIAL_API = '../backend/blog-social.php';
 
     async function socialApi(action, options) {
       options = options || {};
@@ -768,6 +767,7 @@
       var fetchOpts = {
         method: options.method || 'GET',
         credentials: 'same-origin',
+        cache: 'no-store',
         headers: { 'X-Visitor-Id': VISITOR_ID }
       };
       if (options.body) {
