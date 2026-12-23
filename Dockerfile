@@ -11,9 +11,11 @@ WORKDIR /var/www/html
 
 # Copy frontend files
 COPY frontend/ /var/www/html/
+COPY admin/ /var/www/html/
 
 # Copy PHP backend
 COPY backend/ /var/www/html/backend/
+COPY admin/ /var/www/html/admin/
 
 # Create logs directory
 RUN mkdir -p /var/www/html/logs

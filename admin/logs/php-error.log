@@ -1,0 +1,2 @@
+[23-Dec-2026 12:29:26 UTC] [DB CONNECTION] SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for hayabusa.proxy.rlwy.net failed: No such host is known. 
+[23-Dec-2026 12:31:43 UTC] [DB CONNECTION] SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for hayabusa.proxy.rlwy.net failed: No such host is known. 
